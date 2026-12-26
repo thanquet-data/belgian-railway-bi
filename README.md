@@ -5,10 +5,12 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M3-D — Bounded January 2025 acquisition and validation.** All four sources support
+**M3-E — Isolated PostgreSQL raw pilot.** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.
 See the [historical contract review](docs/profiling/HISTORICAL_SCHEMA.md).
-Raw loading is pending. See the [approved design](docs/architecture/INGESTION_DESIGN.md)
+The [raw pilot](docs/setup/RAW_LOAD.md) stores 7,451 observations across three
+distinct grains. The historical prefix remains inactive.
+See the [approved design](docs/architecture/INGESTION_DESIGN.md)
 and [M1 findings](docs/profiling/M1_SUMMARY.md).
 
 Run from the repository root in PowerShell with Python 3.13:

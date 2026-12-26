@@ -1,4 +1,7 @@
-# Ingestion CLI | Plans, bounded acquisition and validation
+# Ingestion CLI | Plans, bounded acquisition, validation and raw loading
+
+See the [M3-E PostgreSQL guide](RAW_LOAD.md) for load, status, explicit
+publication, failure recovery and the read-only pilot reconciliation.
 
 Run from the repository root with Python 3.13. With the project environment
 activated, use the commands below. Otherwise replace `python` with

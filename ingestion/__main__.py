@@ -10,6 +10,31 @@ from .config import PROFILES, load_config
 from .manifest import build_plan
 
 
+def database_command(args, plan=None):
+    """Keep SQL diagnostics and connection details out of console output."""
+    import psycopg
+    from .database import connect
+    from .inputs import verified_input, m1_snapshot, check_publication
+    from .load import load, status
+
+    try:
+        if args.command == "load":
+            batch = m1_snapshot() if args.m1_points else verified_input(args.manifest)
+            check_publication(batch, args.publish)
+            with connect() as db:
+                result = load(db, batch, args.publish)
+        else:
+            with connect() as db:
+                result = status(db, plan["source_id"], plan["requested_period"]["value"])
+        print(json.dumps(result, default=str, indent=2))
+        return 0
+    except psycopg.Error as error:
+        print(f"Pilot database error: {type(error).__name__} {error.sqlstate}", file=sys.stderr)
+    except (ValueError, RuntimeError, OSError, KeyError) as error:
+        print(f"Pilot input or load failure: {error}", file=sys.stderr)
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     """Keep JSON on stdout and diagnostics on stderr."""
     parser = argparse.ArgumentParser(
@@ -17,6 +42,11 @@ def main(argv: list[str] | None = None) -> int:
         allow_abbrev=False,
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    loader = commands.add_parser("load", help="Load verified pilot data", allow_abbrev=False)
+    choice = loader.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--manifest", type=Path)
+    choice.add_argument("--m1-points", action="store_true")
+    loader.add_argument("--publish", action="store_true", help="Select this full version")
     validate = commands.add_parser("validate", help="Check archived data offline", allow_abbrev=False)
     inputs = validate.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--manifest", type=Path, help="Local v1 acquisition manifest path")
@@ -31,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
                          help="Operational points capture date (UTC)")
     periods.add_argument("--date", metavar="YYYY-MM-DD", action="append",
                          help="Daily J-1 service date")
+    commands.add_parser("status", parents=[common], allow_abbrev=False, help="List pilot attempts")
     commands.add_parser("plan", parents=[common], allow_abbrev=False,
                         help="Print a JSON plan without downloading")
     fetch = commands.add_parser("fetch", parents=[common], allow_abbrev=False,
@@ -40,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
     fetch.add_argument("--max-mib", type=int, action="append", required=True,
                        help="Explicit cumulative body limit in MiB")
     args = parser.parse_args(argv)
+    if args.command == "load":
+        return database_command(args)
     if args.command == "validate":
         from .validate import validate_manifest, validate_m1
 
@@ -66,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
         manifest = build_plan(config, args.source[0], kind, values[0])
     except ValueError as error:
         parser.error(str(error))
+    if args.command == "status":
+        return database_command(args, manifest["plan"])
     if args.command == "fetch":
         if len(args.max_mib) != 1 or args.max_mib[0] <= 0:
             parser.error("Specify one positive --max-mib")

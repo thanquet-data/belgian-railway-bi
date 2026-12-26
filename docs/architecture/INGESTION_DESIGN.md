@@ -1,10 +1,10 @@
 # M3-A | Infrabel ingestion design
 
-**Status: M3-D real prefix and national response validated.** [CLI guide](../setup/INGESTION_CLI.md).
+**Status: M3-E isolated raw pilot verified.** [CLI guide](../setup/INGESTION_CLI.md).
 The historical adapter resolves a catalogue entry then requests a strict
 prefix. The national adapter retrieves one filtered response. Point pagination
 uses an injected provider tested against archived M1 pages. Live multi-page
-transfer, daily collection, full historical fetch and database loading are pending.
+transfer, daily collection and full historical fetch are pending.
 See [historical schema evidence](../profiling/HISTORICAL_SCHEMA.md).
 
 ## 1. Design decision
@@ -170,19 +170,22 @@ human review. JSON is the replay input.
 
 ## 6. PostgreSQL raw and replay
 
-Proposed tables in `raw` only. Keep the existing lab independent.
+The [pilot guide](../setup/RAW_LOAD.md) records the implemented schema,
+role, measurements and SQL reconciliation. M3-E uses railway_ingestion_test
+only. Scope participates in version identity. Explicit --publish selects a
+full version inside the load transaction. The CSV prefix stays inactive.
 
 - `ingestion_run`: one attempt, timestamps, requested source/period, status,
   error category, retry count, counters and optional batch ID.
 - `batch` and `batch_file`: a unique source/period/content version plus
   ordered parts, file hashes, paths, counts and contract version. Fingerprint
   the ordered part numbers and hashes. Exclude timestamps, paths and run ID.
-- `historical_calls`, `daily_calls`, `national_monthly`, `operational_points`:
+- `historical_calls`, `national_monthly`, `operational_points` (daily deferred to M6):
   separate grains with batch ID, part number, one-based logical record position
-  and payload. Start with JSONB for API objects and CSV fields preserved as
-  text in a JSONB object. Keep original bytes for exact replay. Distinguish
+  and payload. Use JSONB for API objects and 21 explicit text columns for
+  the observed CSV contract. Keep original bytes for exact replay. Distinguish
   null, absent, empty and zero. Read numeric JSON without float rounding.
-  Benchmark JSONB size on a pilot before committing to a full month.
+  Recheck full-file compatibility before committing to a full month.
 - `current_batch`: one approved batch per source/period. Expose current
   records via views so a revised month cannot inflate downstream totals.
 
@@ -221,7 +224,7 @@ attempts. Exit zero for success or verified replay and nonzero for missing
 inputs, rejected contracts, network or database errors. A dry plan never
 contacts the network or database.
 
-Plan, national fetch and validate are implemented. Historical fetch currently
+Plan, national fetch, validate, pilot load and status are implemented. Historical fetch currently
 requires the dedicated prefix flag in the CLI guide. Network calls require
 separate approval. Other lines are design examples.
 
@@ -258,7 +261,7 @@ created by this design document.
 
 | Risk or decision | Recommendation and alternative |
 | --- | --- |
-| Large CSV and database expansion | Measure peak memory, disk, WAL and load duration. Prefer streaming COPY. Switch from JSONB to explicit raw text columns if the pilot shows excessive storage. Whole-file pandas stays exploratory. |
+| Large CSV and database expansion | Measure peak memory, disk, WAL and load duration. Retain streaming COPY and explicit CSV text fields. Whole-file pandas stays exploratory. |
 | API pages change or disappear | Preserve exact pages with order and totals. No guaranteed atomic snapshot. Prefer a bounded single export if consistency cannot be established. Mark gaps instead of inventing records. |
 | Revisions and source overlap | Keep versions with one active selection. Avoid delete-and-reload and unreviewed content deduplication. Confirm promotion and daily precedence policies before use. |
 | Operational complexity | A single CLI and PostgreSQL cover local needs. Reconsider an orchestrator only if scheduling dependencies warrant one. Decide retention, backup destination and restore tests before scaling. |

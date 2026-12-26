@@ -80,9 +80,10 @@ def load_file(conn, table, path, digest, document):
 
 def main():
     batches = verified_files()
-    # M2-C generated a single unquoted KEY=value line. Never print its value.
-    key, _, password = (ROOT / ".env").read_text("utf8").strip().partition("=")
-    if key != "RAILWAY_DB_PASSWORD" or not password:
+    # Read only the lab credential, even when other roles have separate passwords.
+    password = next((line.split("=", 1)[1] for line in (ROOT / ".env").read_text("utf8").splitlines()
+                     if line.startswith("RAILWAY_DB_PASSWORD=")), "")
+    if not password:
         raise ValueError("Check the M2-C .env file")
 
     # One transaction includes the DDL, all inserts and all checks.
