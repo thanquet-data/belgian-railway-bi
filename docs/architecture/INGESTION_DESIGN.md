@@ -1,7 +1,8 @@
 # M3-A | Infrabel ingestion design
 
-**Status: architecture approved.** [M3-B offline planning](../setup/INGESTION_CLI.md)
-is implemented. Acquisition, validation and database loading remain future work.
+**Status: architecture approved.** [Offline planning and M3-C transport](../setup/INGESTION_CLI.md)
+are implemented for plans and single responses. Only national fetch is exposed.
+Catalogue and pagination adapters, validation and database loading remain future work.
 No historical CSV was downloaded.
 
 ## 1. Design decision
@@ -218,8 +219,8 @@ attempts. Exit zero for success or verified replay and nonzero for missing
 inputs, rejected contracts, network or database errors. A dry plan never
 contacts the network or database.
 
-Only the first command after setting the Python path is implemented. All
-subsequent commands are design examples. Fetch requires a separate decision.
+Only plan and national fetch are implemented. The national fetch example
+uses the network and requires separate approval. Other lines are design examples.
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
@@ -239,7 +240,7 @@ $py = ".\.venv\Scripts\python.exe"
 | Step | Scope | Acceptance evidence |
 | --- | --- | --- |
 | M3-B | Offline CLI, config, manifest and contracts | Valid plans for four sources, invalid period rejected, deterministic fingerprint, no secret output or network. Historical contract explicitly provisional. |
-| M3-C | Local archive and bounded HTTP client | Synthetic server tests cover timeout, 429, 404, interrupted and oversized bodies, pagination drift and hash mismatch. No incomplete manifest accepted. |
+| M3-C | Local archive and bounded HTTP client | Simulated responses cover timeout, 429, 404, interrupted and oversized bodies, ranges and archive hash mismatch. Pagination drift remains an open test at the future multi-page adapter gate. |
 | M3-D | Readers and validation | Apply the excerpt gate above or document deferral. Reproduce M1 counts offline, distinguish preview from full snapshot, test synthetic CSV dialect, multiline records, nulls, duplicate headers and schema changes. Reject incompatible source contracts. |
 | M3-E | PostgreSQL raw pilot and transaction tests | Keep historical DDL provisional until real CSV review. Approved isolated test database, independent row and hash checks, second load adds zero, concurrent replay safe, forced COPY failure rolls back, previous revision preserved, lab untouched. |
 | M3-F | First authorized historical acquisition and comparison | Separate budget approval before transfer. Document actual January header, dialect, PTCAR, day coverage and resource use. Review contract before release. Validate monthly statistics and point snapshot separately. Local pilot before full COPY. Block publication if historical evidence is insufficient. |

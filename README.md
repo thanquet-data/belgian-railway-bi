@@ -5,14 +5,17 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M3-B — Offline ingestion planning.** The [approved design](docs/architecture/INGESTION_DESIGN.md)
-is being delivered in stages. The CLI currently prints a versioned JSON plan.
-Acquisition and loading are future steps. See the [M1 findings](docs/profiling/M1_SUMMARY.md).
+**M3-C — Bounded HTTP acquisition and immutable local archives.** All four
+sources support offline planning. Only the national monthly response has a
+fetch command, tested with simulations. Catalogue resolution, pagination,
+source validation and raw loading are pending. See the [approved design](docs/architecture/INGESTION_DESIGN.md)
+and [M1 findings](docs/profiling/M1_SUMMARY.md).
 
 Run from the repository root in PowerShell with Python 3.13:
 
 ```powershell
 .\.venv\Scripts\python.exe -m ingestion --help
+.\.venv\Scripts\python.exe -m ingestion fetch --help
 .\.venv\Scripts\python.exe -m ingestion plan --source historical --month 2025-01
 .\.venv\Scripts\python.exe -m unittest discover -s tests/unit -v
 ```

@@ -1,4 +1,4 @@
-"""Build a deterministic v1 planning manifest from validated public settings."""
+"""Version 1 manifests separate deterministic plans from transfer evidence."""
 
 import hashlib
 import json
@@ -47,7 +47,11 @@ def build_plan(config: dict, source_id: str, kind: str, value: str) -> dict:
             "max_mib": source.get("max_mib"),
         },
     }
-    # This hash identifies planning inputs, never the bytes of a future batch.
+    return planned_manifest(plan)
+
+
+def planned_manifest(plan: dict) -> dict:
+    """Fingerprint the effective plan, including any smaller transfer limit."""
     canonical = json.dumps(plan, sort_keys=True, separators=(",", ":"))
     return {
         "manifest_version": 1,
@@ -56,3 +60,16 @@ def build_plan(config: dict, source_id: str, kind: str, value: str) -> dict:
         "plan_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
         "acquisition": None,
     }
+
+
+def acquired_manifest(plan: dict, evidence: dict) -> dict:
+    """Leave record counts and coverage unknown until source validation."""
+    document = planned_manifest(plan)
+    document["status"] = "acquired"
+    document["acquisition"] = {
+        **evidence,
+        "record_count": None,
+        "observed_period": None,
+        "validation": "pending",
+    }
+    return document

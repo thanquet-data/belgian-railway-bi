@@ -1,1 +1,1 @@
-"""Local planning tools for the Belgian railway ingestion project."""
+"""Plan and archive bounded Infrabel acquisitions."""

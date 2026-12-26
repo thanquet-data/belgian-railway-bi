@@ -1,6 +1,6 @@
 # Roadmap — Portfolio delivery
 
-Week numbers are original planning estimates. Prioritize a verified one-month MVP and explain technical choices through delivered work. M0 and M1 are approved. M2 is closed with revised scope. The M3-A design is approved. M3-B provides offline planning only.
+Week numbers are original planning estimates. Prioritize a verified one-month MVP and explain technical choices through delivered work. M0 and M1 are approved. M2 is closed with revised scope. The M3-A design is approved. M3-C covers single-response acquisition and archival with synthetic tests. Multi-page consistency checks await pagination support.
 
 | Milestone | Target | Learn by doing | Exit criterion |
 | --- | --- | --- | --- |
