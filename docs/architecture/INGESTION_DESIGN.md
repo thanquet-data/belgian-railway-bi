@@ -1,10 +1,10 @@
 # M3-A | Infrabel ingestion design
 
-**Status: M3-E isolated raw pilot verified.** [CLI guide](../setup/INGESTION_CLI.md).
+**Status: M3-F [first full January load](../profiling/2025_01_HISTORICAL_PROFILE.md) reconciled, publication pending.** [CLI guide](../setup/INGESTION_CLI.md).
 The historical adapter resolves a catalogue entry then requests a strict
 prefix. The national adapter retrieves one filtered response. Point pagination
 uses an injected provider tested against archived M1 pages. Live multi-page
-transfer, daily collection and full historical fetch are pending.
+transfer and daily collection are pending. Main requires explicit selection and a separate deployment guard.
 See [historical schema evidence](../profiling/HISTORICAL_SCHEMA.md).
 
 ## 1. Design decision
@@ -224,8 +224,7 @@ attempts. Exit zero for success or verified replay and nonzero for missing
 inputs, rejected contracts, network or database errors. A dry plan never
 contacts the network or database.
 
-Plan, national fetch, validate, pilot load and status are implemented. Historical fetch currently
-requires the dedicated prefix flag in the CLI guide. Network calls require
+Plan, national fetch, validate, pilot load and status are implemented. Historical fetch requires either the prefix flag or the January-only full transfer option. Network calls require
 separate approval. Other lines are design examples.
 
 ```powershell

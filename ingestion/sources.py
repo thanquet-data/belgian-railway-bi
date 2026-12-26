@@ -49,9 +49,11 @@ def resolve_file(data: dict, month: str) -> str:
     return url
 
 
-def historical_prefix(plan: dict, root: Path) -> dict:
+def historical_prefix(plan: dict, root: Path, *, full=False) -> dict:
     """Keep the catalogue and prefix as separate acquisitions with independent caps."""
     month = plan["requested_period"]["value"]
+    if full and month != "2025-01":
+        raise ValueError("Only January 2025 is approved")
     filters = {"where": f"mois=date'{month}-01'", "limit": 1}
     lookup = {**plan, "source_id": "catalogue", "expected_format": "json",
               "filters": filters, "mode": "filtered_api"}
@@ -59,6 +61,10 @@ def historical_prefix(plan: dict, root: Path) -> dict:
     evidence = catalog["acquisition"]
     url = resolve_file(read_json(root / evidence["archive_path"]), month)
     request = {**plan, "catalogue_run_id": evidence["run_id"]}
+    if full:
+        if not url.endswith("/Data_raw_punctuality_202501.csv"):
+            raise ValueError("Unexpected January filename")
+        return acquire.acquire(request, url, root, max_bytes=700 * MIB)
     return acquire.acquire(request, url, root, max_bytes=MIB, prefix_bytes=MIB)
 
 

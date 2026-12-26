@@ -16,6 +16,7 @@ from ingestion.validate import digest
 class PilotTests(unittest.TestCase):
     def setUp(self):
         self.db = self.enterContext(connect())
+        self.assertEqual(self.db.execute("SELECT current_database()").fetchone(), ("railway_ingestion_test",))
         self.enterContext(self.db.transaction(force_rollback=True))
         self.folder = Path(self.enterContext(tempfile.TemporaryDirectory(dir=ROOT)))
         self.batch = self.fixture("a")
@@ -80,6 +81,7 @@ class PilotTests(unittest.TestCase):
 
     def test_concurrent_writer(self):
         with connect() as other, other.transaction(force_rollback=True):
+            self.assertEqual(other.execute("SELECT current_database()").fetchone(), ("railway_ingestion_test",))
             load(other, self.batch)
             with self.assertRaisesRegex(RuntimeError, "Busy"):
                 load(self.db, self.batch)

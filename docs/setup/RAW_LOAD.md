@@ -13,7 +13,7 @@ in .env.example documents a generated value. Omit that line before setup.
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 git check-ignore .env
-& $py -m ingestion.database
+& $py -m ingestion.database --target test
 ```
 
 Only run setup once with authorization. It creates a cluster login with
@@ -49,8 +49,7 @@ $py = ".\.venv\Scripts\python.exe"
 Review each new version before using --publish. By default load retains
 a version without changing the selection. Replaying a reviewed full version
 with --publish selects it, including an older version if explicitly requested.
-A partial load is never eligible. Full historical input is disabled in this
-pilot. Status shows the latest 50 attempts for that period with their current
+A partial load is never eligible. Keep full historical data in the [main workflow](../profiling/2025_01_HISTORICAL_PROFILE.md). Status shows the latest 50 attempts for that period with their current
 selection state. An empty list means no recorded attempts. Exit 0 indicates
 success, 1 indicates load or validation failure and 2 means invalid CLI syntax.
 

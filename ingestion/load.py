@@ -6,7 +6,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 from psycopg.rows import dict_row
 
-from .database import DB, ROOT
+from .database import TARGETS, ROOT
 from .inputs import Batch, check_publication
 from .readers import HISTORICAL, csv_records
 from .validate import digest
@@ -15,9 +15,9 @@ TABLES = {"historical": "historical_calls", "national": "national_monthly",
           "points": "operational_points"}
 
 
-def guard(db):
-    if db.execute("SELECT current_database(),current_user").fetchone() != (DB, "railway_ingest"):
-        raise ValueError("Wrong pilot database or role")
+def guard(db, target):
+    if db.execute("SELECT current_database(),current_user").fetchone() != (TARGETS[target], "railway_ingest"):
+        raise ValueError("Wrong target database or role")
 
 
 def check_file(part):
@@ -98,9 +98,13 @@ def transfer(db, batch: Batch, publish: bool):
     return batch_id, 0 if previous else batch.count
 
 
-def load(db, batch: Batch, publish=False) -> dict:
+def load(db, batch: Batch, publish=False, *, target='test') -> dict:
     """Log the attempt independently. Commit rows, pointer and success together."""
-    guard(db)
+    guard(db, target)
+    if target == "main":
+        expected = {"historical": "2025-01", "national": "2025-01", "points": "2026-12-26"}
+        if batch.scope != "full" or batch.period != expected[batch.source]:
+            raise ValueError("Outside approved main scope")
     started = time.monotonic()
     run = uuid4()
     db.execute("""INSERT INTO raw.ingestion_run
@@ -124,8 +128,8 @@ def load(db, batch: Batch, publish=False) -> dict:
                 seconds=round(time.monotonic()-started,4))
 
 
-def status(db, source, period):
-    guard(db)
+def status(db, source, period, *, target='test'):
+    guard(db, target)
     with db.cursor(row_factory=dict_row) as cursor:
         cursor.execute("""
             SELECT r.run_id,r.started_at,r.status,r.error_category,r.inserted_rows,

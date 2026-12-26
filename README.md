@@ -5,11 +5,11 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M3-E — Isolated PostgreSQL raw pilot.** All four sources support
+**M3-F — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.
 See the [historical contract review](docs/profiling/HISTORICAL_SCHEMA.md).
 The [raw pilot](docs/setup/RAW_LOAD.md) stores 7,451 observations across three
-distinct grains. The historical prefix remains inactive.
+distinct grains. The separate main database holds 1,965,004 historical records pending publication review.
 See the [approved design](docs/architecture/INGESTION_DESIGN.md)
 and [M1 findings](docs/profiling/M1_SUMMARY.md).
 

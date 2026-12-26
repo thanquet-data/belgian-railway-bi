@@ -1,5 +1,10 @@
 # Ingestion CLI | Plans, bounded acquisition, validation and raw loading
 
+For M3-F see the [January run and commands](../profiling/2025_01_HISTORICAL_PROFILE.md).
+The default load and status target remains test. Only --target main selects
+railway_bi. Publication of historical batches is locked. The authorized
+full transfer has already run. Do not repeat without a new budget.
+
 See the [M3-E PostgreSQL guide](RAW_LOAD.md) for load, status, explicit
 publication, failure recovery and the read-only pilot reconciliation.
 

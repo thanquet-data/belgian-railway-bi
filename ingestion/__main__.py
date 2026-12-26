@@ -21,11 +21,11 @@ def database_command(args, plan=None):
         if args.command == "load":
             batch = m1_snapshot() if args.m1_points else verified_input(args.manifest)
             check_publication(batch, args.publish)
-            with connect() as db:
-                result = load(db, batch, args.publish)
+            with connect(target=args.target) as db:
+                result = load(db, batch, args.publish, target=args.target)
         else:
-            with connect() as db:
-                result = status(db, plan["source_id"], plan["requested_period"]["value"])
+            with connect(target=args.target) as db:
+                result = status(db, plan["source_id"], plan["requested_period"]["value"], target=args.target)
         print(json.dumps(result, default=str, indent=2))
         return 0
     except psycopg.Error as error:
@@ -43,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     loader = commands.add_parser("load", help="Load verified pilot data", allow_abbrev=False)
+    loader.add_argument("--target", choices=["main","test"], default="test")
     choice = loader.add_mutually_exclusive_group(required=True)
     choice.add_argument("--manifest", type=Path)
     choice.add_argument("--m1-points", action="store_true")
@@ -61,11 +62,13 @@ def main(argv: list[str] | None = None) -> int:
                          help="Operational points capture date (UTC)")
     periods.add_argument("--date", metavar="YYYY-MM-DD", action="append",
                          help="Daily J-1 service date")
-    commands.add_parser("status", parents=[common], allow_abbrev=False, help="List pilot attempts")
+    status_cmd = commands.add_parser("status", parents=[common], allow_abbrev=False, help="List pilot attempts")
     commands.add_parser("plan", parents=[common], allow_abbrev=False,
                         help="Print a JSON plan without downloading")
+    status_cmd.add_argument("--target", choices=["main","test"], default="test")
     fetch = commands.add_parser("fetch", parents=[common], allow_abbrev=False,
-                                help="National response or strictly bounded historical prefix")
+                                help="National response or bounded historical acquisition")
+    fetch.add_argument("--full", action="store_true", help="January 2025 only, 700 MiB cumulative")
     fetch.add_argument("--prefix-only", action="store_true",
                        help="Historical only: 5 MiB catalogue and 1 MiB CSV prefix")
     fetch.add_argument("--max-mib", type=int, action="append", required=True,
@@ -108,7 +111,10 @@ def main(argv: list[str] | None = None) -> int:
         historical = plan["source_id"] == "historical"
         if plan["source_id"] not in ("historical", "national"):
             parser.error("Live points and daily acquisition are disabled")
-        if historical != args.prefix_only or (historical and args.max_mib != [1]):
+        if args.full:
+            if not historical or args.prefix_only or values != ["2025-01"] or args.max_mib != [700]:
+                parser.error("Full acquisition requires historical January 2025 and --max-mib 700")
+        elif historical != args.prefix_only or (historical and args.max_mib != [1]):
             parser.error("Historical fetch requires --prefix-only --max-mib 1 (catalogue: 5 MiB)")
         cap = plan["download"]["max_mib"]
         if not historical and (cap is None or args.max_mib[0] > cap):
@@ -121,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
         root = Path(__file__).resolve().parents[1] / "data" / "ingestion"
         try:
             if historical:
-                manifest = historical_prefix(plan, root)
+                manifest = historical_prefix(plan, root, full=args.full)
             else:
                 manifest = national(plan, root, args.max_mib[0] * 1024**2)
         except TransferError as error:

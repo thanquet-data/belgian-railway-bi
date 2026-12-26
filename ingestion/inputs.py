@@ -69,8 +69,9 @@ def verified_input(path: Path, store: Path = STORE) -> Batch:
     source = report["source"]
     if source not in ("historical", "national"):
         raise ValueError("Unsupported pilot source or run ID")
-    if source == "historical" and report["scope"] != "partial":
-        raise ValueError("Full historical loading is outside M3-E")
+    if source == "historical" and report["scope"] == "full":
+        if not report.get("prefix_verified") or report["requested_period"] != "2025-01":
+            raise ValueError("Missing January prefix evidence")
     document = read_json(path)
     if digest(path) != report["manifest_sha256"]:
         raise ValueError("Manifest changed")
@@ -90,5 +91,7 @@ def verified_input(path: Path, store: Path = STORE) -> Batch:
 
 
 def check_publication(batch: Batch, publish: bool) -> None:
+    if publish and batch.source == "historical":
+        raise ValueError("Historical publication is locked")
     if publish and batch.scope != "full":
         raise ValueError("Partial batches cannot be published")

@@ -44,6 +44,20 @@ class InputTests(unittest.TestCase):
         self.assertNotEqual(replace(batch,parts=(first,other)).fingerprint,
                             replace(batch,parts=(other,first)).fingerprint)
 
+    def test_main_requires_explicit_target(self):
+        from unittest.mock import Mock
+        from ingestion.load import guard
+        db = Mock()
+        db.execute.return_value.fetchone.return_value = ("railway_bi", "railway_ingest")
+        with self.assertRaises(ValueError):
+            guard(db, "test")
+        guard(db, "main")
+
+    def test_historical_hold(self):
+        batch = verified_input(self.path, self.root)
+        with self.assertRaises(ValueError):
+            check_publication(replace(batch, source="historical"), True)
+
     def test_wrong_report(self):
         self.report.write_text("{}")
         with self.assertRaisesRegex(ValueError,"Saved report"):

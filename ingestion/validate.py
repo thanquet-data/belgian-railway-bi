@@ -139,11 +139,13 @@ def historical_date(value: str) -> str:
     raise ValueError("Expected historical date DDMMMYYYY")
 
 
-def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str]) -> dict:
+def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str] | dict) -> dict:
     """Count complete logical records and retain bounded diagnostics on rejects."""
     info = {}
     missing, anomalies, dates = Counter(), Counter(), Counter()
     ids, unmatched = set(), set()
+    trains, codes, types, zeros = set(), Counter(), Counter(), Counter()
+    name_matches = located = 0
     complete = rejected = matched = 0
     examples = []
     for values in csv_records(path, partial, info):
@@ -179,11 +181,25 @@ def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str
             if len(examples) < 10:
                 examples.append({"position": complete, "reason": str(error)})
             continue
+        if not partial:
+            if row["TRAIN_NO"]:
+                trains.add(row["TRAIN_NO"])
+            codes[row["THOP1_COD"]] += 1
+            types[row["CIRC_TYP"]] += 1
+            for event in ("ARR", "DEP"):
+                delay = row["DELAY_" + event]
+                if delay and int(delay) == 0:
+                    zeros[event] += 1
         key = row["PTCAR_NO"]
         if key:
             ids.add(key)
             if key in point_ids:
                 matched += 1
+                if not partial and isinstance(point_ids, dict):
+                    point = point_ids[key]
+                    name_matches += point["longnamedutch"] == row["PTCAR_LG_NM_NL"]
+                    geo = point["geo_point_2d"]
+                    located += int(bool(geo and geo.get("lat") is not None and geo.get("lon") is not None))
             else:
                 unmatched.add(key)
     if not complete:
@@ -192,6 +208,9 @@ def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str
     expected = {f"{month}-{day:02d}" for day in range(1, calendar.monthrange(year, number)[1]+1)}
     gaps = sorted(expected - dates.keys())
     return {
+        **({} if partial else {"monthly": {"train_numbers": len(trains),
+            "THOP1_COD": dict(codes), "CIRC_TYP": dict(types), "zeros": dict(zeros),
+            "name_matches": name_matches, "located": located, "unmatched": sorted(unmatched)}}),
         "csv": info, "complete_records": complete, "accepted": complete - rejected,
         "rejected": rejected, "reject_examples": examples, "missing": dict(missing),
         "observed_dates": dict(sorted(dates.items())), "anomalies": dict(anomalies),
@@ -246,6 +265,17 @@ def verify_archive(document: dict, root: Path) -> Path:
     return path
 
 
+def check_prefix(archive: Path, root: Path) -> None:
+    """Compare exact bytes to the immutable M3-D archive and preflight size."""
+    sha = "6685fcd790bfb5b2909d6c2a6657669c92dc8104a95d8a03ebeadb79a9d38770"
+    prefix = root / "archive/historical/2025-01/partial" / (sha + ".csv")
+    if archive.stat().st_size != 329488802 or digest(prefix) != sha:
+        raise ValueError("January file size or M3-D archive changed")
+    with archive.open("rb") as stream:
+        if stream.read(1048576) != prefix.read_bytes():
+            raise ValueError("First MiB differs from M3-D")
+
+
 def validate_manifest(path: Path, root: Path = STORE) -> dict:
     """Return a structured report even on invalid input. Never promote a batch."""
     report = {"report_version": 1, "manifest": path.name, "status": "blocked",
@@ -262,7 +292,12 @@ def validate_manifest(path: Path, root: Path = STORE) -> dict:
                       scope=evidence["scope"], sha256=evidence["sha256"])
         if source == "historical":
             files = m1_files()
-            ids = {row["ptcarid"] for row in m1_points(files)}
+            ids = {row["ptcarid"]: row for row in m1_points(files)}
+            if not partial:
+                if period != "2025-01":
+                    raise ValueError("Full validation restricted to January 2025")
+                check_prefix(archive, root)
+                report["prefix_verified"] = True
             report.update(historical_profile(archive, period, partial, ids))
             report["reference_snapshot"] = "2026-12-26"
             if report["blocking"]:

@@ -54,6 +54,22 @@ class AdapterTests(unittest.TestCase):
             self.assertEqual(prefix.args[1], URL)
             self.assertEqual(prefix.kwargs, {"max_bytes": MIB, "prefix_bytes": MIB})
 
+    def test_only_approved_full_month(self):
+        plan = build_plan(load_config(), "historical", "month", "2025-02")["plan"]
+        with patch("ingestion.acquire.acquire") as fetch, self.assertRaises(ValueError):
+            historical_prefix(plan, Path("."), full=True)
+        fetch.assert_not_called()
+
+    def test_full_budget(self):
+        plan = build_plan(load_config(), "historical", "month", "2025-01")["plan"]
+        with tempfile.TemporaryDirectory() as work, patch("ingestion.acquire.acquire") as fetch:
+            path = Path(work) / "catalogue.json"
+            path.write_text(json.dumps(page(ENTRY, total=1)))
+            fetch.side_effect = [{"acquisition": {"archive_path": path.name, "run_id": "test"}}, {}]
+            historical_prefix(plan, path.parent, full=True)
+            self.assertEqual(fetch.call_args_list[0].kwargs, {"max_bytes": 5 * MIB})
+            self.assertEqual(fetch.call_args_list[1].kwargs, {"max_bytes": 700 * MIB})
+
     def test_stable_pagination(self):
         pages = [page(point("02"), point("9")), page(point("10"))]
         def provider(query):

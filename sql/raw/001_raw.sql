@@ -1,7 +1,9 @@
--- One-time migration in the isolated pilot database. Run as the owner.
+-- One-time migration for an explicitly selected target. Run as the owner.
 DO $$ BEGIN
-    IF current_database() <> 'railway_ingestion_test' THEN
-        RAISE EXCEPTION 'Wrong pilot database';
+    IF current_database() <> 'railway_ingestion_test' AND
+       (current_database() <> 'railway_bi' OR
+        current_setting('railway.deploy_target', true) IS DISTINCT FROM 'railway_bi') THEN
+        RAISE EXCEPTION 'Wrong deployment database';
     END IF;
 END $$;
 CREATE SCHEMA raw;
