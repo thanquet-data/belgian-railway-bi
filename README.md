@@ -5,8 +5,9 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M0 — Scope and environment setup.** No pipeline, analytical results or
-dashboards are available yet.
+**M1 — Data discovery under review.** See the [findings and limitations](docs/profiling/M1_SUMMARY.md).
+The repository contains local exploratory analyses. Database work, ingestion
+and dashboards are planned.
 
 ## Business question
 
@@ -22,9 +23,9 @@ the Belgian railway network?
 
 ## Initial scope
 
-Start with a small historical sample, then cover one complete month in
-the first one-page report (M5). January 2025 is a candidate period.
-Availability and coverage will be checked in M1.
+Discovery used a daily extract, a monthly aggregate and a point reference.
+January 2025 remains the candidate for the one-page M5 report. The historical
+file link responded successfully. Its schema and complete coverage remain open.
 
 Later work includes a larger history, daily ingestion and automated quality
 checks (M6), and a three-page report (M7). Potential extensions include
@@ -49,7 +50,7 @@ Public sources → Python → Raw file archive → PostgreSQL → dbt → Power 
 
 ## Data sources and analytical principles
 
-The project will use public Infrabel data and relevant reference datasets.
+The project uses public Infrabel data and reference datasets.
 See the [source register](DATA_SOURCES.md) for candidates and limitations.
 
 - Preserve original files and document missing observations and data quality issues.
@@ -77,8 +78,23 @@ Verify the environment directly without activating it.
 ```
 
 Expect Python 3.13.x, an executable and pip under `.venv`, and `True`.
-M0 requires no additional packages. Keep raw files under `data/` and
+Keep raw files under `data/` and
 local secrets in `.env`. Review staged changes before committing.
+
+## Reproduce M1 locally
+
+Use the environment above with [requirements.txt](requirements.txt) and the
+17 local JSON files listed in the [manifest](docs/profiling/SAMPLE_MANIFEST.md).
+These files are excluded from Git. A clone alone cannot reproduce the snapshot.
+For a fresh virtual environment, install dependencies once with
+`.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+With the original inputs in place, run these read-only commands from the root.
+
+```powershell
+.\.venv\Scripts\python.exe -B analysis\inspect_samples.py
+.\.venv\Scripts\python.exe -B analysis\profile_samples.py
+.\.venv\Scripts\python.exe -B analysis\analyze_keys.py
+```
 
 ## Documentation
 

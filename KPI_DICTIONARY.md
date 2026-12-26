@@ -1,6 +1,16 @@
 # KPI dictionary — draft for validation
 
-No calculated results at this stage. All proposed formulas must be verified against actual files and business definitions.
+## M1 evidence and scope
+
+The [January 2025 national record](docs/profiling/KEY_ANALYSIS.md) passes an internal check:
+`100 × reg / tel = 100 × 105054 / 115021 = 91.33%` rounded to two decimals,
+matching unneutralized `regelmaat`. Count measurements at domestic termini and
+applicable Brussels junction entries. Keep neutralized and year-to-date fields separate.
+
+Operational formulas remain provisional. Preserve signed delays and flag the
+16 unexplained +50 second arrival differences. Exclude unknown delays and
+report a rate as unavailable when its denominator is zero. Do not count
+candidate train groups as validated journeys. Independent SQL checks remain pending.
 
 | KPI | Proposed calculation / scope | Grain / caveat |
 | --- | --- | --- |

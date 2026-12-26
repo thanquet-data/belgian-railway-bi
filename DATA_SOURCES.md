@@ -1,6 +1,6 @@
-# Infrabel source register — M1-A / M1-B
+# Infrabel source register — M1 discovery
 
-Checked 2026-12-26 (Europe/Brussels). Public metadata only. No observation rows, KPI values or data files acquired. Counts are API snapshots, not local profiles.
+Checked 2026-12-26 (Europe/Brussels). Inventory counts below are API snapshots from M1-A/B. See the [manifest](docs/profiling/SAMPLE_MANIFEST.md) for subsequent local acquisitions.
 
 ## Verified inventory
 
@@ -17,7 +17,7 @@ All four Infrabel dataset pages returned HTTP 200. Publisher names come from the
 
 All four metadata entries specify [Infrabel CC0 Universal](https://infrabel.opendatasoft.com/pages/license/). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) permits copying, modification and redistribution, including commercial reuse, without mandatory attribution. Cite Infrabel, dataset, URL and retrieval date for traceability. Avoid implying endorsement. Other rights and API limits are separate. Keep raw files outside Git.
 
-The schema links above are public [Explore API v2.1](https://help.opendatasoft.com/apis/ods-explore-v2/) endpoints. Anonymous requests worked without a key. Append `/records?limit=0` for counts (tested on all four), or `/exports` for format discovery. All advertised CSV, JSON, JSONL, XLSX and Parquet among others. Points also offer GeoJSON, KML and SHP. No export was requested. Full export sizes, actual sample byte sizes and portal-specific quotas are unknown. Use `where` to filter, `select` to project columns and `limit` to bound rows. Row limits do not bound bytes.
+The schema links above are public [Explore API v2.1](https://help.opendatasoft.com/apis/ods-explore-v2/) endpoints. Anonymous requests worked without a key. Append `/records?limit=0` for counts (tested on all four), or `/exports` for format discovery. All advertised CSV, JSON, JSONL, XLSX and Parquet among others. Points also offer GeoJSON, KML and SHP. No export was requested. Full export sizes and portal-specific quotas remain unknown. Use `where` to filter, `select` to project columns and `limit` to bound rows. Row limits do not bound bytes.
 
 ## January 2025 and documented schemas
 
@@ -50,11 +50,12 @@ Each morning replaces the previous snapshot. Check actual `datdep` at acquisitio
 
 Despite the catalogue's equivalence claim, the daily API lists lowercase counterparts of the historical fields **except PTCAR_NO**. Dates are date fields, times and identifiers text, delays integers. This supports introductory profiling but cannot validate the historical point key, January coverage or monthly KPIs.
 
-## Proposed M1-C (pending approval)
+## Acquired in M1-C and M1-F
 
-- Cap cumulative transfers at 5 MiB (5,242,880 bytes) per source. Start with 100 J-1 records, one January national record and 50 operational points separately. Use limited JSON responses, check size before and during transfer, and stop at the cap. No full exports.
-- Keep January 2025 as the historical target. Prefer J-1 for practice over partial CSV extraction. Range support is only advertised. A prefix could truncate records and bias coverage. Revisit historical sampling separately. Daily automation stays in M6.
-- Preserve original response bytes locally. Record public URL, filters, ordering, UTC retrieval time, license, periods, size, row count, partial status and SHA-256. No claims of representativeness.
+- J-1: first 100 records of 48,211 API matches, all dated 2026-12-25. The earlier metadata count of 70,028 differs for an unknown reason. The response lacks PTCAR_NO.
+- National: one January 2025 record. Its published rate agrees with the measurement counts.
+- Points: a first page of 50 followed by 14 separate pages covering all 1,359 IDs. The 50 are already included. Exact name candidates are exploratory.
+- All transfers stayed within the 5 MiB per-source budget. The historical CSV remains unexamined. See the [M1 review](docs/profiling/M1_SUMMARY.md) for scope and open questions.
 
 ## Deferred sources (not checked in this block)
 

@@ -8,7 +8,10 @@
 | Approved by owner | Add directories as needed, write technical documentation in English and explain in French | Keep the project accessible to beginners and portfolio readers |
 | Approved by owner | Local first, Docker and PostgreSQL in M2, dbt in M4, Power BI in M5, GitHub Actions and J-1 ingestion in M6 | Introduce tools progressively |
 | Approved by owner | Profile a small sample before a one-month MVP | Limit debugging time and validate coverage |
-| Candidate | January 2025 | Check availability and completeness in M1 |
+| Approved by owner | M1 discovery on local JSON with pandas in .venv | Use J-1 for practice and the direct Infrabel point reference for candidate matching |
+| Candidate | January 2025 historical MVP | Catalogue and HEAD confirmed availability. CSV content, completeness and keys remain unchecked |
+| Open | Journey and call identifiers, PTCAR mapping | One holiday sample cannot establish unique keys or historical point validity |
+| Open | Arrival delay discrepancies | Preserve reported delays while investigating 16 differences of +50 seconds |
 | Approved by owner | One report page in M5, three in M7 | Validate the MVP before expanding |
 | Approved by owner | Show official aggregates alongside independent operational metrics | Compare only compatible populations |
 | Approved by owner | Keep repository private until M8 release review | Avoid premature disclosure of unfinished work or secrets |
