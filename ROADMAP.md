@@ -1,21 +1,28 @@
-# Roadmap — Learning by building
+# Roadmap — Portfolio delivery
 
-Planning assumption: 20+ hours/week, beginner profile. Target 8 weeks, approximately 150–190 hours, adjustable after first week. Prioritize a verified working MVP over completing all Stretch items.
+Week numbers are original planning estimates. Prioritize a verified one-month MVP and explain technical choices through delivered work. M0 and M1 are approved. M2 is closed with revised scope. M3-A is a design review only.
 
 | Milestone | Target | Learn by doing | Exit criterion |
 | --- | --- | --- | --- |
 | M0 — Scope & setup | Week 1 | Git basics, terminal, VS Code, project documentation | Repository opened locally, baseline docs reviewed, installation checks run |
 | M1 — Data discovery | Week 1–2 | Python basics, CSV, types, pandas or standard library, descriptive SQL reasoning | Real small sample, actual source profile, candidate keys and gaps documented |
-| M2 — Storage & SQL | Week 2 | Docker concepts, PostgreSQL, SQL SELECT/JOIN/GROUP BY | Database starts locally; sample loaded; 5–10 independently checked queries |
-| M3 — Ingestion | Week 3 | Python functions, logging, errors, repeatable loads, pytest | Archived source, audit metadata; same input rerun without inflated rows |
+| M2 — Storage & SQL | Week 2 | Docker, PostgreSQL, sample loading | Closed after M2-D delivery. Remaining exercises waived. See scope below |
+| M3 — Ingestion | Week 3 | Source contracts, archives, transactional loads and tests | [M3-A design and M3-B–G gates](docs/architecture/INGESTION_DESIGN.md). Traceable, repeatable loads with independent counts |
 | M4 — Transformation | Week 4 | dbt sources/ref, staging, models, keys and tests | dbt build passes on actual sample; grain and reconciliation documented |
 | M5 — BI MVP | Week 5 | Relationships, dates, DAX measures, filter context, visual choices | One page, verified KPIs, comparison to published data only on matching perimeter |
 | M6 — Scale & automation | Week 6 | Incremental ingestion, missing batches, CI, scheduling | Larger history loaded incrementally, tests in Actions; persistent-data strategy documented |
 | M7 — Final report | Week 7 | DAX, design, drill-through, analysis and scenarios | Three pages, validated measures and an analysis note based on actual results |
 | M8 — Portfolio | Week 8 | README, documentation, video and interview preparation | Reproducible clean run; public repository reviewed, demo and CV entry |
 
-## Weekly method
-Approximately 25% learning, 55% implementation, 20% verification/documentation; adapt as needed. For each phase: learn one concept, implement a small task with Codex, execute and interpret results, explain it yourself, commit after review.
+## M2 closeout and validation schedule
+
+- M2-A–D delivered a local persistent PostgreSQL lab and a [verified sample replay](docs/setup/LAB_DATA_LOAD.md). Keep the lab and its scripts for reference.
+- M2-E external SQL practice was reported by the owner. The [local exercise record](docs/learning/SQL_FUNDAMENTALS.md) remains separate. Remaining M2-E and M2-F exercises are waived. The original 5–10 query exercise target is retired.
+- M2-G full SQL/Python reconciliation is deferred. Check source-to-raw counts and replays at M3-G, reconcile typed values, keys, joins and delays in M4, then check comparable KPI populations independently in M5. Record input versions, queries, expected and actual results and unexplained differences at each gate.
+
+## Delivery method
+
+Agree on one bounded step, document decisions and evidence, then review the diff. Explain concepts through actual portfolio tasks. The owner chooses when to commit or publish.
 
 ## Week 1 — detailed
 1. Create a private GitHub repository; clone/open it locally. Learn status, diff, add, commit, push.

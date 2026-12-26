@@ -10,7 +10,8 @@ applicable Brussels junction entries. Keep neutralized and year-to-date fields s
 Operational formulas remain provisional. Preserve signed delays and flag the
 16 unexplained +50 second arrival differences. Exclude unknown delays and
 report a rate as unavailable when its denominator is zero. Do not count
-candidate train groups as validated journeys. Independent SQL checks remain pending.
+candidate train groups as validated journeys. M2-D checked sample load integrity
+in SQL. Independent KPI reconciliation remains scheduled for M5.
 
 | KPI | Proposed calculation / scope | Grain / caveat |
 | --- | --- | --- |

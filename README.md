@@ -5,7 +5,9 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M2 — Local PostgreSQL lab.** M1 discovery is complete. See the
+**M3-A — Ingestion design under review.** M2 closed with a working local lab.
+The [pipeline design and delivery gates](docs/architecture/INGESTION_DESIGN.md)
+are proposals. Implementation and historical acquisition are pending. See the
 [findings and limitations](docs/profiling/M1_SUMMARY.md).
 The database starts with an empty `lab` schema. The [M2-D load guide](docs/setup/LAB_DATA_LOAD.md)
 shows how to load and verify the three local sample tables.
