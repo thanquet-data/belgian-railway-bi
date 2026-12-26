@@ -1,0 +1,54 @@
+# Public M1 metadata. Download settings are local policy, not provider limits.
+[download]
+timeout_seconds = 30
+deadline_seconds = 1800
+attempts = 3
+chunk_bytes = 1048576
+
+[sources.historical]
+description = "Monthly catalogue linking to raw passenger train call files"
+dataset = "stiptheid-gegevens-maandelijksebestanden"
+url = "https://opendata.infrabel.be/explore/dataset/stiptheid-gegevens-maandelijksebestanden/"
+mode = "catalogue_file"
+format = "csv"
+frequency = "monthly"
+period = "month"
+license = "CC0-1.0"
+contract = "provisional"
+
+[sources.national]
+description = "National monthly punctuality measurements"
+dataset = "nationale-stiptheid-per-maand"
+url = "https://opendata.infrabel.be/explore/dataset/nationale-stiptheid-per-maand/"
+mode = "filtered_api"
+format = "json"
+frequency = "monthly"
+period = "month"
+license = "CC0-1.0"
+contract = "confirmed"
+max_mib = 5
+
+[sources.points]
+description = "Operational point reference snapshot"
+dataset = "operationele-punten-van-het-netwerk"
+url = "https://opendata.infrabel.be/explore/dataset/operationele-punten-van-het-netwerk/"
+mode = "paged_api"
+format = "json"
+frequency = "quarterly"
+period = "snapshot"
+license = "CC0-1.0"
+contract = "confirmed"
+page_size = 100
+max_mib = 5
+
+[sources.daily]
+description = "Previous-day passenger train calls, replaced daily"
+dataset = "ruwe-gegevens-van-stiptheid-d-1"
+url = "https://opendata.infrabel.be/explore/dataset/ruwe-gegevens-van-stiptheid-d-1/"
+mode = "paged_api"
+format = "json"
+frequency = "daily"
+period = "date"
+license = "CC0-1.0"
+contract = "confirmed"
+page_size = 100

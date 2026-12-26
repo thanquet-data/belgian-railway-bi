@@ -1,8 +1,8 @@
 # M3-A | Infrabel ingestion design
 
-**Status: proposal for review.** M2 closed with a working lab and waived
-remaining SQL exercises. Implementation starts only after approval of M3-B.
-No historical CSV was downloaded. No commands below exist yet.
+**Status: architecture approved.** [M3-B offline planning](../setup/INGESTION_CLI.md)
+is implemented. Acquisition, validation and database loading remain future work.
+No historical CSV was downloaded.
 
 ## 1. Design decision
 
@@ -96,6 +96,19 @@ with placeholders only. Do not log full connection strings or auth headers.
 | national | YYYY-MM, published monthly aggregate | Verify requested maand, declared dimensions, result count and field set. Expect one match under the current filter. Flag zero or multiple matches. Keep original decimals and neutralized/YTD measures separate. |
 | points | UTC snapshot date and capture time, one operational point record | Order by ptcarid, check contiguous offsets, page sizes, stable total, missing and repeated IDs. Compare unique IDs with total. Recheck source revision if available. No assumption of historic validity. |
 | daily | Explicit service date YYYY-MM-DD, daily calls | Daily replacement can race retrieval. Check every datdep against the requested date, pagination and revision. If stale, retain evidence and mark unavailable. Never relabel a later snapshot. |
+
+**Historical excerpt gate (M3-D/E).** Before finalizing the historical reader
+or historical raw tables, seek approval for a small January 2025 byte range.
+Require an explicit cumulative byte cap, identity encoding, HTTP 206 and a
+matching Content-Range starting at zero. Close the response immediately if
+the server ignores the range or returns inconsistent headers. Never fall back
+to a full transfer. Preserve the partial response separately with its range
+and hash. Inspect only complete CSV records, accounting for quoted newlines
+and a possibly truncated final character or record. Check the header, dialect,
+encoding and PTCAR_NO. A prefix cannot establish monthly coverage or keys.
+If safe sampling fails, document the blocker, keep the historical reader and
+DDL provisional, and continue testing with labelled fixtures. Revisit the
+contract on the approved M3-F file. No sampling is authorized by M3-B.
 
 **Historical gate.** January 2025 is the first target. M1 verified a link
 and HEAD size of 329,488,802 bytes (314.23 MiB), without reading its contents.
@@ -205,8 +218,8 @@ attempts. Exit zero for success or verified replay and nonzero for missing
 inputs, rejected contracts, network or database errors. A dry plan never
 contacts the network or database.
 
-Illustrative PowerShell interface, **not implemented**. Replace placeholders
-before use. Fetch only after a separate acquisition decision.
+Only the first command after setting the Python path is implemented. All
+subsequent commands are design examples. Fetch requires a separate decision.
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
@@ -227,8 +240,8 @@ $py = ".\.venv\Scripts\python.exe"
 | --- | --- | --- |
 | M3-B | Offline CLI, config, manifest and contracts | Valid plans for four sources, invalid period rejected, deterministic fingerprint, no secret output or network. Historical contract explicitly provisional. |
 | M3-C | Local archive and bounded HTTP client | Synthetic server tests cover timeout, 429, 404, interrupted and oversized bodies, pagination drift and hash mismatch. No incomplete manifest accepted. |
-| M3-D | Readers and validation | Reproduce M1 counts offline, distinguish preview from full snapshot, test synthetic historical CSV with quoted delimiters, multiline records, nulls, duplicate headers and schema changes. Daily and monthly schema tests fail on incompatible inputs. |
-| M3-E | PostgreSQL raw pilot and transaction tests | Approved isolated PostgreSQL test database, independent row and hash checks, second load adds zero, concurrent replay safe, forced COPY failure rolls back, previous revision preserved, lab untouched. |
+| M3-D | Readers and validation | Apply the excerpt gate above or document deferral. Reproduce M1 counts offline, distinguish preview from full snapshot, test synthetic CSV dialect, multiline records, nulls, duplicate headers and schema changes. Reject incompatible source contracts. |
+| M3-E | PostgreSQL raw pilot and transaction tests | Keep historical DDL provisional until real CSV review. Approved isolated test database, independent row and hash checks, second load adds zero, concurrent replay safe, forced COPY failure rolls back, previous revision preserved, lab untouched. |
 | M3-F | First authorized historical acquisition and comparison | Separate budget approval before transfer. Document actual January header, dialect, PTCAR, day coverage and resource use. Review contract before release. Validate monthly statistics and point snapshot separately. Local pilot before full COPY. Block publication if historical evidence is insufficient. |
 | M3-G | End-to-end replay, SQL/Python checks and runbook | Reproduce from archived bytes without HTTP, reconcile files, counts, dates, missingness, negative delays and anomalies with independent SQL. Exercise recovery and revision selection. Record commands, timings, disk use, gaps and evidence for M4. |
 

@@ -11,7 +11,8 @@
 | Approved by owner | M1 discovery on local JSON with pandas in .venv | Use J-1 for practice and the direct Infrabel point reference for candidate matching |
 | Approved by owner | Close M2 after the verified M2-D lab load, retain exercises and waive remaining SQL drills | Prioritize portfolio delivery and explain implementation choices |
 | Approved by owner | Defer broader SQL/Python reconciliation to future validation phases | Preserve the completed M2-D load checks and track remaining evidence in the roadmap |
-| Proposed | [M3 ingestion design](docs/architecture/INGESTION_DESIGN.md) | Review before implementing M3-B. J-1 live capture remains in M6 |
+| Approved by owner | [M3 ingestion design](docs/architecture/INGESTION_DESIGN.md) using modular Python, Psycopg 3 COPY, immutable archives, JSON manifests and versioned PostgreSQL batches | Deliver incrementally. Live J-1 capture remains in M6 |
+| Approved by owner | Seek a small, bounded January 2025 CSV excerpt before finalizing M3-D historical parsing and M3-E historical raw tables | Require reliable partial access and an approved transfer cap. If unavailable, keep the historical contract provisional. Full download remains in M3-F unless explicitly rescheduled |
 | Candidate | January 2025 historical MVP | Catalogue and HEAD confirmed availability. CSV content, completeness and keys remain unchecked |
 | Open | Journey and call identifiers, PTCAR mapping | One holiday sample cannot establish unique keys or historical point validity |
 | Open | Arrival delay discrepancies | Preserve reported delays while investigating 16 differences of +50 seconds |

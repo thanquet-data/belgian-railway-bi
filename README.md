@@ -5,10 +5,23 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M3-A — Ingestion design under review.** M2 closed with a working local lab.
-The [pipeline design and delivery gates](docs/architecture/INGESTION_DESIGN.md)
-are proposals. Implementation and historical acquisition are pending. See the
-[findings and limitations](docs/profiling/M1_SUMMARY.md).
+**M3-B — Offline ingestion planning.** The [approved design](docs/architecture/INGESTION_DESIGN.md)
+is being delivered in stages. The CLI currently prints a versioned JSON plan.
+Acquisition and loading are future steps. See the [M1 findings](docs/profiling/M1_SUMMARY.md).
+
+Run from the repository root in PowerShell with Python 3.13:
+
+```powershell
+.\.venv\Scripts\python.exe -m ingestion --help
+.\.venv\Scripts\python.exe -m ingestion plan --source historical --month 2025-01
+.\.venv\Scripts\python.exe -m unittest discover -s tests/unit -v
+```
+
+See the [CLI guide](docs/setup/INGESTION_CLI.md) for all four sources and
+the manifest format. Planning needs only the Python standard library and
+the public TOML file. Docker and the M1 archives are optional for this step.
+
+## PostgreSQL lab
 The database starts with an empty `lab` schema. The [M2-D load guide](docs/setup/LAB_DATA_LOAD.md)
 shows how to load and verify the three local sample tables.
 
