@@ -1,18 +1,64 @@
-# Source register — initial version
+# Infrabel source register — M1-A / M1-B
 
-Official portals identified; actual file downloads, record counts, source schemas and current access conditions still require verification. Always record the URL, retrieval time, covered period, format and license shown at acquisition.
+Checked 2026-12-26 (Europe/Brussels). Public metadata only. No observation rows, KPI values or data files acquired. Counts are API snapshots, not local profiles.
 
-| Source | URL | Role / grain |
+## Verified inventory
+
+All four Infrabel dataset pages returned HTTP 200. Publisher names come from the portal. Frequency is declared, and the date is the UTC `data_processed` field, not the service date or a freshness guarantee.
+
+| Dataset and official page | Infrabel publisher | Frequency | Processed | API records | Schema |
+| --- | --- | --- | --- | ---: | --- |
+| [Monthly file catalogue](https://opendata.infrabel.be/explore/dataset/stiptheid-gegevens-maandelijksebestanden/) | Traffic Management and Services | Monthly | 2026-12-10 | 155 file references | [2 fields](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/stiptheid-gegevens-maandelijksebestanden) |
+| [National punctuality](https://opendata.infrabel.be/explore/dataset/nationale-stiptheid-per-maand/) | Traffic Management and Services | Monthly | 2026-12-10 | 131 aggregate records | [11 fields](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/nationale-stiptheid-per-maand) |
+| [Operational points](https://opendata.infrabel.be/explore/dataset/operationele-punten-van-het-netwerk/) | Assets Management | Quarterly | 2026-06-15 | 1,359 points | [18 fields](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/operationele-punten-van-het-netwerk) |
+| [Daily J-1](https://opendata.infrabel.be/explore/dataset/ruwe-gegevens-van-stiptheid-d-1/) | Traffic Management and Services | Daily replacement | 2026-12-25 | 70,028 records | [18 fields](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/ruwe-gegevens-van-stiptheid-d-1) |
+
+### Rights and access
+
+All four metadata entries specify [Infrabel CC0 Universal](https://infrabel.opendatasoft.com/pages/license/). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) permits copying, modification and redistribution, including commercial reuse, without mandatory attribution. Cite Infrabel, dataset, URL and retrieval date for traceability. Avoid implying endorsement. Other rights and API limits are separate. Keep raw files outside Git.
+
+The schema links above are public [Explore API v2.1](https://help.opendatasoft.com/apis/ods-explore-v2/) endpoints. Anonymous requests worked without a key. Append `/records?limit=0` for counts (tested on all four), or `/exports` for format discovery. All advertised CSV, JSON, JSONL, XLSX and Parquet among others. Points also offer GeoJSON, KML and SHP. No export was requested. Full export sizes, actual sample byte sizes and portal-specific quotas are unknown. Use `where` to filter, `select` to project columns and `limit` to bound rows. Row limits do not bound bytes.
+
+## January 2025 and documented schemas
+
+### Historical raw punctuality
+
+The catalogue contains only `mois` (date) and `link_to_data` (text). Sorting by month returned endpoints 2014-01 and 2026-11. The French description says 2019, the Dutch one 2014. Endpoint dates alone cannot establish continuity.
+
+[January catalogue lookup](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/stiptheid-gegevens-maandelijksebestanden/records?where=mois%3Ddate%272025-01-01%27&limit=1) returned one [January CSV link](https://fr.ftp.opendatasoft.com/infrabel/PunctualityHistory/Data_raw_punctuality_202501.csv). HTTP HEAD returned 200, `application/octet-stream`, 329,488,802 bytes (314.23 MiB) and `Accept-Ranges: bytes`. No body or range fetched. Catalogue filters select files only. No direct historical stop-level filter identified here. Actual CSV header, encoding, delimiter, row count, coverage of all 31 service dates and completeness remain unverified.
+
+The file description lists 19 fields for domestic and international passenger train calls. Preserve identifiers as text pending inspection.
+
+- Departure date and service details — `DATDEP`, `TRAIN_NO`, `RELATION`, `TRAIN_SERV`, `RELATION_DIRECTION`.
+- Measurement point and lines — `PTCAR_NO`, `PTCAR_LG_NM_NL`, `LINE_NO_ARR`, `LINE_NO_DEP`.
+- Planned and actual events — `PLANNED_DATE_ARR`, `PLANNED_TIME_ARR`, `REAL_DATE_ARR`, `REAL_TIME_ARR` and corresponding departure fields ending in `_DEP`.
+- Signed seconds — `DELAY_ARR`, `DELAY_DEP`. Negative values indicate early events.
+
+### National monthly punctuality
+
+[January count only](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/nationale-stiptheid-per-maand/records?where=maand%3Ddate%272025-01-01%27&limit=0) returned one match. Dates are `jaar` and `maand`. Use published `regelmaat` (%) for the unneutralized measure. Check `reg` (under six minutes) against `tel` (measurements) and inspect `min_rt` (delay minutes). Keep `regelmaatneutralisatie`, `reg_neutr` and cumulative `tel_ytd`, `reg_ytd`, `regelmaat_ytd` separate.
+
+[Official methodology](https://infrabel.be/fr/ponctualite) counts domestic arrivals at the terminus and, where applicable, the first Brussels North–South junction station encountered. Punctual means less than six minutes late. Measurements can exceed journeys. Never multiply monthly values across stops or compare all observed stops directly with this percentage.
+
+### Operational points
+
+Use the direct Infrabel publication above instead of the Mons catalogue. Fields include text `ptcarid`, `taftapcode`, `symbolicname`, French and Dutch names, classification and geographic fields `geo_point_2d` and `geo_shape`. Coordinates are schematic. Current metadata does not establish January 2025 validity. Test uniqueness and coverage before relating `PTCAR_NO` to `ptcarid`. Avoid name-only joins.
+
+### Daily fallback
+
+Each morning replaces the previous snapshot. Check actual `datdep` at acquisition. The Dutch description covers trains that ran and explains absent origin arrivals and terminal departures. Never infer cancellation or zero delay from missing values.
+
+Despite the catalogue's equivalence claim, the daily API lists lowercase counterparts of the historical fields **except PTCAR_NO**. Dates are date fields, times and identifiers text, delays integers. This supports introductory profiling but cannot validate the historical point key, January coverage or monthly KPIs.
+
+## Proposed M1-C (pending approval)
+
+- Cap cumulative transfers at 5 MiB (5,242,880 bytes) per source. Start with 100 J-1 records, one January national record and 50 operational points separately. Use limited JSON responses, check size before and during transfer, and stop at the cap. No full exports.
+- Keep January 2025 as the historical target. Prefer J-1 for practice over partial CSV extraction. Range support is only advertised. A prefix could truncate records and bias coverage. Revisit historical sampling separately. Daily automation stays in M6.
+- Preserve original response bytes locally. Record public URL, filters, ordering, UTC retrieval time, license, periods, size, row count, partial status and SHA-256. No claims of representativeness.
+
+## Deferred sources (not checked in this block)
+
+| Source | URL | Limitation |
 | --- | --- | --- |
-| Infrabel historical raw punctuality | https://opendata.infrabel.be/explore/dataset/stiptheid-gegevens-maandelijksebestanden/ | Monthly files; raw measured train stops; history described from 2019 |
-| Infrabel daily J-1 | https://opendata.infrabel.be/explore/dataset/ruwe-gegevens-van-stiptheid-d-1/ | Previous-day observations, replaced regularly; archive and check requested service date |
-| Infrabel national monthly punctuality | https://opendata.infrabel.be/explore/dataset/nationale-stiptheid-per-maand/ | Published aggregate; official measurement perimeter |
-| Operational points | https://opendata.mons.be/explore/assets/operational-points-of-the-railway-network/explore/ | Geographic reference with PTCAR identifiers; verify matching and coverage |
 | Infrabel monthly loss-of-punctuality causes | https://opendata.infrabel.be/explore/dataset/oorzaken-vertraging-per-maand/ | Aggregate scores/categories of responsibility; not individual causes |
 | Infrabel monthly cancellations | https://opendata.infrabel.be/explore/dataset/maandelijks-afgeschafte-treinen-per-operator/ | Monthly counts by operator/type, with definitions that must be checked before combining old/new series |
-| Official performance methodology | https://infrabel.be/fr/ponctualite | Reference for scope and punctuality definition |
-
-Initial priority: historical raw files, the national indicator and the geographic reference. Defer daily J-1 ingestion to M6 and other monthly datasets until after the MVP.
-Raw data normally includes service date, train number, point of measure, planned/actual times, delay seconds, line and operator; inspect sample before relying on any particular column or key.
-
-Do not impute missing delays, infer cancellations from absent records, or map published monthly responsibilities to individual stops. No passengers or causal impact metrics without adequate additional data.
