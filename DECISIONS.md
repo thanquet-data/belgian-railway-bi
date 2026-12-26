@@ -4,9 +4,13 @@
 | --- | --- | --- |
 | Approved by owner | Belgian railway performance | Belgian public data and operations BI |
 | Approved by owner | Windows, GitHub, balanced learning/delivery | Owner's profile |
-| Target / validate setup | Python, PostgreSQL, Docker, SQL, dbt, Power BI, GitHub Actions | End-to-end portfolio; use local-first, phased introduction |
-| Proposed | One month MVP, then scale | Prevent long debugging loops on large files |
-| Proposed | Use source official aggregates alongside independently computed operational metrics | Avoid comparing incompatible populations |
-| Proposed | Keep repository private until release review | Avoid premature disclosure of unfinished work or secrets |
+| Approved by owner | Python 3.13.x, local .venv with venv and pip in M0-B | Isolate the project without additional packages |
+| Approved by owner | Add directories as needed, write technical documentation in English and explain in French | Keep the project accessible to beginners and portfolio readers |
+| Approved by owner | Local first, Docker and PostgreSQL in M2, dbt in M4, Power BI in M5, GitHub Actions and J-1 ingestion in M6 | Introduce tools progressively |
+| Approved by owner | Profile a small sample before a one-month MVP | Limit debugging time and validate coverage |
+| Candidate | January 2025 | Check availability and completeness in M1 |
+| Approved by owner | One report page in M5, three in M7 | Validate the MVP before expanding |
+| Approved by owner | Show official aggregates alongside independent operational metrics | Compare only compatible populations |
+| Approved by owner | Keep repository private until M8 release review | Avoid premature disclosure of unfinished work or secrets |
 | Open | Which persistence/refresh strategy for deployed pipeline | Local development first; CI runner is ephemeral |
 | Open | Power BI publishing and PBIP format choice | Check local installation and account capabilities |

@@ -1,0 +1,51 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local editor configuration
+.vscode/
+.idea/
+
+# Local datasets
+/data/
+
+# Local databases and storage
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+/pgdata/
+
+# Logs
+*.log
+/logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# dbt generated files and local configuration
+/dbt/target/
+/dbt/dbt_packages/
+/dbt/logs/
+profiles.yml
+
+# Power BI local files and caches
+*.pbix
+*.pbit
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json

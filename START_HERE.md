@@ -3,10 +3,10 @@
 These are planning files, not a working implementation.
 
 1. Create a private GitHub repository named `belgian-railway-bi` (or use an existing empty project if you prefer).
-2. Install Git, VS Code, Python 3 and the Codex desktop client or VS Code extension if not installed. Sign in to Codex with your ChatGPT account.
+2. Check Git, VS Code, Python 3.13 and Codex. See [Local development](README.md#local-development) for the M0-B environment setup.
 3. Clone the repository using GitHub Desktop or VS Code's Git: Clone function, then open its root folder. Alternatively use `git clone` with the actual URL obtained from your GitHub repository, and `cd belgian-railway-bi`.
-4. Copy the contents of this archive into the repository root, not inside a second enclosing folder. Review files and make a first commit. Never overwrite an existing file without reviewing conflicts. Do not commit any credentials.
-5. In the VS Code PowerShell terminal run: `git --version`, `py --version`, `git status`. If Python launcher is unavailable, try `python --version`. Keep output or error for troubleshooting.
+4. If starting from an archive, place the starter files at the repository root. Review conflicts before overwriting files and never commit credentials.
+5. In the VS Code PowerShell terminal run `git --version`, `py -3.13 --version` and `git status`. If the launcher is unavailable, check the Python 3.13 executable directly.
 6. Open Codex in that folder and send the prompt below. Review its plan before allowing further work.
 
 ## First Codex task

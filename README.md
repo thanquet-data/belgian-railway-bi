@@ -1,2 +1,94 @@
-# belgian-railway-bi
-End-to-end Business Intelligence platform for monitoring Belgian railway network performance using public Infrabel data.
+# Belgian Railway Performance Analytics
+
+An independent Business Intelligence case study exploring railway punctuality
+and service reliability in Belgium using public data.
+
+## Project status
+
+**M0 — Scope and environment setup.** No pipeline, analytical results or
+dashboards are available yet.
+
+## Business question
+
+Which railway connections, measurement points and time periods should be
+investigated first to improve punctuality and service reliability across
+the Belgian railway network?
+
+## Objectives
+
+- Explore public railway data and build a reproducible local data pipeline.
+- Develop a tested analytical model and validate performance indicators.
+- Build interactive Power BI dashboards and recommend priorities for investigation.
+
+## Initial scope
+
+Start with a small historical sample, then cover one complete month in
+the first one-page report (M5). January 2025 is a candidate period.
+Availability and coverage will be checked in M1.
+
+Later work includes a larger history, daily ingestion and automated quality
+checks (M6), and a three-page report (M7). Potential extensions include
+cancellation analysis and monthly attribution of punctuality losses.
+
+## Planned technology stack
+
+| Technology | Purpose |
+| --- | --- |
+| Python 3.13 | Data discovery and ingestion |
+| PostgreSQL | Relational data storage |
+| SQL | Exploration and independent validation |
+| Docker | Local database environment |
+| dbt | Data transformation and testing |
+| Power BI | Data visualization and reporting |
+| Git and GitHub | Version control |
+| GitHub Actions | Future CI and automation |
+
+## Planned architecture
+
+Public sources → Python → Raw file archive → PostgreSQL → dbt → Power BI
+
+## Data sources and analytical principles
+
+The project will use public Infrabel data and relevant reference datasets.
+See the [source register](DATA_SOURCES.md) for candidates and limitations.
+
+- Preserve original files and document missing observations and data quality issues.
+- Distinguish observed stops, reconstructed journeys and published official indicators.
+- Never infer cancellation or zero delay from missing arrival data.
+- Validate results with independent SQL queries and document assumptions and exclusions.
+
+## Local development
+
+Use Windows, Git, VS Code and Python 3.13. Open the repository root in
+PowerShell. On first setup, if `.venv` is absent, run the following with
+the Windows Python launcher or replace `py -3.13` with the path to your
+Python 3.13 executable.
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+Verify the environment directly without activating it.
+
+```powershell
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -c "import sys; print(sys.executable); print(sys.prefix != sys.base_prefix)"
+.\.venv\Scripts\python.exe -m pip --version
+```
+
+Expect Python 3.13.x, an executable and pip under `.venv`, and `True`.
+M0 requires no additional packages. Keep raw files under `data/` and
+local secrets in `.env`. Review staged changes before committing.
+
+## Documentation
+
+- [Project brief](PROJECT_BRIEF.md)
+- [Roadmap](ROADMAP.md)
+- [KPI dictionary](KPI_DICTIONARY.md)
+- [Decision log](DECISIONS.md)
+
+## Disclaimer
+
+This independent portfolio project is not affiliated with, commissioned by
+or endorsed by Infrabel or SNCB/NMBS. Findings will depend on the availability,
+quality and published definitions of the underlying data.

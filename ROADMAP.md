@@ -20,11 +20,11 @@ Approximately 25% learning, 55% implementation, 20% verification/documentation; 
 ## Week 1 — detailed
 1. Create a private GitHub repository; clone/open it locally. Learn status, diff, add, commit, push.
 2. Install/check Git, Python, VS Code and Codex. Sign in with existing ChatGPT account.
-3. Add and review this starter kit. Commit only documentation.
+3. Review documentation and Git settings (M0-A). Create and verify a local Python 3.13 virtual environment (M0-B). Review changes before the owner commits documentation and Git settings.
 4. Ask Codex to plan a small source inventory and data profiling task (no full history).
 5. After approval, fetch a tiny actual dataset sample; record provenance and inspect schema, dates, missingness and duplicates.
 6. Explain what one observation represents, why proposed keys are not yet proven, and what cannot be inferred. Commit reviewed profiling report.
-7. Only then install or configure Docker and PostgreSQL; Power BI may be installed any time but is not yet a development task.
+7. Introduce Docker and PostgreSQL in M2 and Power BI in M5.
 
 ## Definition of done for any milestone
 A working result, documented reproduction steps, actual test evidence, review of diff, owner can explain design and limitations. Stop when scope is unclear rather than implementing guesses.

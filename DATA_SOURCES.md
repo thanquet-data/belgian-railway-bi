@@ -12,7 +12,7 @@ Official portals identified; actual file downloads, record counts, source schema
 | Infrabel monthly cancellations | https://opendata.infrabel.be/explore/dataset/maandelijks-afgeschafte-treinen-per-operator/ | Monthly counts by operator/type, with definitions that must be checked before combining old/new series |
 | Official performance methodology | https://infrabel.be/fr/ponctualite | Reference for scope and punctuality definition |
 
-Initial priority: the history raw files, daily J-1, national indicator and geographic reference. Add other monthly datasets after the MVP.
+Initial priority: historical raw files, the national indicator and the geographic reference. Defer daily J-1 ingestion to M6 and other monthly datasets until after the MVP.
 Raw data normally includes service date, train number, point of measure, planned/actual times, delay seconds, line and operator; inspect sample before relying on any particular column or key.
 
 Do not impute missing delays, infer cancellations from absent records, or map published monthly responsibilities to individual stops. No passengers or causal impact metrics without adequate additional data.
