@@ -1,8 +1,9 @@
 # Ingestion CLI | Plans, bounded acquisition, validation and raw loading
 
+For current release procedures see [M3 operations](M3_OPERATIONS.md).
 For M3-F see the [January run and commands](../profiling/2025_01_HISTORICAL_PROFILE.md).
 The default load and status target remains test. Only --target main selects
-railway_bi. Publication of historical batches is locked. The authorized
+railway_bi. All main publication requires a reviewed migration. The authorized
 full transfer has already run. Do not repeat without a new budget.
 
 See the [M3-E PostgreSQL guide](RAW_LOAD.md) for load, status, explicit
@@ -51,7 +52,7 @@ Confirmed means the JSON structure was observed on M1 inputs. Future responses
 still need validation. The historical catalogue is distinct from the CSV.
 The CSV contract stays provisional until a real header has been reviewed.
 The [excerpt gate](../architecture/INGESTION_DESIGN.md) applies before historical
-reader and table finalization. Full acquisition remains in M3-F.
+reader and table finalization. The full January acquisition ran in M3-F.
 
 ## Manifest v1
 

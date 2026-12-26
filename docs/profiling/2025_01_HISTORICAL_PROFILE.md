@@ -1,8 +1,8 @@
 # January 2025 | M3-F historical acceptance report
 
-**Loaded and reconciled, awaiting publication review.** On 2026-12-27 Brussels
+**Published in M3-G.** See the [approval and replay record](../setup/M3_OPERATIONS.md). On 2026-12-27 Brussels
 time the pipeline inserted 1,965,004 call observations in railway_bi.raw.
-All three versions remain inactive. No observed row was repaired or removed.
+All three versions were inactive at the M3-F checkpoint. No observed row was repaired or removed.
 
 ## Evidence and budget
 
@@ -68,8 +68,14 @@ recorded call. No uniqueness rule on business fields was applied.
 | 2025-01-31 | 74,644 |
 
 January 13 has the fewest observations (15,502), versus 75,393 on January 24.
-Inspect the source context before attributing this to service levels or
-missing records. Presence of all dates and exact reproduction of the file
+The other Mondays (6, 20 and 27 January) averaged 74,286.33 calls.
+January 13 recorded 79.13% fewer calls. On January 11,
+[SNCB announced a strike-related alternative service](https://press.sncb.be/la-sncb-met-en-place-un-service-alternatif-ce-lundi-13-janvier--1-train-ic-sur-3-circulera)
+starting January 12 at 22:00 and covering January 13. The drop is consistent
+with this event. It measures recorded calls and cannot establish a train
+cancellation rate or prove a single cause. Retain the day unchanged. A future
+event calendar should preserve the source, announcement date, local start
+and end, affected perimeter and planned versus observed service. Presence of all dates and exact reproduction of the file
 cannot establish that all scheduled calls were published.
 
 ## Source values and diagnostics
@@ -131,12 +137,12 @@ to full files. The first timing harness had a name collision before validation.
 It was corrected locally without another acquisition.
 
 The existing ingestion login can insert but cannot update historical rows,
-delete batches, create raw objects or use lab. The CLI rejects historical
-publication and the main current_batch table enforces historical_hold.
+delete batches, create raw objects or use lab. At M3-F the CLI rejected historical
+publication and current_batch enforced historical_hold.
 Require separate owner approval, review January 13 and unresolved diagnostics,
 recheck the exact batch UUID, fingerprint and counts, then review a separate
 transactional migration for changing the hold and selecting the approved
-version. No publication or M3-G action has run.
+version. These were the M3-F gates. Migration 002 subsequently selected the approved versions in M3-G.
 
 ## Command record
 
@@ -153,7 +159,7 @@ python -m ingestion load --target main --manifest data/ingestion/manifests/23d54
 python -m ingestion load --target main --m1-points
 ```
 
-Read-only checks for the current unpublished inventory, using the project venv
+Read-only checks for the M3-G published inventory, using the project venv
 
 ```powershell
 python -m ingestion status --target main --source historical --month 2025-01

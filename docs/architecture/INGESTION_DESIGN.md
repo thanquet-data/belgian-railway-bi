@@ -1,6 +1,6 @@
 # M3-A | Infrabel ingestion design
 
-**Status: M3-F [first full January load](../profiling/2025_01_HISTORICAL_PROFILE.md) reconciled, publication pending.** [CLI guide](../setup/INGESTION_CLI.md).
+**Status: M3-G [active selection and operations](../setup/M3_OPERATIONS.md) verified.** [CLI guide](../setup/INGESTION_CLI.md).
 The historical adapter resolves a catalogue entry then requests a strict
 prefix. The national adapter retrieves one filtered response. Point pagination
 uses an injected provider tested against archived M1 pages. Live multi-page
@@ -172,7 +172,7 @@ human review. JSON is the replay input.
 
 The [pilot guide](../setup/RAW_LOAD.md) records the implemented schema,
 role, measurements and SQL reconciliation. M3-E uses railway_ingestion_test
-only. Scope participates in version identity. Explicit --publish selects a
+only. Scope participates in version identity. In the test database only, explicit --publish selects a
 full version inside the load transaction. The CSV prefix stays inactive.
 
 - `ingestion_run`: one attempt, timestamps, requested source/period, status,

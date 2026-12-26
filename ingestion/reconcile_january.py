@@ -1,4 +1,4 @@
-"""Read-only acceptance checks for the first January load before publication."""
+"""Read-only acceptance checks for the first January load after M3 publication."""
 import json
 import time
 
@@ -39,13 +39,25 @@ def compare(db):
     blanks = db.execute(sql.SQL("SELECT {} FROM raw.historical_calls").format(counts)).fetchone()
     if any(n != report["missing"].get(k,0) for k,n in zip(HISTORICAL,blanks,strict=True)):
         raise ValueError("Empty fields differ")
+    selected = db.execute("""SELECT source,period,batch_id::text,fingerprint FROM raw.current_batch
+        JOIN raw.batch USING(source,period,batch_id,scope) ORDER BY source""").fetchall()
+    if selected != [
+        ("historical","2025-01","fe92e716-01c7-4921-93b0-2ffbd3952f7d",
+         "00ac8d75ba9e24d3738748a4af5a92c5df7126d46d444c4a79844f6e1e7bd192"),
+        ("national","2025-01","be7be41e-5904-4705-af08-1f9f85a701e7",
+         "39758bcb36259b56ae6824d237bd35721853d75c20a1c0c054d915e633d57229"),
+        ("points","2026-12-26","1612053e-27f8-4aba-8331-be7d8001dd8c",
+         "912416925c3e69b8983ca8f83654dc0588035543a09f066ffc16472480e125c9")]:
+        raise ValueError("January active versions changed")
     totals = db.execute("""SELECT (SELECT count(*) FROM raw.historical_calls),
         (SELECT count(*) FROM raw.operational_points),
         (SELECT count(DISTINCT payload->>'ptcarid') FROM raw.operational_points),
         (SELECT count(*) FROM raw.national_monthly),
         (SELECT count(*) FROM raw.batch), (SELECT count(*) FROM raw.current_batch),
-        (SELECT count(*) FROM raw.active_historical_calls)""").fetchone()
-    if totals != (expected["observations"],1359,1359,1,3,0,0):
+        (SELECT count(*) FROM raw.active_historical_calls),
+        (SELECT count(*) FROM raw.active_national_monthly),
+        (SELECT count(*) FROM raw.active_operational_points)""").fetchone()
+    if totals != (expected["observations"],1359,1359,1,3,3,1965004,1,1359):
         raise ValueError("Unexpected volumes or publication")
     files = db.execute("""SELECT archive_path,sha256,row_count FROM raw.batch_file""").fetchall()
     if len(files)!=16 or sum(r[2] for r in files)!=sum((totals[0],1359,1)):

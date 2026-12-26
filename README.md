@@ -5,11 +5,15 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M3-F — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
+**M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.
 See the [historical contract review](docs/profiling/HISTORICAL_SCHEMA.md).
 The [raw pilot](docs/setup/RAW_LOAD.md) stores 7,451 observations across three
-distinct grains. The separate main database holds 1,965,004 historical records pending publication review.
+distinct grains. The [published main views](docs/setup/M3_OPERATIONS.md) expose 1,965,004
+historical calls, one national monthly aggregate and 1,359 reference points.
+The 314.23 MiB CSV matched all 41,265,084 SQL field values. Historical load
+took 21.221 s after preflight, with a 45.24 MiB peak Python working set
+for the load process. All 79 tests passed. No dbt implementation yet.
 See the [approved design](docs/architecture/INGESTION_DESIGN.md)
 and [M1 findings](docs/profiling/M1_SUMMARY.md).
 

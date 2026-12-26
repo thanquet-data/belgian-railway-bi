@@ -58,6 +58,15 @@ class InputTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_publication(replace(batch, source="historical"), True)
 
+    def test_main_loader_cannot_publish(self):
+        from unittest.mock import Mock
+        from ingestion.load import load
+        db = Mock()
+        db.execute.return_value.fetchone.return_value = ("railway_bi", "railway_ingest")
+        with self.assertRaisesRegex(ValueError, "reviewed SQL"):
+            load(db, verified_input(self.path,self.root), publish=True, target="main")
+        self.assertEqual(db.execute.call_count, 1)
+
     def test_wrong_report(self):
         self.report.write_text("{}")
         with self.assertRaisesRegex(ValueError,"Saved report"):

@@ -14,8 +14,11 @@
 | Approved by owner | [M3 ingestion design](docs/architecture/INGESTION_DESIGN.md) using modular Python, Psycopg 3 COPY, immutable archives, JSON manifests and versioned PostgreSQL batches | Deliver incrementally. Live J-1 capture remains in M6 |
 | Approved by owner | Seek a small, bounded January 2025 CSV excerpt before finalizing M3-D historical parsing and M3-E historical raw tables | Require reliable partial access and an approved transfer cap. If unavailable, keep the historical contract provisional. Full download remains in M3-F unless explicitly rescheduled |
 | Candidate | January 2025 historical MVP | Catalogue and HEAD confirmed availability. CSV content, completeness and keys remain unchecked |
-| Open | Journey and call identifiers, PTCAR mapping | One holiday sample cannot establish unique keys or historical point validity |
-| Open | Arrival delay discrepancies | Preserve reported delays while investigating 16 differences of +50 seconds |
+| Approved by owner | M3-G publication of three exact versions in railway_bi | [Release record](docs/setup/M3_OPERATIONS.md). No loader publication in main |
+| Approved by owner | Accept file integrity, retain anomalies and January 13 | Add sourced event context later. Recorded calls are distinct from trains and journeys |
+| Approved by owner | Candidate PTCAR_NO to ptcarid match | December 2026 reference cannot establish January 2025 validity. Operational points include more than commercial stations |
+| Open | Journey and call identifiers | Test dates, operators, numbers, direction and repeated points before deciding |
+| Open | Arrival delay discrepancies | M4 will examine published versus recalculated values and punctuality definitions. Preserve both the M1 and monthly findings |
 | Approved by owner | One report page in M5, three in M7 | Validate the MVP before expanding |
 | Approved by owner | Show official aggregates alongside independent operational metrics | Compare only compatible populations |
 | Approved by owner | Keep repository private until M8 release review | Avoid premature disclosure of unfinished work or secrets |

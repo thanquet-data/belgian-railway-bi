@@ -102,6 +102,8 @@ def load(db, batch: Batch, publish=False, *, target='test') -> dict:
     """Log the attempt independently. Commit rows, pointer and success together."""
     guard(db, target)
     if target == "main":
+        if publish:
+            raise ValueError("Main publication requires a reviewed SQL migration")
         expected = {"historical": "2025-01", "national": "2025-01", "points": "2026-12-26"}
         if batch.scope != "full" or batch.period != expected[batch.source]:
             raise ValueError("Outside approved main scope")
