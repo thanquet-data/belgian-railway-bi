@@ -1,4 +1,8 @@
-# Infrabel source register — M1 discovery
+# Infrabel source register — M1 discovery and M3-D contracts
+
+See the [historical review](docs/profiling/HISTORICAL_SCHEMA.md) and
+[field contracts](ingestion/readers.py). The January prefix contains 21 fields, including THOP1_COD and CIRC_TYP beyond the 19 documented names. Full-month conformance remains provisional. The M1 point snapshot is checked in numeric ID order with
+text IDs preserved. Do not backdate the reference. Live J-1 remains in M6.
 
 Checked 2026-12-26 (Europe/Brussels). Inventory counts below are API snapshots from M1-A/B. See the [manifest](docs/profiling/SAMPLE_MANIFEST.md) for subsequent local acquisitions.
 
@@ -25,9 +29,9 @@ The schema links above are public [Explore API v2.1](https://help.opendatasoft.c
 
 The catalogue contains only `mois` (date) and `link_to_data` (text). Sorting by month returned endpoints 2014-01 and 2026-11. The French description says 2019, the Dutch one 2014. Endpoint dates alone cannot establish continuity.
 
-[January catalogue lookup](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/stiptheid-gegevens-maandelijksebestanden/records?where=mois%3Ddate%272025-01-01%27&limit=1) returned one [January CSV link](https://fr.ftp.opendatasoft.com/infrabel/PunctualityHistory/Data_raw_punctuality_202501.csv). HTTP HEAD returned 200, `application/octet-stream`, 329,488,802 bytes (314.23 MiB) and `Accept-Ranges: bytes`. No body or range fetched. Catalogue filters select files only. No direct historical stop-level filter identified here. Actual CSV header, encoding, delimiter, row count, coverage of all 31 service dates and completeness remain unverified.
+[January catalogue lookup](https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/stiptheid-gegevens-maandelijksebestanden/records?where=mois%3Ddate%272025-01-01%27&limit=1) returned one [January CSV link](https://fr.ftp.opendatasoft.com/infrabel/PunctualityHistory/Data_raw_punctuality_202501.csv). HTTP HEAD returned 200, `application/octet-stream`, 329,488,802 bytes (314.23 MiB) and `Accept-Ranges: bytes`. M1 fetched no body. M3-D subsequently verified HTTP 206 for bytes 0?1048575 on 2026-12-26. Catalogue filters select files only. No direct historical stop-level filter identified here. The prefix confirms a comma-separated header. Full encoding, total rows, coverage of all 31 service dates and completeness remain unverified.
 
-The file description lists 19 fields for domestic and international passenger train calls. Preserve identifiers as text pending inspection.
+The file description lists 19 fields for domestic and international passenger train calls. Preserve identifiers as text for literal comparison.
 
 - Departure date and service details — `DATDEP`, `TRAIN_NO`, `RELATION`, `TRAIN_SERV`, `RELATION_DIRECTION`.
 - Measurement point and lines — `PTCAR_NO`, `PTCAR_LG_NM_NL`, `LINE_NO_ARR`, `LINE_NO_DEP`.

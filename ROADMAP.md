@@ -1,6 +1,6 @@
 # Roadmap — Portfolio delivery
 
-Week numbers are original planning estimates. Prioritize a verified one-month MVP and explain technical choices through delivered work. M0 and M1 are approved. M2 is closed with revised scope. The M3-A design is approved. M3-C covers single-response acquisition and archival with synthetic tests. Multi-page consistency checks await pagination support.
+Week numbers are original planning estimates. Prioritize a verified one-month MVP and explain technical choices through delivered work. M0 and M1 are approved. M2 is closed with revised scope. M3-C is approved. M3-D validated M1 JSON, the January national response and a 1 MiB historical prefix. Full-month coverage remains open. Historical evidence is tracked in the [contract review](docs/profiling/HISTORICAL_SCHEMA.md).
 
 | Milestone | Target | Learn by doing | Exit criterion |
 | --- | --- | --- | --- |

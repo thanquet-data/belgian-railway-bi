@@ -1,11 +1,10 @@
-"""Plan offline or explicitly fetch one bounded national response."""
+"""Plan, acquire bounded resources or validate local archives."""
 
 import argparse
 import json
 import sys
 import tomllib
 from pathlib import Path
-from urllib.parse import urlencode
 
 from .config import PROFILES, load_config
 from .manifest import build_plan
@@ -18,6 +17,10 @@ def main(argv: list[str] | None = None) -> int:
         allow_abbrev=False,
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    validate = commands.add_parser("validate", help="Check archived data offline", allow_abbrev=False)
+    inputs = validate.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--manifest", type=Path, help="Local v1 acquisition manifest path")
+    inputs.add_argument("--m1", action="store_true", help="Check the original M1 JSON archives")
     common = argparse.ArgumentParser(add_help=False)
     # Collect repeats to reject conflicting values instead of silently using the last.
     common.add_argument("--source", choices=PROFILES, required=True, action="append")
@@ -31,10 +34,21 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("plan", parents=[common], allow_abbrev=False,
                         help="Print a JSON plan without downloading")
     fetch = commands.add_parser("fetch", parents=[common], allow_abbrev=False,
-                                help="Download one national response (other adapters pending)")
+                                help="National response or strictly bounded historical prefix")
+    fetch.add_argument("--prefix-only", action="store_true",
+                       help="Historical only: 5 MiB catalogue and 1 MiB CSV prefix")
     fetch.add_argument("--max-mib", type=int, action="append", required=True,
                        help="Explicit cumulative body limit in MiB")
     args = parser.parse_args(argv)
+    if args.command == "validate":
+        from .validate import validate_manifest, validate_m1
+
+        try:
+            report = validate_m1() if args.m1 else validate_manifest(args.manifest)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            report = {"status": "blocked", "error": str(error)}
+        print(json.dumps(report, indent=2))
+        return int(report["status"] == "blocked")
     kind = next(k for k in ("month", "snapshot", "date") if getattr(args, k))
     values = getattr(args, kind)
     if len(args.source) != 1 or len(values) != 1:
@@ -55,26 +69,26 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "fetch":
         if len(args.max_mib) != 1 or args.max_mib[0] <= 0:
             parser.error("Specify one positive --max-mib")
-        if args.source[0] == "historical":
-            parser.error("Historical catalogue resolution is not implemented")
-        if args.source[0] != "national":
-            parser.error("Paginated acquisition is not implemented for points or daily")
         plan = manifest["plan"]
+        historical = plan["source_id"] == "historical"
+        if plan["source_id"] not in ("historical", "national"):
+            parser.error("Live points and daily acquisition are disabled")
+        if historical != args.prefix_only or (historical and args.max_mib != [1]):
+            parser.error("Historical fetch requires --prefix-only --max-mib 1 (catalogue: 5 MiB)")
         cap = plan["download"]["max_mib"]
-        if cap is None or args.max_mib[0] > cap:
+        if not historical and (cap is None or args.max_mib[0] > cap):
             parser.error("A configured source cap is required and must be respected")
         # Keep network modules out of the offline command.
-        from .acquire import TransferError, acquire
+        from .acquire import TransferError
+        from .sources import historical_prefix, national
         from http.client import HTTPException
 
-        filters = {"where": f"maand=date'{values[0]}-01'", "limit": 1}
-        plan = {**plan, "filters": filters}
-        query = urlencode(filters)
-        url = ("https://opendata.infrabel.be/api/explore/v2.1/catalog/datasets/"
-               f"{plan['dataset']}/records?{query}")
         root = Path(__file__).resolve().parents[1] / "data" / "ingestion"
         try:
-            manifest = acquire(plan, url, root, max_bytes=args.max_mib[0] * 1024**2)
+            if historical:
+                manifest = historical_prefix(plan, root)
+            else:
+                manifest = national(plan, root, args.max_mib[0] * 1024**2)
         except TransferError as error:
             print(f"Transfer failed: {error}", file=sys.stderr)
             return 1

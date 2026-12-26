@@ -5,10 +5,10 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M3-C — Bounded HTTP acquisition and immutable local archives.** All four
-sources support offline planning. Only the national monthly response has a
-fetch command, tested with simulations. Catalogue resolution, pagination,
-source validation and raw loading are pending. See the [approved design](docs/architecture/INGESTION_DESIGN.md)
+**M3-D — Bounded January 2025 acquisition and validation.** All four sources support
+planning. The CLI can check original M1 archives and bounded acquisitions.
+See the [historical contract review](docs/profiling/HISTORICAL_SCHEMA.md).
+Raw loading is pending. See the [approved design](docs/architecture/INGESTION_DESIGN.md)
 and [M1 findings](docs/profiling/M1_SUMMARY.md).
 
 Run from the repository root in PowerShell with Python 3.13:
@@ -17,6 +17,7 @@ Run from the repository root in PowerShell with Python 3.13:
 .\.venv\Scripts\python.exe -m ingestion --help
 .\.venv\Scripts\python.exe -m ingestion fetch --help
 .\.venv\Scripts\python.exe -m ingestion plan --source historical --month 2025-01
+.\.venv\Scripts\python.exe -m ingestion validate --m1
 .\.venv\Scripts\python.exe -m unittest discover -s tests/unit -v
 ```
 

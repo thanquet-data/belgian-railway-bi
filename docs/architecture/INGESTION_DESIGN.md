@@ -1,9 +1,11 @@
 # M3-A | Infrabel ingestion design
 
-**Status: architecture approved.** [Offline planning and M3-C transport](../setup/INGESTION_CLI.md)
-are implemented for plans and single responses. Only national fetch is exposed.
-Catalogue and pagination adapters, validation and database loading remain future work.
-No historical CSV was downloaded.
+**Status: M3-D real prefix and national response validated.** [CLI guide](../setup/INGESTION_CLI.md).
+The historical adapter resolves a catalogue entry then requests a strict
+prefix. The national adapter retrieves one filtered response. Point pagination
+uses an injected provider tested against archived M1 pages. Live multi-page
+transfer, daily collection, full historical fetch and database loading are pending.
+See [historical schema evidence](../profiling/HISTORICAL_SCHEMA.md).
 
 ## 1. Design decision
 
@@ -113,7 +115,7 @@ contract on the approved M3-F file. No sampling is authorized by M3-B.
 
 **Historical gate.** January 2025 is the first target. M1 verified a link
 and HEAD size of 329,488,802 bytes (314.23 MiB), without reading its contents.
-The documented 19 fields include PTCAR_NO. Daily JSON exhibited 18 fields
+The [verified prefix](../profiling/HISTORICAL_SCHEMA.md) includes the 19 documented fields (including PTCAR_NO) plus THOP1_COD and CIRC_TYP. Parse DDMMMYYYY and variable-width hours on a comparison copy only. Recheck the contract on full acquisition. Daily JSON exhibited 18 fields
 without it. Maintain separate versioned field sets and parsing tests. Inspect
 BOM, encoding, delimiters, quoting, duplicate headings, order, empty markers
 and row widths before accepting the first historical contract. Record a
@@ -219,8 +221,9 @@ attempts. Exit zero for success or verified replay and nonzero for missing
 inputs, rejected contracts, network or database errors. A dry plan never
 contacts the network or database.
 
-Only plan and national fetch are implemented. The national fetch example
-uses the network and requires separate approval. Other lines are design examples.
+Plan, national fetch and validate are implemented. Historical fetch currently
+requires the dedicated prefix flag in the CLI guide. Network calls require
+separate approval. Other lines are design examples.
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"

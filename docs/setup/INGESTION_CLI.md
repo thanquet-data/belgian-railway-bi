@@ -1,4 +1,4 @@
-# Ingestion CLI | Offline plans and bounded acquisition
+# Ingestion CLI | Plans, bounded acquisition and validation
 
 Run from the repository root with Python 3.13. With the project environment
 activated, use the commands below. Otherwise replace `python` with
@@ -65,7 +65,50 @@ national and point limits reflect the M1 policy. Historical and full daily
 budgets remain null pending approval. A null budget never permits unlimited
 transfer. Page size applies only to paged API requests.
 
-## M3-C | Fetch one response
+## M3-D | Validate offline
+
+Run from the root with the archived M1 inputs in place.
+
+```powershell
+python -m ingestion validate --m1
+python -m ingestion validate --manifest data/ingestion/manifests/<run_id>.json
+```
+
+Replace the placeholder with a real manifest filename. The first command
+checks the 17 original hashes, initial sample contracts and the ordered
+14-page point reference. The second checks a local acquisition manifest,
+plan fingerprint, period, HTTP scope, path, size, hash and content. For a
+January 2025 national response it compares records and raw bytes independently
+with M1. Historical ID diagnostics use exact text matches to M1. Both comparisons
+require the original M1 archives. No command edits them.
+
+JSON reports go to stdout. Exit 0 means the requested check ran successfully.
+Inspect status: partial is an excerpt with complete_batch=false, checked means
+the specified checks passed, blocked exits 1. CLI argument errors exit 2.
+Source validation does not promote a database batch. Acquisition manifests
+remain immutable. Capture the output separately if a persistent report is needed.
+
+The [source adapters](../../ingestion/sources.py) handle catalogue selection,
+national filtering and point pagination. [Readers](../../ingestion/readers.py)
+define field contracts. [Validation](../../ingestion/validate.py) distinguishes
+schema and period errors from descriptive missing values or delay differences.
+See [CSV limitations](../profiling/HISTORICAL_SCHEMA.md).
+
+### Replay the December 26 acquisition checks locally
+
+From the repository root, with the three local manifests present, run
+
+```powershell
+Get-ChildItem data/ingestion/manifests/*.json | ForEach-Object {
+    .\.venv\Scripts\python.exe -B -m ingestion validate --manifest $_.FullName
+}
+```
+
+The [run ledger](../profiling/HISTORICAL_SCHEMA.md) identifies the three runs.
+Expect checked for the national record and catalogue and partial for the CSV.
+Replaying validation consumes no network budget.
+
+## M3-D | Bounded fetch
 
 The following example performs a **real network request** if executed.
 Use it only after acquisition approval. M3-C tests used synthetic responses
@@ -73,14 +116,19 @@ exclusively. The help and planning commands above remain offline.
 
 ```powershell
 python -m ingestion fetch --source national --month 2025-01 --max-mib 5
+python -m ingestion fetch --source historical --month 2025-01 --prefix-only --max-mib 1
 ```
 
 The CLI constructs the official API endpoint from the configured dataset
 and filters by reporting month with limit 1. It accepts no URL argument.
 Specify one positive integer budget in MiB (1 MiB = 1,048,576 bytes),
-at most the configured national cap. Historical requests require catalogue
-resolution. Points and daily require pagination. These three commands exit
-with code 2 before opening a connection. Daily live capture remains in M6.
+at most the configured national cap. The historical command first archives
+the catalogue with a separate 5 MiB cap. Exactly one matching month and
+an allowed CSV path are required. The prefix has its own 1 MiB cumulative
+cap. Its plan links to the catalogue run ID. A failure never triggers
+a full CSV request. Repeating either command starts a new budget, so
+obtain authorization before any repeat. Live points and daily fetch exit
+with code 2. Daily live capture remains in M6.
 
 ### Transfer policy
 
@@ -110,7 +158,7 @@ Redirect, error and rejected Range bodies are closed without application reads.
 - Internal prefix requests require 206, exact bytes 0 through N-1 and a
   numeric total larger than N. Check Content-Length when present and actual
   body length. HTTP 200 on a prefix request stops immediately. Prefixes use
-  a separate partial directory. No CLI option exposes this facility yet.
+  a separate partial directory. Only historical --prefix-only exposes it.
 
 ### Publication and recovery
 
@@ -138,7 +186,7 @@ ID, UTC start/end, elapsed seconds, final URL without query parameters,
 HTTP status, length and range headers, archive path, SHA-256, attempts,
 final size and cumulative body bytes. Full means a complete HTTP response
 under the requested filter. It does not certify the number of records or
-period coverage. Both remain null and validation is pending until M3-D.
+period coverage. Both remain null in the acquisition manifest. Run validate separately.
 No failed attempt produces a success manifest. Failures go to stderr.
 
 [Synthetic tests](../../tests/unit/test_acquisition.py) use temporary roots
