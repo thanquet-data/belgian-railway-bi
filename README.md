@@ -5,9 +5,12 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M1 — Data discovery under review.** See the [findings and limitations](docs/profiling/M1_SUMMARY.md).
-The repository contains local exploratory analyses. Database work, ingestion
-and dashboards are planned.
+**M2 — Local PostgreSQL lab.** M1 discovery is complete. See the
+[findings and limitations](docs/profiling/M1_SUMMARY.md).
+The database starts with an empty `lab` schema. Sample loading is pending.
+
+Follow the [local database guide](docs/setup/LOCAL_DATABASE.md) to start,
+check, connect to and stop PostgreSQL with Docker Compose.
 
 ## Business question
 

@@ -1,0 +1,24 @@
+name: belgian-railway-bi
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: railway_bi
+      POSTGRES_USER: railway_admin
+      POSTGRES_PASSWORD: ${RAILWAY_DB_PASSWORD:?Set RAILWAY_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init/01_lab.sql:/docker-entrypoint-initdb.d/01_lab.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  pgdata:
+    name: belgian_railway_pg17_data
