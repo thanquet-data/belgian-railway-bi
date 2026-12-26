@@ -2,7 +2,8 @@
 
 Run commands in PowerShell at the repository root with Docker Desktop running
 Linux containers. Compose uses [official PostgreSQL 17](https://hub.docker.com/_/postgres),
-service `db`, database `railway_bi` and schema `lab`. No rail data is loaded.
+service `db`, database `railway_bi` and schema `lab`. Initial setup creates
+an empty schema. The [M2-D loader](LAB_DATA_LOAD.md) adds three tables separately.
 
 ## First start on a new machine
 
@@ -52,7 +53,7 @@ SELECT oid, nspname FROM pg_namespace WHERE nspname = 'lab';
 SELECT count(*) FROM information_schema.tables WHERE table_schema = 'lab';
 ```
 
-Expect one schema and initially zero tables. Use `\q` to exit. For a Windows
+Expect one schema and initially zero tables (three after M2-D). Use `\q` to exit. For a Windows
 client use host `127.0.0.1`, port `5432`, database `railway_bi`, user
 `railway_admin` and the same password. This bootstrap role is a local
 superuser. Use schema-qualified names such as `lab.example` in later exercises.

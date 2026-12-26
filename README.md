@@ -7,7 +7,8 @@ and service reliability in Belgium using public data.
 
 **M2 — Local PostgreSQL lab.** M1 discovery is complete. See the
 [findings and limitations](docs/profiling/M1_SUMMARY.md).
-The database starts with an empty `lab` schema. Sample loading is pending.
+The database starts with an empty `lab` schema. The [M2-D load guide](docs/setup/LAB_DATA_LOAD.md)
+shows how to load and verify the three local sample tables.
 
 Follow the [local database guide](docs/setup/LOCAL_DATABASE.md) to start,
 check, connect to and stop PostgreSQL with Docker Compose.
