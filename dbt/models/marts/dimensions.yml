@@ -1,0 +1,104 @@
+version: 2
+models:
+  - name: dim_month
+    description: Continuous months spanning service, event and reporting dates.
+    columns:
+      - name: month_key
+        description: Integer YYYYMM.
+        data_tests: [not_null, unique]
+      - name: month_start
+        description: First day.
+      - name: year
+        description: Calendar year.
+      - name: quarter
+        description: Calendar quarter 1 to 4.
+      - name: month
+        description: Month number.
+      - name: month_label
+        description: Sortable YYYY-MM.
+  - name: dim_date
+    description: Continuous calendar spanning service and event days.
+    columns:
+      - name: calendar_date
+        description: Calendar day.
+        data_tests: [not_null, unique]
+      - name: year
+        description: Calendar year.
+      - name: quarter
+        description: Calendar quarter 1 to 4.
+      - name: month
+        description: Month number.
+      - name: isoyear
+        description: ISO week year.
+      - name: week
+        description: ISO week number.
+      - name: isodow
+        description: Monday 1 through Sunday 7.
+      - name: is_weekend
+        description: Saturday or Sunday.
+  - name: dim_point
+    description: One operational location in the approved snapshot. Commercial service unknown.
+    columns:
+      - name: point_key
+        description: Batch UUID and exact point ID.
+        data_tests: [not_null, unique]
+      - name: batch_id
+        description: Source batch UUID.
+      - name: part
+        description: Source file part.
+      - name: row_no
+        description: Logical record within the part.
+      - name: snapshot_date
+        description: Reference capture date, historical validity unconfirmed.
+      - name: ptcarid
+        description: Operational identifier as text.
+      - name: taftapcode
+        description: TAF TAP code.
+      - name: symbolicname
+        description: Symbolic label.
+      - name: classification
+        description: Source classification.
+      - name: class_en
+        description: English class.
+      - name: class_fr
+        description: French class.
+      - name: latitude
+        description: Schematic latitude.
+      - name: longitude
+        description: Schematic longitude.
+      - name: geo_shape
+        description: Source geometry JSON.
+      - name: shortnamefrench
+        description: french short label as published.
+      - name: longnamefrench
+        description: french long label as published.
+      - name: commercialshortnamefrench
+        description: french commercialshort label as published.
+      - name: commercialmiddlenamefrench
+        description: french commercialmiddle label as published.
+      - name: commerciallongnamefrench
+        description: french commerciallong label as published.
+      - name: shortnamedutch
+        description: dutch short label as published.
+      - name: longnamedutch
+        description: dutch long label as published.
+      - name: commercialshortnamedutch
+        description: dutch commercialshort label as published.
+      - name: commercialmiddlenamedutch
+        description: dutch commercialmiddle label as published.
+      - name: commerciallongnamedutch
+        description: dutch commerciallong label as published.
+  - name: dim_relation
+    description: One exact combination of operator, relation and direction.
+    columns:
+      - name: relation_key
+        description: Hex encoded JSON tuple preserving case, blanks and nulls.
+        data_tests: [not_null, unique]
+      - name: train_serv
+        description: Operator label.
+      - name: relation
+        description: Source relation.
+      - name: relation_direction
+        description: Unmodified source direction.
+      - name: direction_missing
+        description: Null, empty or spaces only.

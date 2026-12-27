@@ -1,11 +1,34 @@
-# KPI dictionary — draft for validation
+# KPI dictionary — approved operational rules and proposed BI measures
 
-## M4-D operational contracts for owner review
+## M4-E/F Power BI mapping
+
+Use fct_observations for the first seven measures. Count TRUE explicitly.
+FALSE means eligible outside the threshold. NULL means excluded. Return blank
+on zero denominator. Recompute shares within filters from counts.
+
+| Future measure | Columns and aggregation | January 2025 |
+|---|---|---:|
+| Observations | Count observation_key | 1,965,004 |
+| Arrival eligibility | arrival_eligible true / observations | 1,869,060 / 1,965,004 |
+| Arrival under six minutes | arrival_under_six_minutes true / arrival_eligible true | 1,712,336 / 1,869,060 |
+| Major arrival | arrival_major true / arrival_eligible true | 42,052 / 1,869,060 |
+| Positive arrival delay in minutes | Average delay_arr where positive and arrival_eligible, divided by 60 | 3.00 |
+| Departure under six minutes and major | departure_under_six_minutes or departure_major separately over departure_eligible | 1,715,756 and 41,040 / 1,869,225 |
+| Arrival mismatch | arrival_agrees false / arrival_eligible true, inspect arrival_gap_seconds | 414,179 / 1,869,060 |
+| Official monthly | fct_national_monthly.regelmaat for one month, check reg / tel | 91.33% |
+| Official neutralized | fct_national_monthly.regelmaatneutralisatie, keep reg_neutr separate | 93.64% |
+| Official year to date | Last selected reporting month in one year, tel_ytd, reg_ytd, regelmaat_ytd | 115,021 / 105,054 counts and 91.33% |
+
+Published percentages are already on a 0–100 scale. Preserve precision until
+display. Never sum cumulative fields or percentages. Use dim_month for shared
+filters and keep daily, relation and point selections local to observations.
+
+## M4-D approved operational contracts
 
 See [eligibility and sensitivity](docs/profiling/DELAY_SENSITIVITY.md).
 For either side, measurable means both timestamps exist. Eligible adds a
 reported delay. “Measured” in the table below means eligible. Use published
-seconds as the proposed primary series and elapsed seconds for QA on the
+seconds as the primary series and elapsed seconds for QA on the
 same eligible events. Keep arrival and departure denominators separate.
 Classify each series independently as early (<0), exact (0), slight (1–359),
 significant (360–899), major (>=900) or unknown (NULL). These are project bands.

@@ -3,7 +3,12 @@
 M0 and M1 approved. M2 closed with revised scope. M3-F approved.
 M3-G published and verified the three [active views](docs/setup/M3_OPERATIONS.md).
 January has 31 service dates. Source completeness remains unproven.
-M3 and M4-A/B/C approved. [dbt setup verified](docs/setup/DBT_PLAN.md). [M4-D](docs/profiling/DELAY_SENSITIVITY.md) delivered for review. Three staging and two intermediate views, 58 dbt passes and one documented warning. M4-E awaits approval.
+M3 and M4-A through M4-D approved. [dbt setup verified](docs/setup/DBT_PLAN.md).
+M4-E/F delivered for review. Four dimensions and two fact tables built.
+All 59 prior tests and 18 additions ran in 44.47 s. 76 passed and the known
+10 incomplete events triggered one warning. The January national baseline
+compares rounded display precision after an initial exact comparison failed.
+Full precision is checked against staging. M4-G awaits approval.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
 Week numbers are initial planning estimates.
 

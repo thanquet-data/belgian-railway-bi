@@ -1,7 +1,7 @@
-# M4-A | Analytical model proposal
+# Analytical model | M4-E/F implementation
 
 Approved design, 2026-12-27. [Measured grains and keys](../profiling/M4A_ANALYTICAL_AUDIT.md)
-and [KPI definitions](../../KPI_DICTIONARY.md) govern the proposal.
+and [KPI definitions](../../KPI_DICTIONARY.md) govern the model.
 [dbt setup](../setup/DBT_PLAN.md) verified. [M4-B/C staging](../setup/DBT_PLAN.md#m4-b-and-m4-c-operations) implemented.
 
 ## M4-D implemented views
@@ -13,7 +13,7 @@ left join to stg_operational_points on exact text ptcar_no = ptcarid.
 Only the selected snapshot enters this join. Its provenance stays separate.
 Relation fields pass through unchanged. National reporting stays independent.
 See [January checks and proposed measures](../profiling/DELAY_SENSITIVITY.md).
-Journey reconstruction remains deferred. Marts remain proposals.
+Journey reconstruction remains deferred. Six physical tables now live in analytics_marts.
 
 ## Business decisions
 
@@ -43,6 +43,14 @@ Use month from dim_month for shared trends. Day, operator, point and relation
 filters only affect observations. Label national cards accordingly and disable
 misleading interactions. Do not add a second month-to-day path.
 
+The diagram shows logical cardinalities verified by dbt. Configure both month_key
+links explicitly as 1:* with the dimension on the one side, even though the
+national fact has at most one row per month. Avoid automatic two-way 1:1 filtering.
+Join calendar_date to service_date actively. Reserve inactive date roles for
+planned_date_arr, planned_date_dep, real_date_arr and real_date_dep.
+The month link always means service month for calls. February 1 event analysis
+must respect the January service context. February has no reporting row here.
+
 ```mermaid
 erDiagram
     DIM_MONTH ||--o{ FCT_OBSERVATIONS : service_month
@@ -56,13 +64,16 @@ erDiagram
 | --- | --- | --- |
 | dim_month | One month, integer YYYYMM | Start, year, month number, sortable label. Unique continuous keys for reporting and service months. January alone is insufficient for trends |
 | dim_date | One calendar day, date PK | Gregorian year, month, ISO week/year, weekday and weekend. Span min/max service and all event dates, including Feb 1, no gaps. Mark as date table. Active service date FK, optional inactive event date links later |
-| dim_point | One snapshot point, surrogate from capture date and text ptcarid | Dutch/French names, class and codes, lat/lon, reference date. 1,359 unique IDs for this snapshot. Check coordinates, unknowns, no fan-out. Resolve one snapshot explicitly before joining. Never infer historical validity |
+| dim_point | One snapshot point, batch UUID plus colon and text ptcarid | Dutch/French names, class and codes, schematic coordinates, reference date. 1,359 unique IDs. Historical validity unconfirmed |
 | dim_relation | One exact operator, relation, direction tuple, deterministic technical key | Preserve raw labels and separate missing direction state, display unknown without merging labels. 282 tuples. Test key and tuple uniqueness, complete fact coverage and label drift |
 | fct_observations | One call, key from batch UUID, part, logical row; keep original triple | Service date/month, point and relation FKs, train number as text, lines and codes, planned/actual arrival and departure timestamps, signed seconds, recalculated seconds, gaps and eligibility flags. No additive rate column. Assert unique triple, 1,965,004 rows, all FKs, counts before/after joins and day by day |
 | fct_national_monthly | One national reporting month, month key unique FK | Provenance, reg, tel, regelmaat, separate neutralized and YTD fields, min_rt. One January row. Test counts, 0 to 100 range, month/year agreement, ratio rounding, never sum percentages or YTD |
 
-Use unambiguous length-delimited or JSON array serialization for composite
-technical keys, with distinct null and empty markers. Test collision freedom.
+The relation key encodes the exact three-element JSON array as UTF-8 hex.
+This reversible representation distinguishes case, NULL and empty strings
+without hashes or delimiter ambiguity. Six tuples have missing direction.
+The point batch prefix has fixed width and distinguishes revised captures.
+Keys are logical, enforced by dbt tests without physical FK constraints.
 Surrogates identify versions, not permanent journeys. Keep high-cardinality
 lineage in PostgreSQL for drill-through and exclude it from the default
 Power BI import. Use ratio-of-sums measures over eligible records.
@@ -113,14 +124,52 @@ the reference to that exact UUID, then assert one nonempty selected batch,
 the approved UUID/date pair and unique nonblank ptcarid within it.
 For this release require 1,359 selected records. Build the dimension from
 the selected rows only. Left join by text ID and verify row counts and
-unique observation triples before and after. Fail on absent or duplicate
-matches until reviewed. Never resolve ambiguity with DISTINCT or latest date.
+unique observation triples before and after. Duplicate matches block the build.
+Unknown points retain ptcar_no, NULL point_key and false point_matched.
+Display them as unknown and review the warning. January requires full coverage.
 Future releases require an approved month-to-snapshot mapping with exactly
-one version per service month. The source and staging checks enforce the selected snapshot. Enrichment and join tests remain future work. Do not derive it from a run date. Keep run approval
+one version per service month. Source, staging and mart checks enforce the selected snapshot. Do not derive it from a run date. Keep run approval
 metadata in the release record. Never use raw base tables to bypass this limit.
 Start staging and intermediate as views. Benchmark the observation mart as
 a rebuilt table. Revisit incremental processing only after revision handling
 is designed.
+
+## M4-E/F build and measurements
+
+Run from the repository root with unchanged active inputs. Stop after any
+failure. After facts exist, use cautious indirect selection for dimension-only
+checks so downstream fact tests wait for their refresh.
+
+~~~powershell
+.\.venv-dbt\Scripts\python.exe -B scripts/run_dbt.py run --select dim_* --no-use-colors
+.\.venv-dbt\Scripts\python.exe -B scripts/run_dbt.py test --select dim_* --no-use-colors
+.\.venv-dbt\Scripts\python.exe -B scripts/run_dbt.py run --select fct_* --no-use-colors
+.\.venv-dbt\Scripts\python.exe -B scripts/run_dbt.py test --no-use-colors
+~~~
+
+The initial dimension gate passed 10 checks. On later refreshes append
+--indirect-selection cautious to the second command. The first build took
+3.72 s for dimensions and 14.84 s for facts with two threads.
+
+| Table | Rows | Build seconds | PostgreSQL bytes |
+|---|---:|---:|---:|
+| dim_month | 2 | 0.05 | 16,384 |
+| dim_date | 32 | 2.20 | 8,192 |
+| dim_point | 1,359 | 0.11 | 688,128 |
+| dim_relation | 282 | 0.42 | 73,728 |
+| fct_observations | 1,965,004 | 14.65 | 1,044,447,232 |
+| fct_national_monthly | 1 | 0.08 | 16,384 |
+
+The [read-only benchmark](../../sql/analysis/m4ef_benchmark.sql) compared
+complete ordered results in one local session. Daily arrival totals matched
+on all 31 days (view 3.159 s, fact 0.183 s). January 13 departures by point
+matched across 528 groups (0.606 s vs 0.095 s, 647 major departures).
+Single client timings include fetch and depend on cache and concurrent load.
+No additional indexes justified for these scans. Reassess selective lookups
+with multiple months. Tables use full refresh. Keep consumers offline until
+all tests pass because the six replacements are not one atomic transaction.
+See [dimension fields](../../dbt/models/marts/dimensions.yml) and
+[fact fields](../../dbt/models/marts/facts.yml).
 
 ## M4 delivery gates
 

@@ -1,0 +1,152 @@
+version: 2
+models:
+  - name: fct_observations
+    description: One source observation, with independent event sides.
+    columns:
+      - name: observation_key
+        description: Source position key.
+        data_tests: [not_null, unique]
+      - name: batch_id
+        description: Source batch UUID.
+      - name: part
+        description: Source file part.
+      - name: row_no
+        description: Logical record within the part.
+      - name: month_key
+        description: Service YYYYMM.
+      - name: service_date
+        description: Service day proxy.
+      - name: point_key
+        description: Nullable reference key for matched observations.
+      - name: ptcar_no
+        description: Original historical point ID, including misses.
+      - name: point_matched
+        description: Exact reference match.
+      - name: relation_key
+        description: Exact operator relation direction key.
+      - name: train_no
+        description: Text train number, insufficient to identify a journey.
+      - name: line_no_arr
+        description: Arrival line code.
+      - name: line_no_dep
+        description: Departure line code.
+      - name: thop1_cod
+        description: Historical source code without inferred meaning.
+      - name: circ_typ
+        description: Source circulation type code.
+      - name: is_jan13_alternative_service_day
+        description: 2025-01-13 service context only.
+      - name: delay_arr
+        description: Signed published seconds.
+      - name: planned_date_arr
+        description: planned local date component.
+      - name: planned_time_arr
+        description: planned local time component.
+      - name: real_date_arr
+        description: real local date component.
+      - name: real_time_arr
+        description: real local time component.
+      - name: planned_arrival_at
+        description: planned local timestamp.
+      - name: actual_arrival_at
+        description: actual local timestamp.
+      - name: arrival_planned_hour
+        description: Scheduled hour 0 to 23.
+      - name: arrival_actual_hour
+        description: Recorded hour 0 to 23.
+      - name: arrival_eligible
+        description: Both timestamps and reported seconds present.
+      - name: arrival_status
+        description: Eligibility or exclusion reason.
+      - name: arrival_incomplete
+        description: Partial event evidence without both timestamps.
+      - name: arrival_measurable
+        description: Both timestamps available.
+      - name: arrival_recalculated_seconds
+        description: Actual minus planned seconds.
+      - name: arrival_gap_seconds
+        description: Reported minus elapsed seconds.
+      - name: arrival_agrees
+        description: Exact equality or unknown.
+      - name: arrival_reported_band
+        description: Published severity category.
+      - name: arrival_recalculated_band
+        description: Diagnostic severity category.
+      - name: arrival_under_six_minutes
+        description: Published seconds < 360 when eligible, otherwise NULL.
+      - name: arrival_major
+        description: Published seconds >= 900 when eligible, otherwise NULL.
+      - name: delay_dep
+        description: Signed published seconds.
+      - name: planned_date_dep
+        description: planned local date component.
+      - name: planned_time_dep
+        description: planned local time component.
+      - name: real_date_dep
+        description: real local date component.
+      - name: real_time_dep
+        description: real local time component.
+      - name: planned_departure_at
+        description: planned local timestamp.
+      - name: actual_departure_at
+        description: actual local timestamp.
+      - name: departure_planned_hour
+        description: Scheduled hour 0 to 23.
+      - name: departure_actual_hour
+        description: Recorded hour 0 to 23.
+      - name: departure_eligible
+        description: Both timestamps and reported seconds present.
+      - name: departure_status
+        description: Eligibility or exclusion reason.
+      - name: departure_incomplete
+        description: Partial event evidence without both timestamps.
+      - name: departure_measurable
+        description: Both timestamps available.
+      - name: departure_recalculated_seconds
+        description: Actual minus planned seconds.
+      - name: departure_gap_seconds
+        description: Reported minus elapsed seconds.
+      - name: departure_agrees
+        description: Exact equality or unknown.
+      - name: departure_reported_band
+        description: Published severity category.
+      - name: departure_recalculated_band
+        description: Diagnostic severity category.
+      - name: departure_under_six_minutes
+        description: Published seconds < 360 when eligible, otherwise NULL.
+      - name: departure_major
+        description: Published seconds >= 900 when eligible, otherwise NULL.
+  - name: fct_national_monthly
+    description: One official national observation per reporting month.
+    columns:
+      - name: month_key
+        description: Unique reporting YYYYMM.
+        data_tests: [not_null, unique]
+      - name: batch_id
+        description: Source batch UUID.
+      - name: part
+        description: Source file part.
+      - name: row_no
+        description: Logical record within the part.
+      - name: reporting_year
+        description: Published year.
+      - name: reporting_month
+        description: Reporting month start.
+      - name: regelmaat
+        description: Monthly official percentage without neutralization.
+      - name: tel
+        description: Monthly measurements.
+      - name: reg
+        description: Monthly punctual measurements before neutralization.
+      - name: min_rt
+        description: Published delay minutes.
+      - name: regelmaatneutralisatie
+        description: Neutralized monthly percentage.
+      - name: reg_neutr
+        description: Monthly neutralized punctual count.
+      - name: tel_ytd
+        description: Year-to-date measurements. Never sum across months.
+      - name: reg_ytd
+        description: Year-to-date punctual count. Never sum across months.
+      - name: regelmaat_ytd
+        description: Year-to-date percentage. Never sum across months.
