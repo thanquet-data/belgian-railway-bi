@@ -2,7 +2,9 @@
 
 The preflight below records Mission 026. [Mission 027](../profiling/2025_02_HISTORICAL_PROFILE.md)
 completed acquisition, validation, inactive loading and isolated rehearsal.
-Do not repeat acquisition. January remains the only active month.
+Do not repeat acquisition. [Mission 028](JAN_FEB_RELEASE.md) completed the
+one-time migration and publication. January and February are active.
+The historical procedure below records the earlier gates.
 
 ## Availability and budget
 

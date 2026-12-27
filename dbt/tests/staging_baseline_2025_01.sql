@@ -1,8 +1,10 @@
 {{ config(tags=['baseline_2025_01']) }}
 select 'calls' as mismatch
 from {{ ref('stg_historical_calls') }}
-where batch_id='fe92e716-01c7-4921-93b0-2ffbd3952f7d'
+-- Service month controls membership even for overnight February events.
+where service_date >= date '2025-01-01' and service_date < date '2025-02-01'
 having count(*) <> 1965004 or count(distinct service_date) <> 31
+   or count(*) filter(where batch_id='fe92e716-01c7-4921-93b0-2ffbd3952f7d') <> 1965004
    or min(service_date) <> date '2025-01-01' or max(service_date) <> date '2025-01-31'
    or count(*) filter (where delay_arr < 0) <> 500067
    or count(*) filter (where delay_dep < 0) <> 333970

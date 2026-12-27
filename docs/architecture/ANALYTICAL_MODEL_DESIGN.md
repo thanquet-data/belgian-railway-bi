@@ -48,8 +48,9 @@ links explicitly as 1:* with the dimension on the one side, even though the
 national fact has at most one row per month. Avoid automatic two-way 1:1 filtering.
 Join calendar_date to service_date actively. Reserve inactive date roles for
 planned_date_arr, planned_date_dep, real_date_arr and real_date_dep.
-The month link always means service month for calls. February 1 event analysis
-must respect the January service context. February has no reporting row here.
+The month link always means service month for calls. February 1 events may
+belong to either service month. March 1 has event data only. See the
+[two-month release](../setup/JAN_FEB_RELEASE.md) for updated volumes.
 
 ```mermaid
 erDiagram
@@ -71,7 +72,8 @@ erDiagram
 
 The relation key encodes the exact three-element JSON array as UTF-8 hex.
 This reversible representation distinguishes case, NULL and empty strings
-without hashes or delimiter ambiguity. Six tuples have missing direction.
+without hashes or delimiter ambiguity. Six tuples lacked direction in January,
+seven across the 286 January–February tuples.
 The point batch prefix has fixed width and distinguishes revised captures.
 Keys are logical, enforced by dbt tests without physical FK constraints.
 Surrogates identify versions, not permanent journeys. Keep high-cardinality
@@ -134,7 +136,7 @@ Start staging and intermediate as views. Benchmark the observation mart as
 a rebuilt table. Revisit incremental processing only after revision handling
 is designed.
 
-## M4-E/F build and measurements
+## M4-E/F build and measurements (January baseline)
 
 Run from the repository root with unchanged active inputs. Stop after any
 failure. After facts exist, use cautious indirect selection for dimension-only

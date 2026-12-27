@@ -1,8 +1,8 @@
-# February 2025 | Inactive candidate evidence
+# February 2025 | Published historical profile
 
 Acquired 2026-12-27 UTC via ingestion only. Both batches were loaded, then
-replayed with zero inserts and identical UUIDs. No live approval migration,
-pointer change or mart rebuild. January remains the only active service month.
+replayed with zero inserts and identical UUIDs in Mission 027. The subsequent
+[Mission 028 release](../setup/JAN_FEB_RELEASE.md) activated both batches.
 
 ## Acquisition and provenance
 
@@ -81,10 +81,15 @@ plus February. Do not sum YTD or compare official and all-call rates directly.
 
 February 22–28 has 172,960 calls, averaging 24,709 daily versus 64,251
 over February 1–21 (61.54% lower, equal weekday mix). February 24 is the
-minimum at 19,479. This is a volume signal. Cause, cancellations and expected
-coverage within each day are unknown. Retain all observations.
+minimum at 19,479. The [SNCB announcement of 20 February 2025](https://press.sncb.be/greve-sur-le-rail--service-alternatif-du-vendredi-21-fevrier-a-22h-au-dimanche-02-mars-inclus)
+describes alternative service during strike action from 21 February at
+22:00 through 2 March inclusive. The comparison uses the seven complete
+February service dates within that interval, excluding the partial opening
+day. The observed drop is consistent with that context. It cannot identify
+individual cancellations, quantify a train cancellation rate or establish
+causality. Retain all observations. No March service file was consulted.
 
-## Reconciliation and publication gate
+## Mission 027 reconciliation and isolated rehearsal
 
 Full validation 39.40 s. Input revalidation 44.28 s. Historical load 21.51 s,
 replay 0.58 s. National load 0.018 s, replay 0.009 s. Combined raw tables
@@ -101,17 +106,14 @@ on total, eligible, under-six, major and cross-date counts for both sides.
 [Rehearsal](../../scripts/rehearse_february.py) streamed a raw-only pg_dump
 into a disposable, offline local PostgreSQL 17.12 container (15.07 s).
 The actual 003 migration preserved three approvals. The [fixture](../../sql/raw/rehearse_february.sql)
+tests the protections. The [shared request](../../sql/raw/005_february_request.sql)
 pins the candidate IDs, batch fingerprints, manifest hashes and volumes.
 Partial and unapproved full pointers failed. Unmodified 004 selected the two
 additional versions in the clone only. Five pointers, 3,487,225 active calls,
 two national records and 1,359 points were verified before ROLLBACK.
 Three pointers and no registry remained after rollback. Total rehearsal
-17.89 s excluding shutdown. The clone stopped. No live publication occurred.
+17.89 s excluding shutdown. The clone stopped. No live publication occurred during rehearsal.
 
 80 unit and 10 isolated integration tests passed. dbt test on the existing
 January release took 53.05 s with 77 passes and the known 10-row warning.
-After separate approval verify unchanged hashes, inactive candidates and
-original pointers, pause consumers, execute 003 and reviewed 004 atomically,
-reconcile both months and rebuild dbt. Expect 59 service days, 21 reported
-delays without clocks across both months and no March national row.
-Review all warnings before allowing BI refresh.
+See the release report for the subsequent two-month controls.

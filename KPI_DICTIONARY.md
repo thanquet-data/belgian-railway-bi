@@ -1,5 +1,26 @@
 # KPI dictionary — approved operational rules and proposed BI measures
 
+## January–February 2025 acceptance values
+
+Use the [release checks](docs/setup/JAN_FEB_RELEASE.md). In any selected
+period divide summed numerators by summed denominators. Round only for display.
+
+| Metric | January | February | Two months |
+|---|---:|---:|---:|
+| Calls | 1,965,004 | 1,522,221 | 3,487,225 |
+| Arrival <360 s | 1,712,336 / 1,869,060 | 1,295,654 / 1,444,750 | 3,007,990 / 3,313,810 = 90.7713% |
+| Arrival >=900 s | 42,052 / 1,869,060 | 42,370 / 1,444,750 | 84,422 / 3,313,810 = 2.5476% |
+| Departure <360 s | 1,715,756 / 1,869,225 | 1,298,469 / 1,444,872 | 3,014,225 / 3,314,097 = 90.9516% |
+| Departure >=900 s | 41,040 / 1,869,225 | 41,499 / 1,444,872 | 82,539 / 3,314,097 = 2.4905% |
+| Mean positive arrival delay | 3.00 min | 3.41 min | 459,720,911 s / 2,410,070 / 60 = 3.18 min |
+| National reg / tel | 105,054 / 115,021 | 80,189 / 89,475 | 185,243 / 204,496 = 90.59% |
+| National reg_neutr / tel | 107,705 / 115,021 | 83,214 / 89,475 | 190,919 / 204,496 = 93.36% |
+
+The January–February general ratio agrees with February's published YTD.
+The neutralized period ratio is derived from monthly counts. Keep published
+monthly percentages and the latest YTD snapshot separate. For February alone
+expect 89.62% general monthly and 90.59% YTD. March has no national record.
+
 ## M4-E/F Power BI mapping
 
 Use fct_observations for the first seven measures. Count TRUE explicitly.

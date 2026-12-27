@@ -45,6 +45,7 @@ def rehearse():
         execute("BEGIN; CREATE TEMP TABLE original AS SELECT * FROM raw.current_batch;\n"
                 + (SQL/"003_monthly_approvals.sql").read_text("utf8")
                 + "\n" + (SQL/"rehearse_february.sql").read_text("utf8")
+                + "\n" + (SQL/"005_february_request.sql").read_text("utf8")
                 + "\n" + (SQL/"004_publish_month.sql").read_text("utf8")
                 + """
         DO $check$

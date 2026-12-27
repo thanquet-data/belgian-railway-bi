@@ -25,7 +25,9 @@ baseline = sorted(t["name"] for t in tests.values() if "baseline_2025_01" in t["
 print(len(models), "models,", len(manifest["sources"]), "sources,", columns, "columns,",
       len(tests), "tests,", len(tests)-len(baseline), "outside the January baseline")
 print("January:", baseline)
-if issues or (len(models), len(manifest["sources"]), len(tests), len(baseline)) != (11,3,78,6):
+february = [t["name"] for t in tests.values() if "baseline_2025_02" in t["tags"]]
+print("February:", february)
+if issues or (len(models), len(manifest["sources"]), len(tests), len(baseline), len(february)) != (11,3,79,6,1):
     raise SystemExit(f"Review catalog coverage or M4 inventory: {issues}")
 if not (target / "static_index.html").stat().st_size:
     raise SystemExit("Empty static documentation")

@@ -4,7 +4,9 @@ M4 approved and closed. [Monthly release proposal](docs/setup/MULTI_MONTH.md)
 keeps January pinned and the December 2026 reference unchanged. February
 acquisition and inactive loading were approved and completed. The switches
 are closed again. Only the pinned February CSV is accepted for offline review.
-The owner approval registry migration is pending deployment review.
+The [owner-approved registry migration and February release](docs/setup/JAN_FEB_RELEASE.md)
+committed together. Keep the approved-version FK and full-only protections.
+Use ratios of summed monthly counts. Keep the latest annual cumulative snapshot separate.
 
 | Status | Decision | Rationale |
 | --- | --- | --- |

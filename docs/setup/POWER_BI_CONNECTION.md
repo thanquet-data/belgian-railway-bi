@@ -63,14 +63,21 @@ flowchart LR
 
 Use dim_month for shared filters. No fact-to-fact or month-to-day link.
 The active daily role is service date. Keep the four planned and actual
-date links inactive for explicit event measures. February 1 events belong
-to January service. Extend to full years before relying on classic time
+date links inactive for explicit event measures. February 1 events may belong
+to January or February service. March 1 events here belong to February.
+Extend to full years before relying on classic time
 intelligence. Test that point, day and relation filters leave national values
-unchanged and that February has a blank national card.
+unchanged and that March has a blank national card.
 
 ## Future DAX acceptance
 
-Use the [measure mapping](../../KPI_DICTIONARY.md) for formulas.
+Use the [measure mapping](../../KPI_DICTIONARY.md) for formulas and the
+[two-month release](JAN_FEB_RELEASE.md) for acceptance results. Expect
+3,487,225 observations with no filter and 1,522,221 for February alone.
+For both months, check 90.7713% under six minutes at arrival and a 90.59%
+national ratio. Use sums of eligible counts for the first, sums of reg and
+tel for the second. February alone must show 89.62% monthly and 90.59% YTD.
+For January alone, verify the following original controls.
 Count TRUE flags over eligible rows with DIVIDE and return blank for zero
 denominators. NULL flags are exclusions. Count 1,965,004 observations.
 Arrivals under six minutes and major are 1,712,336 and 42,052 over 1,869,060.
