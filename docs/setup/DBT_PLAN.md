@@ -172,3 +172,19 @@ remain 500,067/333,970. Incomplete clocks affect 4/6 reported delays. SQL
 diagnostics reproduce 414,179/145,060 elapsed-time mismatches with no source
 correction. General and neutralized published measures round to 91.33% and
 93.64%. No journey reconstruction or commercial stop inference is made.
+
+## M4-G local documentation and graph
+
+From the repository root, after a successful build, run
+
+~~~powershell
+.\.venv-dbt\Scripts\python.exe -B scripts/run_dbt.py docs generate --static --no-use-colors
+.\.venv-dbt\Scripts\python.exe -B scripts/check_dbt_catalog.py
+~~~
+
+Open `dbt/target/static_index.html` in a browser locally. Select
+fct_observations and open the lineage graph to inspect its upstream
+dependencies. Repeat for fct_national_monthly. The graph shows build
+dependencies. Configure BI filters using the separate
+[relationship diagram](POWER_BI_CONNECTION.md#relationships).
+Keep target and logs ignored. See [release results](M4_RELEASE.md).

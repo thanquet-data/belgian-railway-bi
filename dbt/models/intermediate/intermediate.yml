@@ -71,6 +71,58 @@ models:
         description: "Analytical class of the reported seconds"
       - name: departure_recalculated_band
         description: "Analytical class of elapsed seconds"
+      - name: batch_id
+        description: "Published batch UUID"
+      - name: part
+        description: "One-based archive part within batch"
+      - name: row_no
+        description: "One-based logical record position within part"
+      - name: service_date
+        description: "DATDEP departure date used as service date"
+      - name: train_no
+        description: "Train number, reused across dates and operators"
+      - name: relation
+        description: "Relation label"
+      - name: train_serv
+        description: "Operator label"
+      - name: ptcar_no
+        description: "Measurement point identifier, text"
+      - name: thop1_cod
+        description: "Source code with unverified meaning"
+      - name: line_no_dep
+        description: "Departure line code"
+      - name: real_time_arr
+        description: "Observed arrival clock"
+      - name: real_time_dep
+        description: "Observed departure clock"
+      - name: planned_time_arr
+        description: "Scheduled arrival clock"
+      - name: planned_time_dep
+        description: "Scheduled departure clock"
+      - name: circ_typ
+        description: "Circulation code with unverified meaning"
+      - name: relation_direction
+        description: "Direction label, sometimes blank"
+      - name: ptcar_lg_nm_nl
+        description: "Dutch point label"
+      - name: line_no_arr
+        description: "Arrival line code"
+      - name: planned_date_arr
+        description: "Scheduled arrival date"
+      - name: planned_date_dep
+        description: "Scheduled departure date"
+      - name: real_date_arr
+        description: "Observed arrival date"
+      - name: real_date_dep
+        description: "Observed departure date"
+      - name: planned_arrival_at
+        description: "Scheduled arrival timestamp"
+      - name: planned_departure_at
+        description: "Scheduled departure timestamp"
+      - name: actual_arrival_at
+        description: "Observed arrival timestamp"
+      - name: actual_departure_at
+        description: "Observed departure timestamp"
   - name: int_call_context
     description: "One event-qualified observation with optional snapshot attributes. Names and schematic coordinates are reference data from the selected capture, not evidence of historical commercial service."
     columns:
@@ -93,3 +145,153 @@ models:
         description: "Matched reference ID"
       - name: ptcar_no
         description: "Original call point ID"
+      - name: delay_arr
+        description: "Unmodified reported arrival seconds."
+      - name: delay_dep
+        description: "Unmodified reported departure seconds."
+      - name: arrival_has_plan
+        description: "Complete scheduled timestamp present"
+      - name: arrival_has_actual
+        description: "Complete observed timestamp present"
+      - name: arrival_has_reported_delay
+        description: "Source seconds available, including zero"
+      - name: arrival_measurable
+        description: "Both timestamps available for elapsed time"
+      - name: arrival_recalculated_seconds
+        description: "Actual minus planned timestamp, signed seconds"
+      - name: arrival_planned_hour
+        description: "Scheduled local hour 0 to 23, null if unavailable"
+      - name: arrival_actual_hour
+        description: "Observed local hour 0 to 23, null if unavailable"
+      - name: arrival_recalculation_impossible
+        description: "One or both complete timestamps unavailable"
+      - name: arrival_incomplete
+        description: "At least one component or reported delay present but timestamp pair incomplete"
+      - name: arrival_eligible
+        description: "Both timestamps plus reported seconds available"
+      - name: arrival_status
+        description: "Exclusive population label for KPI denominators"
+      - name: arrival_gap_seconds
+        description: "Reported minus recalculated seconds"
+      - name: arrival_agrees
+        description: "Exact equality, null when comparison unavailable"
+      - name: arrival_reported_band
+        description: "Analytical class of the reported seconds"
+      - name: arrival_recalculated_band
+        description: "Analytical class of elapsed seconds"
+      - name: departure_has_plan
+        description: "Complete scheduled timestamp present"
+      - name: departure_has_actual
+        description: "Complete observed timestamp present"
+      - name: departure_has_reported_delay
+        description: "Source seconds available, including zero"
+      - name: departure_measurable
+        description: "Both timestamps available for elapsed time"
+      - name: departure_recalculated_seconds
+        description: "Actual minus planned timestamp, signed seconds"
+      - name: departure_planned_hour
+        description: "Scheduled local hour 0 to 23, null if unavailable"
+      - name: departure_actual_hour
+        description: "Observed local hour 0 to 23, null if unavailable"
+      - name: departure_recalculation_impossible
+        description: "One or both complete timestamps unavailable"
+      - name: departure_incomplete
+        description: "At least one component or reported delay present but timestamp pair incomplete"
+      - name: departure_eligible
+        description: "Both timestamps plus reported seconds available"
+      - name: departure_status
+        description: "Exclusive population label for KPI denominators"
+      - name: departure_gap_seconds
+        description: "Reported minus recalculated seconds"
+      - name: departure_agrees
+        description: "Exact equality, null when comparison unavailable"
+      - name: departure_reported_band
+        description: "Analytical class of the reported seconds"
+      - name: departure_recalculated_band
+        description: "Analytical class of elapsed seconds"
+      - name: batch_id
+        description: "Published batch UUID"
+      - name: part
+        description: "One-based archive part within batch"
+      - name: row_no
+        description: "One-based logical record position within part"
+      - name: service_date
+        description: "DATDEP departure date used as service date"
+      - name: train_no
+        description: "Train number, reused across dates and operators"
+      - name: relation
+        description: "Relation label"
+      - name: train_serv
+        description: "Operator label"
+      - name: thop1_cod
+        description: "Source code with unverified meaning"
+      - name: line_no_dep
+        description: "Departure line code"
+      - name: real_time_arr
+        description: "Observed arrival clock"
+      - name: real_time_dep
+        description: "Observed departure clock"
+      - name: planned_time_arr
+        description: "Scheduled arrival clock"
+      - name: planned_time_dep
+        description: "Scheduled departure clock"
+      - name: circ_typ
+        description: "Circulation code with unverified meaning"
+      - name: relation_direction
+        description: "Direction label, sometimes blank"
+      - name: ptcar_lg_nm_nl
+        description: "Dutch point label"
+      - name: line_no_arr
+        description: "Arrival line code"
+      - name: planned_date_arr
+        description: "Scheduled arrival date"
+      - name: planned_date_dep
+        description: "Scheduled departure date"
+      - name: real_date_arr
+        description: "Observed arrival date"
+      - name: real_date_dep
+        description: "Observed departure date"
+      - name: planned_arrival_at
+        description: "Scheduled arrival timestamp"
+      - name: planned_departure_at
+        description: "Scheduled departure timestamp"
+      - name: actual_arrival_at
+        description: "Observed arrival timestamp"
+      - name: actual_departure_at
+        description: "Observed departure timestamp"
+      - name: taftapcode
+        description: "Source TAF/TAP code"
+      - name: symbolicname
+        description: "Symbolic name"
+      - name: shortnamefrench
+        description: "Short French name"
+      - name: shortnamedutch
+        description: "Short Dutch name"
+      - name: longnamefrench
+        description: "Long French name"
+      - name: longnamedutch
+        description: "Long Dutch name"
+      - name: commercialshortnamefrench
+        description: "Short French commercial label"
+      - name: commercialshortnamedutch
+        description: "Short Dutch commercial label"
+      - name: commercialmiddlenamefrench
+        description: "Medium French commercial label"
+      - name: commercialmiddlenamedutch
+        description: "Medium Dutch commercial label"
+      - name: commerciallongnamefrench
+        description: "Long French commercial label"
+      - name: commerciallongnamedutch
+        description: "Long Dutch commercial label"
+      - name: classification
+        description: "Original classification"
+      - name: class_en
+        description: "English class label as received"
+      - name: class_fr
+        description: "French class label as received"
+      - name: latitude
+        description: "Schematic latitude in degrees"
+      - name: longitude
+        description: "Schematic longitude in degrees"
+      - name: geo_shape
+        description: "Original geometry as JSONB"

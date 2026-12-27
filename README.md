@@ -9,9 +9,12 @@ M3 approved. [M4-A analytical design](docs/architecture/ANALYTICAL_MODEL_DESIGN.
 and [SQL audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md) are approved.
 [dbt environment](docs/setup/DBT_PLAN.md) verified. [Sources and staging](docs/setup/DBT_PLAN.md#m4-b-and-m4-c-operations) verified. [M4-D intermediate views and delay sensitivity](docs/profiling/DELAY_SENSITIVITY.md) approved.
 
-[M4-E/F dimensional model](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#power-bi-constellation)
+[Approved dimensional model](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#power-bi-constellation)
 contains four dimensions, 1,965,004 January observations and one independent
-national monthly record. [Measure mapping](KPI_DICTIONARY.md) prepared for review.
+national monthly record. See [measure mapping](KPI_DICTIONARY.md),
+[M4 release checks](docs/setup/M4_RELEASE.md) and
+[local Power BI connection plan](docs/setup/POWER_BI_CONNECTION.md).
+Refresh only after a fully validated build. Power BI development awaits approval.
 
 **M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.

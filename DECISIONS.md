@@ -21,7 +21,10 @@
 | Approved by owner | Accept file integrity, retain anomalies and January 13 | Add sourced event context later. Recorded calls are distinct from trains and journeys |
 | Approved by owner | Candidate PTCAR_NO to ptcarid match | December 2026 reference cannot establish January 2025 validity. Operational points include more than commercial stations |
 | Open | Journey and call identifiers | Test dates, operators, numbers, direction and repeated points before deciding |
-| Open | Arrival delay discrepancies | M4 will examine published versus recalculated values and punctuality definitions. Preserve both the M1 and monthly findings |
+| Approved by owner | M4-D published signed delay is primary, elapsed time is diagnostic | Require paired timestamps and reported seconds. Retain the five severity bands and unknowns. Keep national reporting independent |
+| Approved by owner | M4-E/F physical marts at call and national month grain | Conformed month, service day, selected point and exact relation. No journey inference |
+| Approved by owner | Local railway_bi_reader | Read analytics_marts only among project schemas, including future tables created there by railway_dbt |
+| Proposed | Import a narrow validated snapshot after successful builds | Avoid mixed generations and dependence on local database uptime during interaction. Reassess annual memory and refresh cost |
 | Approved by owner | One report page in M5, three in M7 | Validate the MVP before expanding |
 | Approved by owner | Show official aggregates alongside independent operational metrics | Compare only compatible populations |
 | Approved by owner | Keep repository private until M8 release review | Avoid premature disclosure of unfinished work or secrets |
