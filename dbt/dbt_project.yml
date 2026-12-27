@@ -1,0 +1,11 @@
+name: belgian_railway
+version: '1.0.0'
+config-version: 2
+require-dbt-version: '1.11.17'
+profile: belgian_railway
+model-paths: ["models"]
+flags:
+  send_anonymous_usage_stats: false
+vars:
+  operational_points_snapshot: '2026-12-26'
+  operational_points_batch_id: '1612053e-27f8-4aba-8331-be7d8001dd8c'

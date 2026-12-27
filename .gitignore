@@ -1,5 +1,6 @@
 # Python virtual environments
 .venv/
+.venv-dbt/
 venv/
 
 # Python bytecode and caches
@@ -38,6 +39,7 @@ Thumbs.db
 Desktop.ini
 
 # dbt generated files and local configuration
+/.dbt-local/
 /dbt/target/
 /dbt/dbt_packages/
 /dbt/logs/

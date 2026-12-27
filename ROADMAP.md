@@ -3,7 +3,9 @@
 M0 and M1 approved. M2 closed with revised scope. M3-F approved.
 M3-G published and verified the three [active views](docs/setup/M3_OPERATIONS.md).
 January has 31 service dates. Source completeness remains unproven.
-M4 awaits owner approval. Week numbers are initial planning estimates.
+M3 approved. M4-A design approved and [dbt setup verified](docs/setup/DBT_PLAN.md). M4-B awaits approval.
+See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
+Week numbers are initial planning estimates.
 
 | Milestone | Target | Learn by doing | Exit criterion |
 | --- | --- | --- | --- |

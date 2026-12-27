@@ -1,5 +1,31 @@
 # KPI dictionary — draft for validation
 
+## M4-A proposed contracts for owner review
+
+See the [read-only audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md). These
+definitions refine the M1 proposals. Count each call once within the service
+date, operator, point and relation filter context. Include all operators and
+point types by default. Label this scope explicitly. A measured arrival
+requires a reported delay and both complete actual and planned arrival
+timestamps. Keep signed seconds, zero and source mismatches. Exclude unknown
+inputs only from the relevant ratio. Return blank on zero denominator.
+
+| Metric | Numerator / denominator | January 2025 baseline |
+| --- | --- | --- |
+| Observed arrival share under six minutes | 100 × measured arrivals with reported delay <360 s / measured arrivals | 1,712,336 / 1,869,060 = 91.61% |
+| Major observed delay share | 100 × measured arrivals with reported delay >=900 s / measured arrivals | 42,052 / 1,869,060 = 2.25%, project threshold |
+| Mean positive reported delay | Sum of positive measured arrival seconds / positive measured arrivals / 60 | 242,779,080 / 1,350,016 / 60 = 3.00 min rounded |
+| Measured arrival coverage | 100 × measured arrivals / all call records | 1,869,060 / 1,965,004 = 95.12%. Includes likely non-applicable events in the denominator, no missing-service inference |
+| Reported vs elapsed discrepancy share | 100 × unequal signed seconds / measured arrivals | 414,179 / 1,869,060. Investigate before choosing any alternative measure |
+| National monthly punctuality | Display original non-neutralized regelmaat. Check 100 × reg / tel within published month | 105,054 / 115,021 rounds to 91.33% |
+
+Four published arrival delays lack complete clocks. Flag them separately.
+One long service can generate many observations. These rates are call-weighted,
+not passenger or journey weighted. Do not compute a gap against the national
+rate. Never average rates across months without compatible denominators.
+Keep cancellations, journey counts and paired changes disabled until
+eligibility, sequence and denominators are supported independently.
+
 ## M1 evidence and scope
 
 The [January 2025 national record](docs/profiling/KEY_ANALYSIS.md) passes an internal check:

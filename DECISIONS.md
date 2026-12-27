@@ -2,6 +2,9 @@
 
 | Status | Decision | Rationale |
 | --- | --- | --- |
+| Approved by owner | M4-A constellation with separate observation and national facts, month, date, point and relation dimensions | Defer train dimension and journey fact. Keep original values and anomalies. Review provisional KPI populations during M4 |
+| Approved by owner | Use only the three published raw views and select a single reference version explicitly | Pin points batch UUID and capture date, check uniqueness and join cardinality before enrichment |
+| Approved by owner | Isolate dbt Core 1.11.17 and dbt-postgres 1.11.0 in .venv-dbt | [Setup verified](docs/setup/DBT_PLAN.md) with a restricted railway_dbt login and three dedicated schemas |
 | Approved by owner | Belgian railway performance | Belgian public data and operations BI |
 | Approved by owner | Windows, GitHub, balanced learning/delivery | Owner's profile |
 | Approved by owner | Python 3.13.x, local .venv with venv and pip in M0-B | Isolate the project without additional packages |

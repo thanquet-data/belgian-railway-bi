@@ -1,0 +1,13 @@
+belgian_railway:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: 127.0.0.1
+      port: 5432
+      dbname: railway_bi
+      user: railway_dbt
+      password: "{{ env_var('DBT_ENV_SECRET_RAILWAY_PASSWORD') }}"
+      schema: analytics
+      threads: 2
+      connect_timeout: 5
