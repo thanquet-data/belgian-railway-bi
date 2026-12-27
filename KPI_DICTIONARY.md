@@ -1,6 +1,14 @@
 # KPI dictionary — draft for validation
 
-## M4-A proposed contracts for owner review
+## M4-D operational contracts for owner review
+
+See [eligibility and sensitivity](docs/profiling/DELAY_SENSITIVITY.md).
+For either side, measurable means both timestamps exist. Eligible adds a
+reported delay. “Measured” in the table below means eligible. Use published
+seconds as the proposed primary series and elapsed seconds for QA on the
+same eligible events. Keep arrival and departure denominators separate.
+Classify each series independently as early (<0), exact (0), slight (1–359),
+significant (360–899), major (>=900) or unknown (NULL). These are project bands.
 
 See the [read-only audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md). These
 definitions refine the M1 proposals. Count each call once within the service

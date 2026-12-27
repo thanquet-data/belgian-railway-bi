@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: int_call_events
+    description: "One row per staging observation with all original staging columns, separate arrival and departure eligibility and two signed delay measures. No journey inference."
+    columns:
+      - name: observation_key
+        description: "Original version and file position."
+        data_tests: [not_null, unique]
+      - name: delay_arr
+        description: "Unmodified reported arrival seconds."
+      - name: delay_dep
+        description: "Unmodified reported departure seconds."
+      - name: arrival_has_plan
+        description: "Complete scheduled timestamp present"
+      - name: arrival_has_actual
+        description: "Complete observed timestamp present"
+      - name: arrival_has_reported_delay
+        description: "Source seconds available, including zero"
+      - name: arrival_measurable
+        description: "Both timestamps available for elapsed time"
+      - name: arrival_recalculated_seconds
+        description: "Actual minus planned timestamp, signed seconds"
+      - name: arrival_planned_hour
+        description: "Scheduled local hour 0 to 23, null if unavailable"
+      - name: arrival_actual_hour
+        description: "Observed local hour 0 to 23, null if unavailable"
+      - name: arrival_recalculation_impossible
+        description: "One or both complete timestamps unavailable"
+      - name: arrival_incomplete
+        description: "At least one component or reported delay present but timestamp pair incomplete"
+      - name: arrival_eligible
+        description: "Both timestamps plus reported seconds available"
+      - name: arrival_status
+        description: "Exclusive population label for KPI denominators"
+      - name: arrival_gap_seconds
+        description: "Reported minus recalculated seconds"
+      - name: arrival_agrees
+        description: "Exact equality, null when comparison unavailable"
+      - name: arrival_reported_band
+        description: "Analytical class of the reported seconds"
+      - name: arrival_recalculated_band
+        description: "Analytical class of elapsed seconds"
+      - name: departure_has_plan
+        description: "Complete scheduled timestamp present"
+      - name: departure_has_actual
+        description: "Complete observed timestamp present"
+      - name: departure_has_reported_delay
+        description: "Source seconds available, including zero"
+      - name: departure_measurable
+        description: "Both timestamps available for elapsed time"
+      - name: departure_recalculated_seconds
+        description: "Actual minus planned timestamp, signed seconds"
+      - name: departure_planned_hour
+        description: "Scheduled local hour 0 to 23, null if unavailable"
+      - name: departure_actual_hour
+        description: "Observed local hour 0 to 23, null if unavailable"
+      - name: departure_recalculation_impossible
+        description: "One or both complete timestamps unavailable"
+      - name: departure_incomplete
+        description: "At least one component or reported delay present but timestamp pair incomplete"
+      - name: departure_eligible
+        description: "Both timestamps plus reported seconds available"
+      - name: departure_status
+        description: "Exclusive population label for KPI denominators"
+      - name: departure_gap_seconds
+        description: "Reported minus recalculated seconds"
+      - name: departure_agrees
+        description: "Exact equality, null when comparison unavailable"
+      - name: departure_reported_band
+        description: "Analytical class of the reported seconds"
+      - name: departure_recalculated_band
+        description: "Analytical class of elapsed seconds"
+  - name: int_call_context
+    description: "One event-qualified observation with optional snapshot attributes. Names and schematic coordinates are reference data from the selected capture, not evidence of historical commercial service."
+    columns:
+      - name: observation_key
+        description: "Unchanged after the left join."
+        data_tests: [not_null, unique]
+      - name: point_batch_id
+        description: "Reference batch UUID"
+      - name: point_part
+        description: "Reference file sequence"
+      - name: point_row_no
+        description: "Reference record position"
+      - name: point_snapshot_date
+        description: "Reference capture date"
+      - name: point_matched
+        description: "True for a literal point ID match"
+      - name: is_jan13_alternative_service_day
+        description: "Departure-date context only, no causal or cancellation inference"
+      - name: ptcarid
+        description: "Matched reference ID"
+      - name: ptcar_no
+        description: "Original call point ID"

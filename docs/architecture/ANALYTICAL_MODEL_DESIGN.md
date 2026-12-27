@@ -2,7 +2,18 @@
 
 Approved design, 2026-12-27. [Measured grains and keys](../profiling/M4A_ANALYTICAL_AUDIT.md)
 and [KPI definitions](../../KPI_DICTIONARY.md) govern the proposal.
-[dbt setup](../setup/DBT_PLAN.md) verified. [M4-B/C staging](../setup/DBT_PLAN.md#m4-b-and-m4-c-operations) implemented. Intermediate models and marts remain proposals.
+[dbt setup](../setup/DBT_PLAN.md) verified. [M4-B/C staging](../setup/DBT_PLAN.md#m4-b-and-m4-c-operations) implemented.
+
+## M4-D implemented views
+
+In analytics_intermediate, stg_historical_calls feeds int_call_events.
+Each observation retains both event sides, separate eligibility flags,
+signed elapsed seconds and local hour buckets. int_call_context adds a
+left join to stg_operational_points on exact text ptcar_no = ptcarid.
+Only the selected snapshot enters this join. Its provenance stays separate.
+Relation fields pass through unchanged. National reporting stays independent.
+See [January checks and proposed measures](../profiling/DELAY_SENSITIVITY.md).
+Journey reconstruction remains deferred. Marts remain proposals.
 
 ## Business decisions
 
@@ -94,7 +105,7 @@ Point capture date comes from the approved M3-G mapping. Raw IDs remain text.
 | stg_operational_points | Source triple plus snapshot and ptcarid | Extract JSON keys as text and coordinates as numeric. Check presence vs JSON null, unique snapshot/ID, class coverage and ranges |
 | stg_national_monthly | Source triple and reporting month | Extract JSON numbers using numeric precision. Check all 11 keys, month, totals and neutralization separately |
 | int_call_events | One observation triple | Consume separate actual and planned timestamps already assembled in staging. Handle DDMMMYYYY with explicit month mapping and H:MM:SS. Retain local wall time pending time-zone evidence. Flag rollover, missing components and unexplained deltas. Reconcile M4-A counts |
-| int_call_context | One observation triple | Resolve one point snapshot and relation tuple. Left join and flag unmatched points. Assert no duplicates or losses, keep unknowns visible |
+| int_call_context | One observation triple | Attach one point snapshot and preserve relation fields. Left join and flag unmatched points. Assert no duplicates or losses, keep unknowns visible |
 
 Only the active views expose data to dbt. The project pins operational_points_batch_id and operational_points_snapshot
 in [dbt_project.yml](../../dbt/dbt_project.yml). Before enrichment filter
