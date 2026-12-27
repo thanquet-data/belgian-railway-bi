@@ -8,8 +8,9 @@ max_mib = 700
 versions = [{size = 329488802, prefix = "6685fcd790bfb5b2909d6c2a6657669c92dc8104a95d8a03ebeadb79a9d38770"}]
 
 [months."2025-02"]
+# Mission 027 finished. Keep the approved local copy verifiable offline.
 full = false
 load = false
+archived_sha256 = ["1a3dd1495c5069f064dc6a786191c7400eff63af1af29ee409d99876d579e8c4"]
 max_mib = 500
-# HEAD only. Replace with reviewed prefix evidence before enabling full.
-versions = [{size = 254626998}]
+versions = [{size = 254626998, prefix = "8e21d3b22ccb305727a63a13b2e43300b421fe0b3c54d44c9ffb25d02402c5dd"}]

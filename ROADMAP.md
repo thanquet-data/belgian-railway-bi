@@ -5,8 +5,8 @@ M3-G published and verified the three [active views](docs/setup/M3_OPERATIONS.md
 January has 31 service dates. Source completeness remains unproven.
 M3 and M4-A through M4-F approved. [dbt setup verified](docs/setup/DBT_PLAN.md).
 [M4-G release evidence](docs/setup/M4_RELEASE.md) approved. M4 closed.
-Before M5, [validate a second month](docs/setup/MULTI_MONTH.md).
-February acquisition, main loading and publication remain separate gates.
+[February validation and inactive load](docs/profiling/2025_02_HISTORICAL_PROFILE.md)
+completed. Live registry migration, publication and mart rebuild await approval.
 The [Power BI handoff](docs/setup/POWER_BI_CONNECTION.md) covers six marts.
 M5 and additional historical acquisitions require separate approval.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).

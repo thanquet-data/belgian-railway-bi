@@ -268,7 +268,8 @@ def verify_archive(document: dict, root: Path) -> Path:
 
 def check_prefix(archive: Path, root: Path, month: str, plan: dict) -> None:
     """Pin new transfers to reviewed evidence. Preserve the initial legacy plan."""
-    policy = approved(month, "full")
+    # verify_archive already recomputed the digest and enforced the archive filename.
+    policy = approved(month, "verify", archive_sha=archive.stem)
     version = plan.get("expected_version")
     if version is None and policy.get("legacy_plan") == planned_manifest(plan)["plan_sha256"]:
         version = policy["versions"][0]

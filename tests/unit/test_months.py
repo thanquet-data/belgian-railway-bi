@@ -60,6 +60,24 @@ class MonthlyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 approved("2099-12",action)
 
+    def test_closed_transfer_preserves_only_pinned_offline_replay(self):
+        config = self.root / "months.toml"
+        sha = "a"*64
+        config.write_text(f'''[months."2099-12"]
+full = false
+load = false
+max_mib = 2
+archived_sha256 = ["{sha}"]
+versions = [{{size=1500000,prefix="{sha}"}}]
+''')
+        with patch("ingestion.months.CONFIG",config):
+            approved("2099-12","verify",archive_sha=sha)
+            with self.assertRaises(ValueError):
+                approved("2099-12","verify",archive_sha="b"*64)
+            for action in ("full","load"):
+                with self.assertRaises(ValueError):
+                    approved("2099-12",action,archive_sha=sha)
+
     def test_reviewed_prefix_and_wrong_revision(self):
         data = b"x"*1048576
         sha = hashlib.sha256(data).hexdigest()

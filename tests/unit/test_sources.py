@@ -55,7 +55,8 @@ class AdapterTests(unittest.TestCase):
             self.assertEqual(prefix.kwargs, {"max_bytes": MIB, "prefix_bytes": MIB})
 
     def test_only_approved_full_month(self):
-        plan = build_plan(load_config(), "historical", "month", "2025-02")["plan"]
+        # Use a month outside the real rollout so a missing prefix cannot mask a policy error.
+        plan = build_plan(load_config(), "historical", "month", "2099-12")["plan"]
         with patch("ingestion.acquire.acquire") as fetch, self.assertRaises(ValueError):
             historical_prefix(plan, Path("."), full=True)
         fetch.assert_not_called()

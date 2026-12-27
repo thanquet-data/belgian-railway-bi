@@ -2,7 +2,8 @@
 
 The [February 2025 preflight](docs/setup/MULTI_MONTH.md) records the
 2026-12-27 catalogue and HEAD checks. Historical CSV announced at
-254,626,998 bytes and monthly JSON at 285 bytes. Payloads remain unverified.
+254,626,998 bytes and monthly JSON at 285 bytes. Both sizes confirmed during
+[February acquisition](docs/profiling/2025_02_HISTORICAL_PROFILE.md).
 
 See the [historical review](docs/profiling/HISTORICAL_SCHEMA.md) and
 [field contracts](ingestion/readers.py). The January prefix contains 21 fields, including THOP1_COD and CIRC_TYP beyond the 19 documented names. Full-month conformance remains provisional. The M1 point snapshot is checked in numeric ID order with

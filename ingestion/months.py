@@ -8,11 +8,19 @@ from .manifest import validate_period
 CONFIG = Path(__file__).resolve().parents[1] / "config/months.toml"
 
 
-def approved(month: str, action: str) -> dict:
+def approved(month: str, action: str, *, archive_sha: str = "") -> dict:
     validate_period("month", month)
     with CONFIG.open("rb") as stream:
         policy = tomllib.load(stream)["months"].get(month)
-    if action not in ("full", "load") or not policy or policy.get(action) is not True:
+    if action == "verify" and policy:
+        # A local replay after the network gate closes must match a pinned archive.
+        pinned = policy.get("archived_sha256", [])
+        if policy.get("full") is not True and not (
+            isinstance(pinned, list) and re.fullmatch("[a-f0-9]{64}", archive_sha)
+            and archive_sha in pinned
+        ):
+            raise ValueError(f"Unrecognized offline archive for {month}")
+    elif action not in ("full", "load") or not policy or policy.get(action) is not True:
         raise ValueError(f"{action} not approved for {month}")
     cap = policy.get("max_mib")
     versions = policy.get("versions")

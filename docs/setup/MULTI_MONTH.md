@@ -1,7 +1,8 @@
 # Monthly extension | February 2025 preflight
 
-M4 approved. No February historical body or national metric acquired.
-No live migration or publication. January remains the only approved month.
+The preflight below records Mission 026. [Mission 027](../profiling/2025_02_HISTORICAL_PROFILE.md)
+completed acquisition, validation, inactive loading and isolated rehearsal.
+Do not repeat acquisition. January remains the only active month.
 
 ## Availability and budget
 

@@ -2,7 +2,8 @@
 
 M4 approved and closed. [Monthly release proposal](docs/setup/MULTI_MONTH.md)
 keeps January pinned and the December 2026 reference unchanged. February
-has metadata evidence only. Full acquisition and loading remain disabled.
+acquisition and inactive loading were approved and completed. The switches
+are closed again. Only the pinned February CSV is accepted for offline review.
 The owner approval registry migration is pending deployment review.
 
 | Status | Decision | Rationale |
