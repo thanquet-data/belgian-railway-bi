@@ -1,0 +1,99 @@
+version: 2
+
+sources:
+  - name: infrabel
+    database: railway_bi
+    schema: raw
+    description: "Published Infrabel CC0 releases. Batch, part and row identify provenance within each source. Service dates are not ingestion freshness timestamps."
+    tables:
+      - name: active_historical_calls
+        description: "One measurement-point record from a monthly passenger CSV. A call does not prove a journey or commercial stop. Dates DDMMMYYYY, clocks H:MM:SS or HH:MM:SS. Empty fields preserved."
+        data_tests: [valid_provenance]
+        columns:
+          - name: batch_id
+            description: "Published batch UUID"
+            data_tests: [not_null]
+          - name: part
+            description: "One-based archive part within batch"
+            data_tests: [not_null]
+          - name: row_no
+            description: "One-based logical record position within part"
+            data_tests: [not_null]
+          - name: datdep
+            description: "Departure date used as service date"
+            data_tests: [not_null]
+          - name: train_no
+            description: "Train number, reused across dates and operators"
+            data_tests: [not_null]
+          - name: relation
+            description: "Relation label"
+          - name: train_serv
+            description: "Operator label"
+            data_tests: [not_null]
+          - name: ptcar_no
+            description: "Measurement point identifier, text"
+            data_tests: [not_null]
+          - name: thop1_cod
+            description: "Source code with unverified meaning"
+          - name: line_no_dep
+            description: "Departure line code"
+          - name: real_time_arr
+            description: "Observed arrival clock"
+          - name: real_time_dep
+            description: "Observed departure clock"
+          - name: planned_time_arr
+            description: "Scheduled arrival clock"
+          - name: planned_time_dep
+            description: "Scheduled departure clock"
+          - name: delay_arr
+            description: "Reported signed arrival delay in seconds"
+          - name: delay_dep
+            description: "Reported signed departure delay in seconds"
+          - name: circ_typ
+            description: "Circulation code with unverified meaning"
+          - name: relation_direction
+            description: "Direction label, sometimes blank"
+          - name: ptcar_lg_nm_nl
+            description: "Dutch point label"
+          - name: line_no_arr
+            description: "Arrival line code"
+          - name: planned_date_arr
+            description: "Scheduled arrival date"
+          - name: planned_date_dep
+            description: "Scheduled departure date"
+          - name: real_date_arr
+            description: "Observed arrival date"
+          - name: real_date_dep
+            description: "Observed departure date"
+      - name: active_national_monthly
+        description: "One published Belgian national aggregate per reporting month. Keep separate from all-call calculations."
+        data_tests: [valid_provenance]
+        columns:
+          - name: batch_id
+            description: "Published batch UUID"
+            data_tests: [not_null]
+          - name: part
+            description: "One-based archive part within batch"
+            data_tests: [not_null]
+          - name: row_no
+            description: "One-based logical record position within part"
+            data_tests: [not_null]
+          - name: payload
+            description: "Monthly API object with year, month, general, neutralized and year-to-date fields."
+            data_tests: [not_null]
+      - name: active_operational_points
+        description: "One operational location per ID and snapshot from the paged M1 reference. Schematic coordinates, historical validity unknown."
+        data_tests: [valid_provenance]
+        columns:
+          - name: batch_id
+            description: "Published batch UUID"
+            data_tests: [not_null]
+          - name: part
+            description: "One-based archive part within batch"
+            data_tests: [not_null]
+          - name: row_no
+            description: "One-based logical record position within part"
+            data_tests: [not_null]
+          - name: payload
+            description: "API object with ptcarid, multilingual names, source classifications and geometry."
+            data_tests: [not_null]

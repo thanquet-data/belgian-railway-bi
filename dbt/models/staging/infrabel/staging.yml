@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: stg_historical_calls
+    description: "One published historical observation, not necessarily a commercial stop. Local timestamps without timezone. Original lexical values remain in raw."
+    data_tests: [valid_provenance]
+    columns:
+      - name: batch_id
+        description: "Published batch UUID"
+      - name: part
+        description: "One-based archive part within batch"
+      - name: row_no
+        description: "One-based logical record position within part"
+      - name: observation_key
+        description: "Batch UUID, part and row joined with colons. Unique within this release."
+        data_tests: [not_null, unique]
+      - name: service_date
+        description: "DATDEP departure date used as service date"
+        data_tests: [not_null]
+      - name: train_no
+        description: "Train number, reused across dates and operators"
+        data_tests: [not_null]
+      - name: relation
+        description: "Relation label"
+      - name: train_serv
+        description: "Operator label"
+        data_tests: [not_null]
+      - name: ptcar_no
+        description: "Measurement point identifier, text"
+        data_tests: [not_null]
+      - name: thop1_cod
+        description: "Source code with unverified meaning"
+      - name: line_no_dep
+        description: "Departure line code"
+      - name: real_time_arr
+        description: "Observed arrival clock"
+      - name: real_time_dep
+        description: "Observed departure clock"
+      - name: planned_time_arr
+        description: "Scheduled arrival clock"
+      - name: planned_time_dep
+        description: "Scheduled departure clock"
+      - name: delay_arr
+        description: "Reported signed arrival delay in seconds"
+      - name: delay_dep
+        description: "Reported signed departure delay in seconds"
+      - name: circ_typ
+        description: "Circulation code with unverified meaning"
+      - name: relation_direction
+        description: "Direction label, sometimes blank"
+      - name: ptcar_lg_nm_nl
+        description: "Dutch point label"
+      - name: line_no_arr
+        description: "Arrival line code"
+      - name: planned_date_arr
+        description: "Scheduled arrival date"
+      - name: planned_date_dep
+        description: "Scheduled departure date"
+      - name: real_date_arr
+        description: "Observed arrival date"
+      - name: real_date_dep
+        description: "Observed departure date"
+      - name: planned_arrival_at
+        description: "Scheduled arrival timestamp"
+      - name: planned_departure_at
+        description: "Scheduled departure timestamp"
+      - name: actual_arrival_at
+        description: "Observed arrival timestamp"
+      - name: actual_departure_at
+        description: "Observed departure timestamp"
+
+  - name: stg_national_monthly
+    description: "One published national monthly aggregate. Keep annual cumulative fields and neutralized measures separate from monthly general punctuality."
+    data_tests: [valid_provenance]
+    columns:
+      - name: batch_id
+        description: "Published batch UUID"
+      - name: part
+        description: "One-based archive part within batch"
+      - name: row_no
+        description: "One-based logical record position within part"
+      - name: reporting_year
+        description: "Published year"
+        data_tests: [not_null]
+      - name: reporting_month
+        description: "First day of the reporting month, a month key only"
+        data_tests: [not_null, unique]
+      - name: regelmaat
+        description: "Published non-neutralized punctuality percent"
+        data_tests: [not_null]
+      - name: tel
+        description: "Monthly measurements"
+        data_tests: [not_null]
+      - name: reg
+        description: "Monthly punctual measurements"
+        data_tests: [not_null]
+      - name: min_rt
+        description: "Published delay minutes"
+      - name: regelmaatneutralisatie
+        description: "Neutralized punctuality percent"
+      - name: reg_neutr
+        description: "Neutralized punctual measurements"
+      - name: tel_ytd
+        description: "Year-to-date measurements"
+      - name: reg_ytd
+        description: "Year-to-date punctual measurements"
+      - name: regelmaat_ytd
+        description: "Year-to-date punctuality percent"
+
+  - name: stg_operational_points
+    description: "One operational location in the explicitly selected capture. Schematic coordinates. Neither a commercial service guarantee nor historical evidence of January attributes."
+    data_tests: [valid_provenance]
+    columns:
+      - name: batch_id
+        description: "Published batch UUID"
+      - name: part
+        description: "One-based archive part within batch"
+      - name: row_no
+        description: "One-based logical record position within part"
+      - name: snapshot_date
+        description: "M1 reference capture date paired with batch_id"
+        data_tests: [not_null]
+      - name: ptcarid
+        description: "Operational point ID, text including any leading zero"
+        data_tests: [not_null, unique]
+      - name: taftapcode
+        description: "Source TAF/TAP code"
+      - name: symbolicname
+        description: "Symbolic name"
+      - name: shortnamefrench
+        description: "Short French name"
+      - name: shortnamedutch
+        description: "Short Dutch name"
+      - name: longnamefrench
+        description: "Long French name"
+      - name: longnamedutch
+        description: "Long Dutch name"
+      - name: commercialshortnamefrench
+        description: "Short French commercial label"
+      - name: commercialshortnamedutch
+        description: "Short Dutch commercial label"
+      - name: commercialmiddlenamefrench
+        description: "Medium French commercial label"
+      - name: commercialmiddlenamedutch
+        description: "Medium Dutch commercial label"
+      - name: commerciallongnamefrench
+        description: "Long French commercial label"
+      - name: commerciallongnamedutch
+        description: "Long Dutch commercial label"
+      - name: classification
+        description: "Original classification"
+      - name: class_en
+        description: "English class label as received"
+      - name: class_fr
+        description: "French class label as received"
+      - name: latitude
+        description: "Schematic latitude in degrees"
+      - name: longitude
+        description: "Schematic longitude in degrees"
+      - name: geo_shape
+        description: "Original geometry as JSONB"

@@ -7,7 +7,7 @@ and service reliability in Belgium using public data.
 
 M3 approved. [M4-A analytical design](docs/architecture/ANALYTICAL_MODEL_DESIGN.md)
 and [SQL audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md) are approved.
-[dbt environment](docs/setup/DBT_PLAN.md) verified. M4-B awaits approval.
+[dbt environment](docs/setup/DBT_PLAN.md) verified. [Sources and staging](docs/setup/DBT_PLAN.md#m4-b-and-m4-c-operations) verified. M4-D pending review.
 
 **M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.
