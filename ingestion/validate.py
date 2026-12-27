@@ -9,6 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .config import load_config
+from .months import approved
 from .manifest import planned_manifest, validate_period
 from .readers import DAILY, NATIONAL, POINTS, check_columns, csv_records, read_json
 from .sources import envelope, point_snapshot, resolve_file
@@ -265,15 +266,22 @@ def verify_archive(document: dict, root: Path) -> Path:
     return path
 
 
-def check_prefix(archive: Path, root: Path) -> None:
-    """Compare exact bytes to the immutable M3-D archive and preflight size."""
-    sha = "6685fcd790bfb5b2909d6c2a6657669c92dc8104a95d8a03ebeadb79a9d38770"
-    prefix = root / "archive/historical/2025-01/partial" / (sha + ".csv")
-    if archive.stat().st_size != 329488802 or digest(prefix) != sha:
-        raise ValueError("January file size or M3-D archive changed")
+def check_prefix(archive: Path, root: Path, month: str, plan: dict) -> None:
+    """Pin new transfers to reviewed evidence. Preserve the initial legacy plan."""
+    policy = approved(month, "full")
+    version = plan.get("expected_version")
+    if version is None and policy.get("legacy_plan") == planned_manifest(plan)["plan_sha256"]:
+        version = policy["versions"][0]
+    if version not in policy["versions"] or plan["download"]["max_bytes"] > policy["max_mib"] * 1048576:
+        raise ValueError("Unapproved transfer policy or file version")
+    sha = version["prefix"]
+    prefix = root.resolve() / "archive/historical" / month / "partial" / (sha + ".csv")
+    if (archive.stat().st_size != version["size"] or prefix.resolve() != prefix
+            or prefix.stat().st_size != 1048576 or digest(prefix) != sha):
+        raise ValueError("File size or reviewed prefix changed")
     with archive.open("rb") as stream:
         if stream.read(1048576) != prefix.read_bytes():
-            raise ValueError("First MiB differs from M3-D")
+            raise ValueError("First MiB differs from approved prefix")
 
 
 def validate_manifest(path: Path, root: Path = STORE) -> dict:
@@ -294,10 +302,10 @@ def validate_manifest(path: Path, root: Path = STORE) -> dict:
             files = m1_files()
             ids = {row["ptcarid"]: row for row in m1_points(files)}
             if not partial:
-                if period != "2025-01":
-                    raise ValueError("Full validation restricted to January 2025")
-                check_prefix(archive, root)
+                check_prefix(archive, root, period, plan)
                 report["prefix_verified"] = True
+                if "expected_version" in plan:
+                    report["verified_version"] = plan["expected_version"]
             report.update(historical_profile(archive, period, partial, ids))
             report["reference_snapshot"] = "2026-12-26"
             if report["blocking"]:

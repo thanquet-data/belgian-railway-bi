@@ -1,0 +1,15 @@
+# Reviewed transfer and main-load gates. Neither gate authorizes publication.
+# Retain previous evidence when a publisher revises a file.
+[months."2025-01"]
+legacy_plan = "13212757292e00b1b16049fbde058b87595b4b26fc7d18ce64ce6bb4502b191c"
+full = true
+load = true
+max_mib = 700
+versions = [{size = 329488802, prefix = "6685fcd790bfb5b2909d6c2a6657669c92dc8104a95d8a03ebeadb79a9d38770"}]
+
+[months."2025-02"]
+full = false
+load = false
+max_mib = 500
+# HEAD only. Replace with reviewed prefix evidence before enabling full.
+versions = [{size = 254626998}]

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .config import PROFILES, load_config
 from .manifest import build_plan
+from .months import approved
 
 
 def database_command(args, plan=None):
@@ -68,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     status_cmd.add_argument("--target", choices=["main","test"], default="test")
     fetch = commands.add_parser("fetch", parents=[common], allow_abbrev=False,
                                 help="National response or bounded historical acquisition")
-    fetch.add_argument("--full", action="store_true", help="January 2025 only, 700 MiB cumulative")
+    fetch.add_argument("--full", action="store_true", help="Reviewed month and exact cap from config/months.toml")
     fetch.add_argument("--prefix-only", action="store_true",
                        help="Historical only: 5 MiB catalogue and 1 MiB CSV prefix")
     fetch.add_argument("--max-mib", type=int, action="append", required=True,
@@ -112,8 +113,14 @@ def main(argv: list[str] | None = None) -> int:
         if plan["source_id"] not in ("historical", "national"):
             parser.error("Live points and daily acquisition are disabled")
         if args.full:
-            if not historical or args.prefix_only or values != ["2025-01"] or args.max_mib != [700]:
-                parser.error("Full acquisition requires historical January 2025 and --max-mib 700")
+            if not historical or args.prefix_only:
+                parser.error("Use --full only for a reviewed historical month")
+            try:
+                cap = approved(values[0], "full")["max_mib"]
+            except (OSError, ValueError, KeyError) as error:
+                parser.error(str(error))
+            if args.max_mib != [cap]:
+                parser.error(f"Approved full transfer requires --max-mib {cap}")
         elif historical != args.prefix_only or (historical and args.max_mib != [1]):
             parser.error("Historical fetch requires --prefix-only --max-mib 1 (catalogue: 5 MiB)")
         cap = plan["download"]["max_mib"]

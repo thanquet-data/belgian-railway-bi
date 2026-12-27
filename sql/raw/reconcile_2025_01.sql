@@ -1,8 +1,8 @@
--- One initial full batch per source. Never join on a name or count a delay as a journey.
+-- Bind the snapshot and historical version UUIDs, in that order, for any month.
 WITH points AS (
     SELECT payload->>'ptcarid' AS id, payload->>'longnamedutch' AS dutch,
            payload->'geo_point_2d'->>'lat' AS lat, payload->'geo_point_2d'->>'lon' AS lon
-    FROM raw.operational_points
+    FROM raw.operational_points WHERE batch_id=%s
 ), events AS (
     SELECT h.*, p.*,
         nullif(delay_arr,'')::integer AS a, nullif(delay_dep,'')::integer AS d,
@@ -15,6 +15,7 @@ WITH points AS (
           - (to_date(nullif(planned_date_dep,''),'DDMONYYYY') + nullif(planned_time_dep,'')::time)
         )) AS clock_d
     FROM raw.historical_calls h LEFT JOIN points p ON p.id=h.ptcar_no
+    WHERE h.batch_id=%s
 )
 SELECT count(*) AS observations, count(DISTINCT train_no) AS train_numbers,
        count(DISTINCT ptcar_no) AS point_ids, count(DISTINCT id) AS matched_ids,

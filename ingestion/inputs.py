@@ -70,8 +70,8 @@ def verified_input(path: Path, store: Path = STORE) -> Batch:
     if source not in ("historical", "national"):
         raise ValueError("Unsupported pilot source or run ID")
     if source == "historical" and report["scope"] == "full":
-        if not report.get("prefix_verified") or report["requested_period"] != "2025-01":
-            raise ValueError("Missing January prefix evidence")
+        if not report.get("prefix_verified") or not report["complete_batch"]:
+            raise ValueError("Missing monthly prefix evidence or incomplete batch")
     document = read_json(path)
     if digest(path) != report["manifest_sha256"]:
         raise ValueError("Manifest changed")

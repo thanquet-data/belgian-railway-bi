@@ -1,5 +1,10 @@
 # Decision log
 
+M4 approved and closed. [Monthly release proposal](docs/setup/MULTI_MONTH.md)
+keeps January pinned and the December 2026 reference unchanged. February
+has metadata evidence only. Full acquisition and loading remain disabled.
+The owner approval registry migration is pending deployment review.
+
 | Status | Decision | Rationale |
 | --- | --- | --- |
 | Approved by owner | M4-A constellation with separate observation and national facts, month, date, point and relation dimensions | Defer train dimension and journey fact. Keep original values and anomalies. Review provisional KPI populations during M4 |

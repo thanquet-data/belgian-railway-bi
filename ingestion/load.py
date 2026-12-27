@@ -10,6 +10,7 @@ from .database import TARGETS, ROOT
 from .inputs import Batch, check_publication
 from .readers import HISTORICAL, csv_records
 from .validate import digest
+from .months import approved
 
 TABLES = {"historical": "historical_calls", "national": "national_monthly",
           "points": "operational_points"}
@@ -104,9 +105,18 @@ def load(db, batch: Batch, publish=False, *, target='test') -> dict:
     if target == "main":
         if publish:
             raise ValueError("Main publication requires a reviewed SQL migration")
-        expected = {"historical": "2025-01", "national": "2025-01", "points": "2026-12-26"}
-        if batch.scope != "full" or batch.period != expected[batch.source]:
+        if batch.scope != "full" or batch.report.get("status") != "checked":
             raise ValueError("Outside approved main scope")
+        if batch.source == "points":
+            if batch.period != "2026-12-26":
+                raise ValueError("Unapproved snapshot")
+        else:
+            approved(batch.period, "load")
+            if (batch.report.get("requested_period") != batch.period
+                    or batch.report.get("source") != batch.source
+                    or not batch.report.get("complete_batch")
+                    or (batch.source == "historical" and not batch.report.get("prefix_verified"))):
+                raise ValueError("Monthly evidence mismatch")
     started = time.monotonic()
     run = uuid4()
     db.execute("""INSERT INTO raw.ingestion_run

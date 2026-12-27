@@ -1,6 +1,7 @@
 # Ingestion CLI | Plans, bounded acquisition, validation and raw loading
 
-For current release procedures see [M3 operations](M3_OPERATIONS.md).
+For additional months see [monthly release gates](MULTI_MONTH.md).
+For the original release see [M3 operations](M3_OPERATIONS.md).
 For M3-F see the [January run and commands](../profiling/2025_01_HISTORICAL_PROFILE.md).
 The default load and status target remains test. Only --target main selects
 railway_bi. All main publication requires a reviewed migration. The authorized

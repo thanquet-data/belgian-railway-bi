@@ -14,7 +14,9 @@ contains four dimensions, 1,965,004 January observations and one independent
 national monthly record. See [measure mapping](KPI_DICTIONARY.md),
 [M4 release checks](docs/setup/M4_RELEASE.md) and
 [local Power BI connection plan](docs/setup/POWER_BI_CONNECTION.md).
-Refresh only after a fully validated build. Power BI development awaits approval.
+M4 approved. [February preflight and multi-month controls](docs/setup/MULTI_MONTH.md)
+prepared. January remains the only active month. Refresh only after a fully
+validated build. Power BI development awaits approval.
 
 **M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.

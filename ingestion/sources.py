@@ -1,11 +1,13 @@
 """Infrabel acquisition adapters and consistency checks for paged responses."""
 
+import hashlib
 import re
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlencode
 
 from . import acquire
+from .months import approved
 from .readers import check_columns, read_json
 
 MIB = 1024**2
@@ -52,8 +54,15 @@ def resolve_file(data: dict, month: str) -> str:
 def historical_prefix(plan: dict, root: Path, *, full=False) -> dict:
     """Keep the catalogue and prefix as separate acquisitions with independent caps."""
     month = plan["requested_period"]["value"]
-    if full and month != "2025-01":
-        raise ValueError("Only January 2025 is approved")
+    if full:
+        policy = approved(month, "full")
+        # New monthly releases must have a verified local prefix before any network call.
+        if "legacy_plan" not in policy or len(policy["versions"]) > 1:
+            sha = policy["versions"][-1]["prefix"]
+            prefix = root.resolve() / "archive/historical" / month / "partial" / (sha + ".csv")
+            if (prefix.resolve() != prefix or not prefix.is_file()
+                    or prefix.stat().st_size != MIB or hashlib.sha256(prefix.read_bytes()).hexdigest() != sha):
+                raise ValueError("Missing or corrupt reviewed monthly prefix")
     filters = {"where": f"mois=date'{month}-01'", "limit": 1}
     lookup = {**plan, "source_id": "catalogue", "expected_format": "json",
               "filters": filters, "mode": "filtered_api"}
@@ -61,10 +70,11 @@ def historical_prefix(plan: dict, root: Path, *, full=False) -> dict:
     evidence = catalog["acquisition"]
     url = resolve_file(read_json(root / evidence["archive_path"]), month)
     request = {**plan, "catalogue_run_id": evidence["run_id"]}
+    if not url.endswith("/Data_raw_punctuality_" + month.replace("-", "") + ".csv"):
+        raise ValueError("Historical filename differs from requested month")
     if full:
-        if not url.endswith("/Data_raw_punctuality_202501.csv"):
-            raise ValueError("Unexpected January filename")
-        return acquire.acquire(request, url, root, max_bytes=700 * MIB)
+        request["expected_version"] = policy["versions"][-1]
+        return acquire.acquire(request, url, root, max_bytes=policy["max_mib"] * MIB)
     return acquire.acquire(request, url, root, max_bytes=MIB, prefix_bytes=MIB)
 
 
