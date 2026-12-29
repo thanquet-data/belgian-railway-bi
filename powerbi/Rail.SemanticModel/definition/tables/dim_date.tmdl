@@ -1,71 +1,83 @@
+/// One calendar day. Filters observations by service date only. Event days can extend beyond the service period.
 table dim_date
 	lineageTag: 927f275b-04aa-4e36-af1d-8ad572c6884b
+	dataCategory: Time
 
+	/// Unique date filtering the service day of recorded calls.
 	column calendar_date
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: e5d4b9ec-a9ab-4550-8f1c-92bc7ab39dc2
 		summarizeBy: none
 		sourceColumn: calendar_date
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Calendar year.
 	column year
 		dataType: int64
 		formatString: 0
 		lineageTag: 7d4646cb-6a2f-4d3f-827c-cb3aa972ecaa
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Calendar quarter from 1 to 4.
 	column quarter
 		dataType: int64
 		formatString: 0
 		lineageTag: 86873c27-228c-4a32-817d-0efd682ca3a9
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: quarter
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Calendar month number from 1 to 12.
 	column month
 		dataType: int64
 		formatString: 0
 		lineageTag: aed48499-7782-461c-863a-d346bc6317b6
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// ISO week year. Use together with week.
 	column isoyear
 		dataType: int64
 		formatString: 0
 		lineageTag: 0625edfe-19d5-4daa-bfb7-dadcd322655f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: isoyear
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// ISO week number, Monday start.
 	column week
 		dataType: int64
 		formatString: 0
 		lineageTag: 7bdd0272-c994-4969-b81b-5a12f781c614
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: week
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// ISO weekday number from Monday 1 through Sunday 7.
 	column isodow
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: e06ccd50-edaf-4a8c-b46f-4aa1ef6e3136
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: isodow
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// True on Saturday and Sunday.
 	column is_weekend
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -73,7 +85,17 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: is_weekend
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
+
+	/// French weekday name, ordered Monday through Sunday.
+	column weekday_name
+		dataType: string
+		lineageTag: 6ba29f56-a27f-4683-8dea-72fe2661ebc6
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: isodow
+
+		annotation SummarizationSetBy = User
 
 	partition dim_date = m
 		mode: import
@@ -92,9 +114,10 @@ table dim_date
 				        {"is_weekend", type logical}
 				    },
 				    Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
-				    Typed = Table.TransformColumnTypes(Selected, Columns)
+				    Typed = Table.TransformColumnTypes(Selected, Columns),
+				    WithDay = Table.AddColumn(Typed, "weekday_name", each Date.DayOfWeekName([calendar_date], "fr-BE"), type text)
 				in
-				    Typed
+				    WithDay
 
 	changedProperty = Name
 

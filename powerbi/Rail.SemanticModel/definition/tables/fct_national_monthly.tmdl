@@ -1,107 +1,121 @@
+/// One official Infrabel record per reporting month. Only the shared month dimension should filter this table.
 table fct_national_monthly
 	lineageTag: f6c34a38-d09f-4f43-860f-bd71530a8cbb
 
+	/// Year and month identifier YYYYMM.
 	column month_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: a3e51423-6900-47bb-a0a7-98253ee52c82
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Monthly punctual measurements before neutralization.
 	column reg
 		dataType: int64
 		formatString: 0
 		lineageTag: f49db417-501c-4b8a-9198-5adf67b7632d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: reg
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Monthly national measurements used as denominator.
 	column tel
 		dataType: int64
 		formatString: 0
 		lineageTag: 9cd6e3d8-ebc9-4ea5-b212-57d7af09bef0
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: tel
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Monthly punctual measurements after neutralization.
 	column reg_neutr
 		dataType: int64
 		formatString: 0
 		lineageTag: 0e2f974f-1033-4ba2-bd10-cf03e963b27b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: reg_neutr
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Official monthly delay minutes.
 	column min_rt
 		dataType: int64
 		formatString: 0
 		lineageTag: 8ed9db74-1157-44a6-a69b-d3b85f57c68f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: min_rt
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Punctual measurements since January. Never sum across months.
 	column reg_ytd
 		dataType: int64
 		formatString: 0
 		lineageTag: 9b96af2a-2b7e-4711-a563-549c99520ad7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: reg_ytd
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// National measurements since January. Use the last reporting month.
 	column tel_ytd
 		dataType: int64
 		formatString: 0
 		lineageTag: 267cc52f-73d4-45ae-a119-85c9a94a8d66
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: tel_ytd
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// First day representing the national reporting month.
 	column reporting_month
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: aecee295-6943-4df8-8981-3504e0e2bf70
 		summarizeBy: none
 		sourceColumn: reporting_month
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Official monthly punctuality on a 0 to 100 scale. Never sum percentages.
 	column regelmaat
 		dataType: double
 		lineageTag: 1106ac2a-2d31-458b-b52a-f496ca77d2d3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: regelmaat
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Neutralized monthly punctuality on a 0 to 100 scale.
 	column regelmaatneutralisatie
 		dataType: double
 		lineageTag: dae71352-b694-47db-a37d-bb15d978165c
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: regelmaatneutralisatie
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Official year-to-date percentage on a 0 to 100 scale. Use the latest month in one year.
 	column regelmaat_ytd
 		dataType: double
 		lineageTag: bb25c95b-9f60-4253-a139-4f2ffa6341e0
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: regelmaat_ytd
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -128,8 +142,6 @@ table fct_national_monthly
 				    Typed = Table.TransformColumnTypes(Selected, Columns)
 				in
 				    Typed
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

@@ -1,0 +1,20 @@
+relationship 9769b413-9423-424d-99de-057df8a55d70
+	fromColumn: fct_observations.month_key
+	toColumn: dim_month.month_key
+
+relationship ff77475a-7557-4970-8e5b-8eb8be53b99c
+	fromColumn: fct_observations.service_date
+	toColumn: dim_date.calendar_date
+
+relationship 0becd0ef-ef6a-4af1-a541-d209384181fa
+	fromColumn: fct_observations.point_key
+	toColumn: dim_point.point_key
+
+relationship 1120dde0-5989-4b03-8e05-782635556b3e
+	fromColumn: fct_observations.relation_key
+	toColumn: dim_relation.relation_key
+
+relationship 2196d893-e30b-48bb-97ce-106e6fdfe555
+	fromColumn: fct_national_monthly.month_key
+	toColumn: dim_month.month_key
+

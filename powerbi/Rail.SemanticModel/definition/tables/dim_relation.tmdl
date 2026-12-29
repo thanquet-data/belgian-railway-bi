@@ -1,38 +1,45 @@
+/// One exact operator, relation and direction combination. Missing directions are retained.
 table dim_relation
 	lineageTag: 276664ae-3e66-480a-82a6-b06d14f7a2b5
 
+	/// Technical key preserving operator, relation and direction.
 	column relation_key
 		dataType: string
+		isHidden
 		lineageTag: 76ef2efd-5481-44bc-94ee-24bae14b378c
 		summarizeBy: none
 		sourceColumn: relation_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Published operator label.
 	column train_serv
 		dataType: string
 		lineageTag: d46c462a-4bb4-418f-a945-3800831f4451
 		summarizeBy: none
 		sourceColumn: train_serv
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Published railway relation.
 	column relation
 		dataType: string
 		lineageTag: 99fc255e-a360-43d7-b95e-c927677d4b85
 		summarizeBy: none
 		sourceColumn: relation
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Original direction label, possibly missing.
 	column relation_direction
 		dataType: string
 		lineageTag: b9f79ede-2b4b-42b6-ab43-eb535b06c4cf
 		summarizeBy: none
 		sourceColumn: relation_direction
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// True when direction is absent or blank.
 	column direction_missing
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -40,7 +47,7 @@ table dim_relation
 		summarizeBy: none
 		sourceColumn: direction_missing
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition dim_relation = m
 		mode: import
@@ -59,8 +66,6 @@ table dim_relation
 				    Typed = Table.TransformColumnTypes(Selected, Columns)
 				in
 				    Typed
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

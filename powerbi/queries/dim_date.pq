@@ -12,6 +12,7 @@ let
         {"is_weekend", type logical}
     },
     Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
-    Typed = Table.TransformColumnTypes(Selected, Columns)
+    Typed = Table.TransformColumnTypes(Selected, Columns),
+    WithDay = Table.AddColumn(Typed, "weekday_name", each Date.DayOfWeekName([calendar_date], "fr-BE"), type text)
 in
-    Typed
+    WithDay

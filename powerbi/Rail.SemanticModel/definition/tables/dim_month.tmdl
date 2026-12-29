@@ -1,60 +1,70 @@
+/// Shared reporting month. Use month_label to filter both observations and national reporting.
 table dim_month
 	lineageTag: f2fec6e6-03a9-4945-a1ce-17aaf913e90a
 
+	/// Year and month identifier YYYYMM.
 	column month_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 0cea961f-2214-47c8-8eb2-00fe866e0bdb
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Calendar year.
 	column year
 		dataType: int64
 		formatString: 0
 		lineageTag: c8f040c3-54a1-491c-9773-b7a3bd7ac839
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Calendar quarter from 1 to 4.
 	column quarter
 		dataType: int64
 		formatString: 0
 		lineageTag: e857643e-4c04-40dc-8fdf-6735eefd97fd
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: quarter
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Calendar month number from 1 to 12.
 	column month
 		dataType: int64
 		formatString: 0
 		lineageTag: 726c4b95-dc10-47a3-a0f4-55188438ec84
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// First day of the month.
 	column month_start
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 7aac8e42-ed0e-4af5-b5d5-90f3ca6ca9b6
 		summarizeBy: none
 		sourceColumn: month_start
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Year and month, sorted chronologically. Shared filter for both facts.
 	column month_label
 		dataType: string
 		lineageTag: 3732e41d-47c1-4b55-8ed8-76834b66fb5a
 		summarizeBy: none
 		sourceColumn: month_label
+		sortByColumn: month_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition dim_month = m
 		mode: import
@@ -74,8 +84,6 @@ table dim_month
 				    Typed = Table.TransformColumnTypes(Selected, Columns)
 				in
 				    Typed
-
-	changedProperty = Name
 
 	annotation PBI_NavigationStepName = Navigation
 

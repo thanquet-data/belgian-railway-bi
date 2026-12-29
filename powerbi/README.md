@@ -1,4 +1,49 @@
-# M5-A | First Desktop import
+# Power BI | Rail.pbip
+
+## M5-B | Semantic model
+
+Close Desktop before external edits. Reopen Rail.pbip with PostgreSQL running
+and refresh dim_date to populate weekday_name (French Belgium). This display
+label is the only addition to the 70 imported fields. No source rows are filtered.
+Check Model view for five active, single-direction relationships from the
+unique dimension side to the many side, including the national fact to keep
+filtering one-way even though it currently contains one row per reported month.
+
+| One | Many |
+|---|---|
+| dim_month.month_key | fct_observations.month_key |
+| dim_month.month_key | fct_national_monthly.month_key |
+| dim_date.calendar_date | fct_observations.service_date |
+| dim_point.point_key | fct_observations.point_key |
+| dim_relation.relation_key | fct_observations.relation_key |
+
+Use dim_month for shared filters. No date-to-month or fact-to-fact links.
+The date table uses calendar_date (60 continuous dates from January 1 through
+March 1, 2025). Overnight events do not change service date. Check month_label
+sorted by month_key and weekday_name by isodow (Monday first). Hidden keys
+and diagnostic fields remain available for calculations. All columns default
+to no summarization to prevent accidental totals, especially of percentages.
+Latitude and Longitude categories describe operational points from a later
+snapshot and do not establish commercial stops or historical accuracy.
+
+Microsoft Tabular deserialization verified the model metadata offline.
+Run [filters.dax](checks/filters.dax) in DAX query view without adding measures.
+These are PostgreSQL reference counts, pending actual Desktop verification.
+
+| Scenario | Calls | National |
+|---|---:|---:|
+| All | 3487225 | 2 |
+| January | 1965004 | 1 |
+| February | 1522221 | 1 |
+| March | 0 | 0 |
+| January 13 | 15502 | 2 |
+| Bruxelles-Midi (220) | 58545 | 2 |
+| Missing direction | 192826 | 2 |
+
+Calls count observations, not journeys. National counts published monthly rows.
+Close the diagnostic tab and save after verification.
+
+## M5-A | First Desktop import
 
 Desktop generated Rail.pbip, Rail.Report and Rail.SemanticModel. The six
 Power Query M source snippets do not contain credentials. Each reads a

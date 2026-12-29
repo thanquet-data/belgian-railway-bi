@@ -1,87 +1,101 @@
+/// One recorded call at a measurement point. A train can generate multiple observations per service day.
 table fct_observations
 	lineageTag: eab65289-d24f-465b-a597-7bd898ab1afc
 
+	/// Year and month identifier YYYYMM.
 	column month_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 9782811a-41b9-4418-ba38-c7a8af06bf43
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Published arrival delay in signed seconds. Negative means early.
 	column delay_arr
 		dataType: int64
 		formatString: 0
 		lineageTag: b51fb36f-8b6d-4d29-9115-f18e44aa51aa
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: delay_arr
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Published departure delay in signed seconds. Negative means early.
 	column delay_dep
 		dataType: int64
 		formatString: 0
 		lineageTag: a443b5ce-9d28-451d-8c2e-4b23cff2d7f2
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: delay_dep
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, scheduled local hour from 0 to 23.
 	column arrival_planned_hour
 		dataType: int64
 		formatString: 0
 		lineageTag: db233135-8266-4426-9f6a-7970bbb9d18a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: arrival_planned_hour
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, scheduled local hour from 0 to 23.
 	column departure_planned_hour
 		dataType: int64
 		formatString: 0
 		lineageTag: eaeb49c0-2f75-4ba6-99af-6c4ce075e328
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: departure_planned_hour
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, recorded local hour from 0 to 23.
 	column arrival_actual_hour
 		dataType: int64
 		formatString: 0
 		lineageTag: 29c854c6-501a-4e5d-905d-659ea9e49297
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: arrival_actual_hour
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, recorded local hour from 0 to 23.
 	column departure_actual_hour
 		dataType: int64
 		formatString: 0
 		lineageTag: 0542fb67-be83-4f4c-bc5f-3163e3c87b43
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: departure_actual_hour
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, published minus recalculated delay in seconds.
 	column arrival_gap_seconds
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: e6908767-29ff-403d-8662-7c32bf90e907
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: arrival_gap_seconds
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, published minus recalculated delay in seconds.
 	column departure_gap_seconds
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 96634b6d-f556-4574-a817-375af3c20dd4
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: departure_gap_seconds
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Train departure date used as service day, including overnight events.
 	column service_date
 		dataType: dateTime
 		formatString: Long Date
@@ -89,10 +103,11 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: service_date
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Scheduled local arrival date. No active calendar filter on this field.
 	column planned_date_arr
 		dataType: dateTime
 		formatString: Long Date
@@ -100,10 +115,11 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: planned_date_arr
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Scheduled local departure date. No active calendar filter on this field.
 	column planned_date_dep
 		dataType: dateTime
 		formatString: Long Date
@@ -111,10 +127,11 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: planned_date_dep
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Recorded local arrival date. No active calendar filter on this field.
 	column real_date_arr
 		dataType: dateTime
 		formatString: Long Date
@@ -122,10 +139,11 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: real_date_arr
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Recorded local departure date. No active calendar filter on this field.
 	column real_date_dep
 		dataType: dateTime
 		formatString: Long Date
@@ -133,75 +151,87 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: real_date_dep
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Point identifier qualified by reference batch.
 	column point_key
 		dataType: string
+		isHidden
 		lineageTag: cb9a8f80-2516-46d2-96c1-53f193d4469a
 		summarizeBy: none
 		sourceColumn: point_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Technical key preserving operator, relation and direction.
 	column relation_key
 		dataType: string
+		isHidden
 		lineageTag: ad305dcb-29a9-46e2-a3da-fa7a8300ac99
 		summarizeBy: none
 		sourceColumn: relation_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Published train number as text. Multiple journeys may use the same number.
 	column train_no
 		dataType: string
 		lineageTag: 658623b0-cce1-450b-b0e3-e8fb48050cf9
 		summarizeBy: none
 		sourceColumn: train_no
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, eligibility or exclusion reason.
 	column arrival_status
 		dataType: string
 		lineageTag: 1a0f47df-a1b4-4c89-9d5a-4b8407848a3f
 		summarizeBy: none
 		sourceColumn: arrival_status
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, eligibility or exclusion reason.
 	column departure_status
 		dataType: string
 		lineageTag: d229316f-25dd-4a73-8896-55cba2503ffd
 		summarizeBy: none
 		sourceColumn: departure_status
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, project severity band based on published seconds.
 	column arrival_reported_band
 		dataType: string
 		lineageTag: 034f6677-f5f2-44ec-afd8-db7bd1cd9896
 		summarizeBy: none
 		sourceColumn: arrival_reported_band
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, project severity band based on published seconds.
 	column departure_reported_band
 		dataType: string
 		lineageTag: d3c6ce39-e2a6-40e5-940c-3bb5012310af
 		summarizeBy: none
 		sourceColumn: departure_reported_band
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Exact point identifier match in the selected snapshot.
 	column point_matched
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: 3fddf1b4-d79f-4128-9b18-db0165ece478
 		summarizeBy: none
 		sourceColumn: point_matched
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// January 13, 2025 service context only. Does not identify cancellations.
 	column is_jan13_alternative_service_day
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -209,8 +239,9 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: is_jan13_alternative_service_day
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, both timestamps and published delay available.
 	column arrival_eligible
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -218,8 +249,9 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: arrival_eligible
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, both timestamps and published delay available.
 	column departure_eligible
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -227,26 +259,31 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: departure_eligible
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, reported and elapsed seconds match exactly, blank if unknown.
 	column arrival_agrees
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: 4c41329f-608f-4deb-84f5-96b56d6fbebb
 		summarizeBy: none
 		sourceColumn: arrival_agrees
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, reported and elapsed seconds match exactly, blank if unknown.
 	column departure_agrees
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: e3f5d81d-1b18-4686-83e9-6a29758107b6
 		summarizeBy: none
 		sourceColumn: departure_agrees
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, published delay below 360 seconds, blank if ineligible.
 	column arrival_under_six_minutes
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -254,8 +291,9 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: arrival_under_six_minutes
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, published delay below 360 seconds, blank if ineligible.
 	column departure_under_six_minutes
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -263,8 +301,9 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: departure_under_six_minutes
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Arrival event, published delay at least 900 seconds, blank if ineligible.
 	column arrival_major
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -272,8 +311,9 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: arrival_major
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
+	/// Departure event, published delay at least 900 seconds, blank if ineligible.
 	column departure_major
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
@@ -281,7 +321,7 @@ table fct_observations
 		summarizeBy: none
 		sourceColumn: departure_major
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition fct_observations = m
 		mode: import
@@ -326,8 +366,6 @@ table fct_observations
 				    Typed = Table.TransformColumnTypes(Selected, Columns)
 				in
 				    Typed
-
-	changedProperty = Name
 
 	annotation PBI_NavigationStepName = Navigation
 
