@@ -2,134 +2,199 @@
 table fct_observations
 	lineageTag: eab65289-d24f-465b-a597-7bd898ab1afc
 
+	/// All calls in the current selection, split by display category including missing.
+	measure 'Arrival Category Share' = DIVIDE([Observations], CALCULATE([Observations], REMOVEFILTERS(fct_observations[Arrival category], fct_observations[Arrival band order])))
+		formatString: 0.00%
+		displayFolder: Operational
+		lineageTag: 1b2c170a-04c4-4b0b-803a-8760c7535540
+
+	/// Low volume cells stay grey. Zero delays remain distinct from absent measurements.
+	measure 'Arrival Heat Color' =
+			VAR RateValue = [Arrival Major Rate]
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK(RateValue), BLANK(),
+			        [Eligible Arrivals] < 100, "#39465C",
+			        RateValue < 0.02, "#105953",
+			        RateValue < 0.04, "#254C82",
+			        "#924C0D"
+			    )
+		displayFolder: Operational
+		lineageTag: dee50fe4-b16e-41c0-953a-1d747c741081
+
+	/// Top ten selected relation labels by major arrival share, breaking ties by count and label.
+	measure 'Top Relation Flag' =
+			VAR Candidates =
+			    ADDCOLUMNS(
+			        ALLSELECTED(dim_relation[relation]),
+			        "@Volume", [Eligible Arrivals],
+			        "@Rate", [Arrival Major Rate]
+			    )
+			VAR Leaders =
+			    TOPN(
+			        10,
+			        FILTER(Candidates, [@Volume] >= 1000 && LEN(TRIM(dim_relation[relation])) > 0),
+			        [@Rate], DESC, [@Volume], DESC, dim_relation[relation], ASC
+			    )
+			RETURN
+			    IF(CONTAINS(Leaders, dim_relation[relation], SELECTEDVALUE(dim_relation[relation])), 1, 0)
+		displayFolder: Operational
+		lineageTag: cc18843d-e8ed-40dc-8033-c45311d6a41f
+
 	/// Display the current denominator on overview cards.
 	measure 'Eligible Arrivals Caption' = IF(NOT ISBLANK([Eligible Arrivals]), FORMAT([Eligible Arrivals], "#,0", "en-US") & " eligible arrivals")
 		displayFolder: Presentation
+		lineageTag: 291247f0-faa2-4fe5-9760-96db5a012e32
 
 	/// Recorded calls including all point types. One journey can generate many calls.
 	measure Observations = COUNTROWS(fct_observations)
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: 278a0683-1d6f-4a99-9ef1-988c8148ce7e
 
 	/// Distinct service_date values among visible observations.
 	measure 'Service Days' = DISTINCTCOUNTNOBLANK(fct_observations[service_date])
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: d25095c5-41eb-4fd2-b94a-bdd528ae9df7
 
 	/// Distinct point_key values among visible observations.
 	measure 'Observed Points' = DISTINCTCOUNTNOBLANK(fct_observations[point_key])
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: 2597f31e-5498-42fc-adeb-39d8e9798138
 
 	/// Calls with incomplete timestamps on either side, counted once.
 	measure 'Incomplete Calls' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_status] = "incomplete_timestamps" || fct_observations[departure_status] = "incomplete_timestamps")), 0))
 		formatString: #,0
 		displayFolder: Quality
+		lineageTag: cd6daf44-fb4f-4c9e-9bf0-b7d5824741c4
 
 	/// Calls explicitly unmatched to the selected snapshot.
 	measure 'Unmatched Calls' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[point_matched] == FALSE())), 0))
 		formatString: #,0
 		displayFolder: Quality
+		lineageTag: 55b254c6-64b6-42d6-8801-6aeaf4a48334
 
 	/// Both arrival timestamps and published delay available.
 	measure 'Eligible Arrivals' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE())), 0))
 		formatString: #,0
 		displayFolder: Arrival
+		lineageTag: 3c3c1fff-91e7-4207-a0f0-311e8ed9b504
 
 	/// Eligible arrivals per call including potentially inapplicable events.
 	measure 'Arrival Coverage' = DIVIDE([Eligible Arrivals], [Observations])
 		formatString: 0.00%
 		displayFolder: Quality
+		lineageTag: d1839324-02fc-476b-a854-ccd0be6d2da0
 
 	/// Eligible arrivals below 360 seconds including early events.
 	measure 'Arrival Under Six Minutes' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[arrival_under_six_minutes] == TRUE())), 0))
 		formatString: #,0
 		displayFolder: Arrival
+		lineageTag: 0dd31fbc-a81f-4dcd-815b-8a13f4df9e16
 
 	/// Share of eligible arrivals below 360 seconds including early events.
 	measure 'Arrival Under Six Minutes Rate' = DIVIDE([Arrival Under Six Minutes], [Eligible Arrivals])
 		formatString: 0.00%
 		displayFolder: Arrival
+		lineageTag: b9d4d190-eb22-4d23-8c7e-fba62dc18b13
 
 	/// Eligible arrivals at least 900 seconds.
 	measure 'Arrival Major' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[arrival_major] == TRUE())), 0))
 		formatString: #,0
 		displayFolder: Arrival
+		lineageTag: 136ec003-1a0f-47a6-9a37-96139ca32adf
 
 	/// Share of eligible arrivals at least 900 seconds.
 	measure 'Arrival Major Rate' = DIVIDE([Arrival Major], [Eligible Arrivals])
 		formatString: 0.00%
 		displayFolder: Arrival
+		lineageTag: ac11941f-3701-4cd1-9137-b9cca0aee33e
 
 	/// Eligible arrivals with published delay different from elapsed delay.
 	measure 'Arrival Mismatch' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[arrival_agrees] == FALSE())), 0))
 		formatString: #,0
 		displayFolder: Quality
+		lineageTag: 449048a9-bcee-452e-9986-42e98a7979fd
 
 	/// Share of eligible arrivals with published delay different from elapsed delay.
 	measure 'Arrival Mismatch Rate' = DIVIDE([Arrival Mismatch], [Eligible Arrivals])
 		formatString: 0.00%
 		displayFolder: Quality
+		lineageTag: ee32d85c-89ac-40b5-a935-62acf824ddde
 
 	/// Mean strictly positive published arrival delay in minutes among eligible events.
 	measure 'Mean Positive Arrival Delay' = DIVIDE(CALCULATE(AVERAGE(fct_observations[delay_arr]), KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[delay_arr] > 0)), 60)
 		formatString: 0.00
 		displayFolder: Arrival
+		lineageTag: 554f33c8-4cd2-490d-a1fa-0367a616afe5
 
 	/// Group observations by arrival_reported_band. Includes missing and ineligible calls. Denominator ignores only this band filter.
 	measure 'Arrival Band Share' = DIVIDE([Observations], CALCULATE([Observations], REMOVEFILTERS(fct_observations[arrival_reported_band])))
 		formatString: 0.00%
 		displayFolder: Arrival
+		lineageTag: b43ea0ff-3a60-42df-8f88-aa2581916889
 
 	/// Both departure timestamps and published delay available.
 	measure 'Eligible Departures' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE())), 0))
 		formatString: #,0
 		displayFolder: Departure
+		lineageTag: 0e65cdf8-1fb4-4e8e-bdc2-597d3ca0ed28
 
 	/// Eligible departures per call including potentially inapplicable events.
 	measure 'Departure Coverage' = DIVIDE([Eligible Departures], [Observations])
 		formatString: 0.00%
 		displayFolder: Quality
+		lineageTag: 28e7f7d0-4af8-42d5-9a8b-f7177f9fd73b
 
 	/// Eligible departures below 360 seconds including early events.
 	measure 'Departure Under Six Minutes' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[departure_under_six_minutes] == TRUE())), 0))
 		formatString: #,0
 		displayFolder: Departure
+		lineageTag: ecc15261-d63d-4f70-8fc8-1498bf234ab3
 
 	/// Share of eligible departures below 360 seconds including early events.
 	measure 'Departure Under Six Minutes Rate' = DIVIDE([Departure Under Six Minutes], [Eligible Departures])
 		formatString: 0.00%
 		displayFolder: Departure
+		lineageTag: 429fe36b-e308-4924-81ab-0aab9cfa78b7
 
 	/// Eligible departures at least 900 seconds.
 	measure 'Departure Major' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[departure_major] == TRUE())), 0))
 		formatString: #,0
 		displayFolder: Departure
+		lineageTag: 91429841-1faa-4919-a9dd-94a19f0e41ba
 
 	/// Share of eligible departures at least 900 seconds.
 	measure 'Departure Major Rate' = DIVIDE([Departure Major], [Eligible Departures])
 		formatString: 0.00%
 		displayFolder: Departure
+		lineageTag: a9c86f69-3525-43fb-9eb7-7f1e1517ebe8
 
 	/// Eligible departures with published delay different from elapsed delay.
 	measure 'Departure Mismatch' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[departure_agrees] == FALSE())), 0))
 		formatString: #,0
 		displayFolder: Quality
+		lineageTag: 51ac9ba7-386d-46f6-a8ba-a25dad262b1e
 
 	/// Share of eligible departures with published delay different from elapsed delay.
 	measure 'Departure Mismatch Rate' = DIVIDE([Departure Mismatch], [Eligible Departures])
 		formatString: 0.00%
 		displayFolder: Quality
+		lineageTag: 3d4134a1-7aee-4158-87d7-bd07b25ed23b
 
 	/// Mean strictly positive published departure delay in minutes among eligible events.
 	measure 'Mean Positive Departure Delay' = DIVIDE(CALCULATE(AVERAGE(fct_observations[delay_dep]), KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[delay_dep] > 0)), 60)
 		formatString: 0.00
 		displayFolder: Departure
+		lineageTag: 4a371ca6-45b0-4e9e-abf2-35b460994b3f
 
 	/// Group observations by departure_reported_band. Includes missing and ineligible calls. Denominator ignores only this band filter.
 	measure 'Departure Band Share' = DIVIDE([Observations], CALCULATE([Observations], REMOVEFILTERS(fct_observations[departure_reported_band])))
 		formatString: 0.00%
 		displayFolder: Departure
+		lineageTag: f0f9f1ce-bc9b-46fb-98d6-c8c56ee35517
 
 	/// Observations change from the preceding calendar month in calls. Requires one reporting month and both values.
 	measure 'Observations MoM' =
@@ -150,6 +215,7 @@ table fct_observations
 			    )
 		formatString: #,0
 		displayFolder: Monthly change
+		lineageTag: f5b56fff-8181-4af2-8db3-5e9d21812082
 
 	/// Arrival Under Six Minutes Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
 	measure 'Arrival Under Six Minutes Rate MoM' =
@@ -170,6 +236,7 @@ table fct_observations
 			    )
 		formatString: 0.00 "pp"
 		displayFolder: Monthly change
+		lineageTag: b7ff1a23-d0c2-44fb-9a94-28565ed741f6
 
 	/// Arrival Major Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
 	measure 'Arrival Major Rate MoM' =
@@ -190,6 +257,7 @@ table fct_observations
 			    )
 		formatString: 0.00 "pp"
 		displayFolder: Monthly change
+		lineageTag: e3120f9b-b568-4392-9c4c-b24db822a5a6
 
 	/// Mean Positive Arrival Delay change from the preceding calendar month in min. Requires one reporting month and both values.
 	measure 'Mean Positive Arrival Delay MoM' =
@@ -210,6 +278,7 @@ table fct_observations
 			    )
 		formatString: 0.00 "min"
 		displayFolder: Monthly change
+		lineageTag: 712d108a-22b7-4abc-b353-4e6fe6cd0403
 
 	/// Departure Under Six Minutes Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
 	measure 'Departure Under Six Minutes Rate MoM' =
@@ -230,6 +299,7 @@ table fct_observations
 			    )
 		formatString: 0.00 "pp"
 		displayFolder: Monthly change
+		lineageTag: fb24da5f-186f-4680-a50b-6a3ba0f37419
 
 	/// Departure Major Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
 	measure 'Departure Major Rate MoM' =
@@ -250,6 +320,7 @@ table fct_observations
 			    )
 		formatString: 0.00 "pp"
 		displayFolder: Monthly change
+		lineageTag: 5036eebd-e661-4096-9ed5-f234e2a7ac6c
 
 	/// Mean Positive Departure Delay change from the preceding calendar month in min. Requires one reporting month and both values.
 	measure 'Mean Positive Departure Delay MoM' =
@@ -270,6 +341,50 @@ table fct_observations
 			    )
 		formatString: 0.00 "min"
 		displayFolder: Monthly change
+		lineageTag: fc54ff68-2daa-40a8-97d5-0e72e2af0c1e
+
+	/// Require both matrix axes to be directly filtered. Slicers alone do not select a slot.
+	measure 'Single Arrival Cell' =
+			HASONEFILTER(dim_date[weekday_name]) &&
+			HASONEFILTER(fct_observations[arrival_planned_hour]) &&
+			NOT ISBLANK(SELECTEDVALUE(dim_date[weekday_name])) &&
+			NOT ISBLANK(SELECTEDVALUE(fct_observations[arrival_planned_hour]))
+		isHidden
+		displayFolder: Operational
+
+	/// Service weekday and planned arrival hour, including midnight.
+	measure 'Arrival Slot' =
+			IF([Single Arrival Cell],
+			    SELECTEDVALUE(dim_date[weekday_name]) & "  " & FORMAT(SELECTEDVALUE(fct_observations[arrival_planned_hour]), "00") & ":00",
+			    "Select one time slot")
+		displayFolder: Operational
+		lineageTag: f290bfa3-8478-4c6b-9098-332d957dfa33
+
+	/// Present the existing major rate only for a single matrix cell.
+	measure 'Slot Rate Caption' =
+			SWITCH(TRUE(),
+			    NOT [Single Arrival Cell], "Click a matrix cell",
+			    ISBLANK([Arrival Major Rate]), "Rate unavailable",
+			    FORMAT([Arrival Major Rate], "0.00%", "en-US") & " major delays")
+		displayFolder: Operational
+
+	/// Show numerator and denominator under the same report filters.
+	measure 'Slot Counts Caption' =
+			IF([Single Arrival Cell],
+			    FORMAT(COALESCE([Arrival Major], 0), "#,0", "en-US") & " major / " &
+			    FORMAT(COALESCE([Eligible Arrivals], 0), "#,0", "en-US") & " eligible arrivals",
+			    "View rate and arrival counts")
+		displayFolder: Operational
+
+	/// Warn only for a selected cell below the sample threshold.
+	measure 'Arrival Sample Note' =
+			SWITCH(TRUE(),
+			    NOT [Single Arrival Cell], "One weekday and hour",
+			    NOT ([Eligible Arrivals] > 0), "No eligible arrivals",
+			    [Eligible Arrivals] < 100, "Low sample size",
+			    "100+ eligible arrivals")
+		displayFolder: Operational
+		lineageTag: 8064bd1d-cb8c-48ce-bc2c-acfb57586012
 
 	/// Year and month identifier YYYYMM.
 	column month_key
@@ -591,6 +706,28 @@ table fct_observations
 		sourceColumn: departure_major
 
 		annotation SummarizationSetBy = User
+
+	/// Ordered display labels for the published arrival bands, including missing delays.
+	column 'Arrival category' =
+			SWITCH(
+			    fct_observations[arrival_reported_band],
+			    "early", "Early",
+			    "exact", "On time (0 s)",
+			    "slight", "1 to 359 s",
+			    "significant", "6 to <15 min",
+			    "major", "15 min or more",
+			    "missing", "Missing",
+			    "Unclassified"
+			)
+		lineageTag: bf870871-ea3f-4e92-8160-b413868bbd8d
+		summarizeBy: none
+		sortByColumn: 'Arrival band order'
+
+	/// Business order independent of the displayed category labels.
+	column 'Arrival band order' = SWITCH(fct_observations[arrival_reported_band], "early", 1, "exact", 2, "slight", 3, "significant", 4, "major", 5, "missing", 6, 7)
+		isHidden
+		lineageTag: da5a2fc0-e7de-40b9-bb1c-67cae357a2db
+		summarizeBy: none
 
 	partition fct_observations = m
 		mode: import

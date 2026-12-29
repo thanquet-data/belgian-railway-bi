@@ -53,7 +53,7 @@
       "items": [
         {
           "name": "RailNight",
-          "path": "RailNight.json",
+          "path": "RailNight",
           "type": "CustomTheme"
         }
       ]

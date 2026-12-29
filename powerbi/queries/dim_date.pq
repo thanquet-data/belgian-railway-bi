@@ -13,6 +13,6 @@ let
     },
     Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
     Typed = Table.TransformColumnTypes(Selected, Columns),
-    WithDay = Table.AddColumn(Typed, "weekday_name", each Date.DayOfWeekName([calendar_date], "fr-BE"), type text)
+    WithDay = Table.AddColumn(Typed, "weekday_name", each Date.DayOfWeekName([calendar_date], "en-US"), type text)
 in
     WithDay

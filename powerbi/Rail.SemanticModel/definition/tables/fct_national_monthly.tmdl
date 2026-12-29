@@ -5,21 +5,25 @@ table fct_national_monthly
 	/// Display the current denominator on overview cards.
 	measure 'National Measurements Caption' = IF(NOT ISBLANK([National Measurements]), FORMAT([National Measurements], "#,0", "en-US") & " official measurements")
 		displayFolder: Presentation
+		lineageTag: c6dd3d1b-9578-4521-b5bb-2ef0c2887480
 
 	/// Official monthly measurement counts summed over the selection.
 	measure 'National Measurements' = SUM(fct_national_monthly[tel])
 		formatString: #,0
 		displayFolder: National
+		lineageTag: 436fc99e-134f-4115-bbd2-9e77e2b57c2d
 
 	/// Published regelmaat for one month. Otherwise summed reg over summed tel.
 	measure 'National Punctuality' = IF([National Measurements] > 0, IF(HASONEVALUE(dim_month[month_key]), DIVIDE(SELECTEDVALUE(fct_national_monthly[regelmaat]), 100), DIVIDE(SUM(fct_national_monthly[reg]), [National Measurements])))
 		formatString: 0.00%
 		displayFolder: National
+		lineageTag: d8eaab30-4248-4d78-a6c4-8f851249b3ae
 
 	/// Published regelmaatneutralisatie for one month. Otherwise summed reg_neutr over summed tel.
 	measure 'Neutralized National Punctuality' = IF([National Measurements] > 0, IF(HASONEVALUE(dim_month[month_key]), DIVIDE(SELECTEDVALUE(fct_national_monthly[regelmaatneutralisatie]), 100), DIVIDE(SUM(fct_national_monthly[reg_neutr]), [National Measurements])))
 		formatString: 0.00%
 		displayFolder: National
+		lineageTag: 179b94d2-a468-4d9e-9fa7-d572886f8697
 
 	/// National Punctuality change from the preceding calendar month in pp. Requires one reporting month and both values.
 	measure 'National Punctuality MoM' =
@@ -40,6 +44,7 @@ table fct_national_monthly
 			    )
 		formatString: 0.00 "pp"
 		displayFolder: Monthly change
+		lineageTag: 1c0ca23b-2ba4-46a7-8f63-b94f217376c5
 
 	/// Neutralized National Punctuality change from the preceding calendar month in pp. Requires one reporting month and both values.
 	measure 'Neutralized National Punctuality MoM' =
@@ -60,6 +65,7 @@ table fct_national_monthly
 			    )
 		formatString: 0.00 "pp"
 		displayFolder: Monthly change
+		lineageTag: e5620afa-4de0-4b9e-945c-8df74c1b8218
 
 	/// Year and month identifier YYYYMM.
 	column month_key

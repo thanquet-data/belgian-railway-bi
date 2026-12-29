@@ -87,7 +87,7 @@ table dim_date
 
 		annotation SummarizationSetBy = User
 
-	/// French weekday name, ordered Monday through Sunday.
+	/// English weekday name, ordered Monday through Sunday.
 	column weekday_name
 		dataType: string
 		lineageTag: 6ba29f56-a27f-4683-8dea-72fe2661ebc6
@@ -115,11 +115,9 @@ table dim_date
 				    },
 				    Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
 				    Typed = Table.TransformColumnTypes(Selected, Columns),
-				    WithDay = Table.AddColumn(Typed, "weekday_name", each Date.DayOfWeekName([calendar_date], "fr-BE"), type text)
+				    WithDay = Table.AddColumn(Typed, "weekday_name", each Date.DayOfWeekName([calendar_date], "en-US"), type text)
 				in
 				    WithDay
-
-	changedProperty = Name
 
 	annotation PBI_NavigationStepName = Navigation
 
