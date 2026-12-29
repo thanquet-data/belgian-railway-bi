@@ -343,15 +343,6 @@ table fct_observations
 		displayFolder: Monthly change
 		lineageTag: fc54ff68-2daa-40a8-97d5-0e72e2af0c1e
 
-	/// Require both matrix axes to be directly filtered. Slicers alone do not select a slot.
-	measure 'Single Arrival Cell' =
-			HASONEFILTER(dim_date[weekday_name]) &&
-			HASONEFILTER(fct_observations[arrival_planned_hour]) &&
-			NOT ISBLANK(SELECTEDVALUE(dim_date[weekday_name])) &&
-			NOT ISBLANK(SELECTEDVALUE(fct_observations[arrival_planned_hour]))
-		isHidden
-		displayFolder: Operational
-
 	/// Service weekday and planned arrival hour, including midnight.
 	measure 'Arrival Slot' =
 			IF([Single Arrival Cell],
@@ -359,22 +350,6 @@ table fct_observations
 			    "Select one time slot")
 		displayFolder: Operational
 		lineageTag: f290bfa3-8478-4c6b-9098-332d957dfa33
-
-	/// Present the existing major rate only for a single matrix cell.
-	measure 'Slot Rate Caption' =
-			SWITCH(TRUE(),
-			    NOT [Single Arrival Cell], "Click a matrix cell",
-			    ISBLANK([Arrival Major Rate]), "Rate unavailable",
-			    FORMAT([Arrival Major Rate], "0.00%", "en-US") & " major delays")
-		displayFolder: Operational
-
-	/// Show numerator and denominator under the same report filters.
-	measure 'Slot Counts Caption' =
-			IF([Single Arrival Cell],
-			    FORMAT(COALESCE([Arrival Major], 0), "#,0", "en-US") & " major / " &
-			    FORMAT(COALESCE([Eligible Arrivals], 0), "#,0", "en-US") & " eligible arrivals",
-			    "View rate and arrival counts")
-		displayFolder: Operational
 
 	/// Warn only for a selected cell below the sample threshold.
 	measure 'Arrival Sample Note' =
@@ -385,6 +360,92 @@ table fct_observations
 			    "100+ eligible arrivals")
 		displayFolder: Operational
 		lineageTag: 8064bd1d-cb8c-48ce-bc2c-acfb57586012
+
+	/// Rank selected points on unrounded major arrival share. Require 1000 eligible calls per point.
+	measure 'Top Point Flag' =
+			VAR Candidates =
+			    ADDCOLUMNS(
+			        ALLSELECTED(dim_point[Point label]),
+			        "@Volume", [Eligible Arrivals],
+			        "@Rate", [Arrival Major Rate]
+			    )
+			VAR Leaders =
+			    TOPN(10, FILTER(Candidates, [@Volume] >= 1000),
+			        [@Rate], DESC, [@Volume], DESC, dim_point[Point label], ASC)
+			RETURN
+			    IF(CONTAINS(Leaders, dim_point[Point label], SELECTEDVALUE(dim_point[Point label])), 1, 0)
+		displayFolder: Network
+		lineageTag: 212d427c-aca2-4112-aefd-4b8232161729
+
+	/// Marker colour for a single point. Low volumes take precedence.
+	measure 'Network Point Color' =
+			VAR PointRate = [Arrival Major Rate]
+			RETURN SWITCH(TRUE(),
+			    ISBLANK(PointRate), BLANK(),
+			    [Eligible Arrivals] < 1000, "#94A3B8",
+			    PointRate < 0.02, "#2DD4BF",
+			    PointRate < 0.04, "#60A5FA",
+			    "#F59E0B")
+		displayFolder: Network
+		lineageTag: d08248fe-afd4-41ed-a836-5abc0988622f
+
+	/// The point dimension is filtered by coordinates, unique label or the point slicer.
+	measure 'Network Point Name' =
+			IF(HASONEVALUE(dim_point[point_key]),
+			    SELECTEDVALUE(dim_point[Point label]) & "  /  " & SELECTEDVALUE(dim_point[class_en]),
+			    "Select one operational point")
+		displayFolder: Network
+		lineageTag: 756116fc-a0f2-4818-bdf5-c622a36bd67b
+
+	/// Eligible arrival count at one selected point.
+	measure 'Point Volume Caption' = IF(HASONEVALUE(dim_point[point_key]) && NOT ISBLANK([Observations]), FORMAT([Eligible Arrivals], "#,0", "en-US"), "-")
+		displayFolder: Network
+		lineageTag: 831e8e8b-c2d9-45b3-b343-9831cb638b87
+
+	/// Major event count and rate for a single point.
+	measure 'Point Delay Caption' =
+			IF(HASONEVALUE(dim_point[point_key]) && [Eligible Arrivals] > 0,
+			    FORMAT([Arrival Major], "#,0", "en-US") & "  /  " & FORMAT([Arrival Major Rate], "0.00%", "en-US"), "-")
+		displayFolder: Network
+		lineageTag: e0d6e789-8792-4165-83b6-b4a8b6c7a523
+
+	/// Show whether the selected point meets the ranking volume threshold.
+	measure 'Point Sample Caption' =
+			SWITCH(TRUE(),
+			    NOT HASONEVALUE(dim_point[point_key]), "-",
+			    NOT ([Eligible Arrivals] > 0), "No eligible arrivals",
+			    [Eligible Arrivals] < 1000, "Low sample size",
+			    "Meets minimum")
+		displayFolder: Network
+		lineageTag: eeef4590-106a-4d8a-bd71-a89be6a9341f
+
+	/// Require both matrix axes to be directly filtered. Slicers alone do not select a slot.
+	measure 'Single Arrival Cell' =
+			HASONEFILTER(dim_date[weekday_name]) &&
+			HASONEFILTER(fct_observations[arrival_planned_hour]) &&
+			NOT ISBLANK(SELECTEDVALUE(dim_date[weekday_name])) &&
+			NOT ISBLANK(SELECTEDVALUE(fct_observations[arrival_planned_hour]))
+		isHidden
+		displayFolder: Operational
+		lineageTag: 0145efda-634d-404e-bb49-42a2b9993c8f
+
+	/// Present the existing major rate only for a single matrix cell.
+	measure 'Slot Rate Caption' =
+			SWITCH(TRUE(),
+			    NOT [Single Arrival Cell], "Click a matrix cell",
+			    ISBLANK([Arrival Major Rate]), "Rate unavailable",
+			    FORMAT([Arrival Major Rate], "0.00%", "en-US") & " major delays")
+		displayFolder: Operational
+		lineageTag: 05df7c5f-85c8-438e-b833-c4cbbe51973a
+
+	/// Show numerator and denominator under the same report filters.
+	measure 'Slot Counts Caption' =
+			IF([Single Arrival Cell],
+			    FORMAT(COALESCE([Arrival Major], 0), "#,0", "en-US") & " major / " &
+			    FORMAT(COALESCE([Eligible Arrivals], 0), "#,0", "en-US") & " eligible arrivals",
+			    "View rate and arrival counts")
+		displayFolder: Operational
+		lineageTag: 8ee3c618-105d-4aab-90c0-2bcecc46c7cd
 
 	/// Year and month identifier YYYYMM.
 	column month_key

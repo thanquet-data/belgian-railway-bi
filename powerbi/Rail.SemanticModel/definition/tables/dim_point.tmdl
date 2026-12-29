@@ -93,6 +93,11 @@ table dim_point
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Public name qualified by Infrabel ID within the approved single snapshot.
+	column 'Point label' = COALESCE(dim_point[longnamefrench], dim_point[longnamedutch], "Point") & " [" & dim_point[ptcarid] & "]"
+		lineageTag: d0ff59c1-2fb8-433c-91d8-dd0b969e7d12
+		summarizeBy: none
+
 	partition dim_point = m
 		mode: import
 		source =

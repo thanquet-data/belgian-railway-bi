@@ -8,8 +8,8 @@ M3 and M4-A through M4-F approved. [dbt setup verified](docs/setup/DBT_PLAN.md).
 [January–February release](docs/setup/JAN_FEB_RELEASE.md) completed.
 Owner registry migrated, five versions active, marts rebuilt and reconciled.
 The [Power BI handoff](docs/setup/POWER_BI_CONNECTION.md) covers six marts.
-M5-A through M5-D approved. [Operational Performance](powerbi/OPERATIONS.md)
-awaits Desktop review before M5-F.
+M5-A through M5-E approved. [Network Performance](powerbi/NETWORK.md)
+awaits Desktop review before M5-G.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
 Week numbers are initial planning estimates.
 
