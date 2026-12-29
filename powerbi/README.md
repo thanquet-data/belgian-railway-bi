@@ -1,10 +1,15 @@
 # Power BI | Rail.pbip
 
+[M5 closed](VALIDATION.md) after all three Desktop release checks passed.
+Full refresh took about 54 seconds on the owner's Windows machine.
+Performance Analyzer timings by visual remain unmeasured.
+
 ## M5-B | Semantic model
 
 Close Desktop before external edits. Reopen Rail.pbip with PostgreSQL running
-and refresh dim_date to populate weekday_name (French Belgium). This display
-label is the only addition to the 70 imported fields. No source rows are filtered.
+and refresh dim_date to populate weekday_name in English. The model now has
+70 imported fields, one Power Query weekday label and three calculated columns.
+No source rows are filtered. See the [M5 release audit](VALIDATION.md).
 Check Model view for five active, single-direction relationships from the
 unique dimension side to the many side, including the national fact to keep
 filtering one-way even though it currently contains one row per reported month.

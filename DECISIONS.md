@@ -33,7 +33,7 @@ Use ratios of summed monthly counts. Keep the latest annual cumulative snapshot 
 | Approved by owner | M4-E/F physical marts at call and national month grain | Conformed month, service day, selected point and exact relation. No journey inference |
 | Approved by owner | Local railway_bi_reader | Read analytics_marts only among project schemas, including future tables created there by railway_dbt |
 | Proposed | Import a narrow validated snapshot after successful builds | Avoid mixed generations and dependence on local database uptime during interaction. Reassess annual memory and refresh cost |
-| Approved by owner | One report page in M5, three in M7 | Validate the MVP before expanding |
+| Approved by owner | All three pages delivered and validated in M5, superseding the one-page target | [M5-G sign-off](powerbi/VALIDATION.md) closes M5 with a local geographic scatter and a full refresh of about 54 seconds on Windows. Per-visual timings remain open |
 | Approved by owner | Show official aggregates alongside independent operational metrics | Compare only compatible populations |
 | Approved by owner | Keep repository private until M8 release review | Avoid premature disclosure of unfinished work or secrets |
 | Open | Which persistence/refresh strategy for deployed pipeline | Local development first; CI runner is ephemeral |

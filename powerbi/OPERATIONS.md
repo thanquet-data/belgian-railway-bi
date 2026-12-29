@@ -60,7 +60,8 @@ major count and rate. No calculation changes to the operational KPI.
    Filter for all four detail cards and None for all other data visuals.
 
 Static checks passed for the two-page report, 17 operational visuals and
-68 interaction entries. Desktop click propagation and rendering remain pending.
+68 interaction entries. The owner confirmed the panel in Desktop and the
+corrected Midnight scenario during [M5-G](VALIDATION.md).
 
 No observations have a planned arrival hour of 03 in this release. Hours
 02 and 04 have 17 and 10,063 calls respectively. No hour is excluded by design.

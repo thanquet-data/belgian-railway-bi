@@ -5,6 +5,12 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
+**M5 approved and closed.** All three DAX release checks passed in Desktop.
+Monday 00:00 matched SQL (123 major delays / 2,036 eligible arrivals, 6.04%).
+The 15 priority points accounted for 12,678 major delays among 273,500
+eligible arrivals. The owner observed a full Windows refresh of about
+54 seconds. Individual Performance Analyzer timings remain unmeasured.
+
 M3 approved. [M4-A analytical design](docs/architecture/ANALYTICAL_MODEL_DESIGN.md)
 and [SQL audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md) are approved.
 [dbt environment](docs/setup/DBT_PLAN.md) verified. [Sources and staging](docs/setup/DBT_PLAN.md#m4-b-and-m4-c-operations) verified. [M4-D intermediate views and delay sensitivity](docs/profiling/DELAY_SENSITIVITY.md) approved.
@@ -17,7 +23,13 @@ independent national monthly records. See [measure mapping](KPI_DICTIONARY.md),
 M4 approved. [January and February are active](docs/setup/JAN_FEB_RELEASE.md).
 The calendar extends through March 1 for overnight events. Refresh only after a fully
 validated build. [M5-A Desktop import guide and queries](powerbi/README.md)
-verified against the saved Rail.pbip project. First import confirmed by the owner.
+verified against the saved Rail.pbip project.
+
+Open [Rail.pbip](powerbi/Rail.pbip) in Power BI Desktop. The approved pages
+cover [Executive Overview](powerbi/OVERVIEW.md), [Operational Performance](powerbi/OPERATIONS.md)
+and [Network Performance](powerbi/NETWORK.md). The geographic scatter uses
+local coordinates. The cache is ignored by Git. A new checkout needs local
+marts and reader credentials. See the [M5 audit](powerbi/VALIDATION.md).
 
 **M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.
@@ -67,11 +79,8 @@ the Belgian railway network?
 ## Initial scope
 
 Discovery used a daily extract, a monthly aggregate and a point reference.
-January 2025 remains the candidate for the one-page M5 report. The historical
-file link responded successfully. Its schema and complete coverage remain open.
-
-Later work includes a larger history, daily ingestion and automated quality
-checks (M6), and a three-page report (M7). Potential extensions include
+The three-page report covers January and February 2025. Larger history and
+automation await a separate instruction to start M6. Potential extensions include
 cancellation analysis and monthly attribution of punctuality losses.
 
 ## Planned technology stack

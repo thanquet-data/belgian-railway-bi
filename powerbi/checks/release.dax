@@ -1,0 +1,35 @@
+// Query view only. Total the same cohort used in release.sql.
+EVALUATE
+VAR Candidates =
+    ADDCOLUMNS(VALUES(dim_point[Point label]), "@N", [Eligible Arrivals], "@Major", [Arrival Major])
+VAR Priority = FILTER(Candidates, [@N] >= 10000 && 100 * [@Major] >= 4 * [@N])
+VAR TotalN = SUMX(Priority, [@N])
+VAR TotalMajor = SUMX(Priority, [@Major])
+RETURN ADDCOLUMNS(Priority, "Points", COUNTROWS(Priority), "Total eligible", TotalN,
+    "Total major", TotalMajor, "Weighted rate", DIVIDE(TotalMajor, TotalN))
+ORDER BY [@Major] DESC
+
+// Test direct matrix-axis filters, including midnight and multiple cells.
+EVALUATE
+UNION(
+    ROW("Case", "Reset", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+    CALCULATETABLE(ROW("Case", "Low", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+        dim_date[weekday_name] = "Thursday", fct_observations[arrival_planned_hour] = 2),
+    CALCULATETABLE(ROW("Case", "Midnight", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+        dim_date[weekday_name] = "Monday", fct_observations[arrival_planned_hour] == 0),
+    CALCULATETABLE(ROW("Case", "Multiple", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+        dim_date[weekday_name] IN {"Monday","Thursday"}, fct_observations[arrival_planned_hour] = 2)
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_point[ptcarid],
+    TREATAS({"504","644","1689"}, dim_point[ptcarid]),
+    "Location", [Network Point Name], "Volume", [Point Volume Caption],
+    "Delays", [Point Delay Caption], "Sample", [Point Sample Caption],
+    "Rate", [Arrival Major Rate]
+)

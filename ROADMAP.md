@@ -8,8 +8,11 @@ M3 and M4-A through M4-F approved. [dbt setup verified](docs/setup/DBT_PLAN.md).
 [January–February release](docs/setup/JAN_FEB_RELEASE.md) completed.
 Owner registry migrated, five versions active, marts rebuilt and reconciled.
 The [Power BI handoff](docs/setup/POWER_BI_CONNECTION.md) covers six marts.
-M5-A through M5-E approved. [Network Performance](powerbi/NETWORK.md)
-awaits Desktop review before M5-G.
+M5-A through M5-G approved. **M5 closed.** All three Desktop release checks
+passed, including Monday 00:00 (123 / 2,036, 6.04%) and the 15 priority points
+(12,678 / 273,500). Full refresh took approximately 54 seconds on the owner's
+Windows machine. Individual Performance Analyzer timings remain an optional
+follow-up. See [M5-G validation](powerbi/VALIDATION.md). M6 awaits instruction.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
 Week numbers are initial planning estimates.
 
@@ -20,7 +23,7 @@ Week numbers are initial planning estimates.
 | M2 — Storage & SQL | Week 2 | Docker, PostgreSQL, sample loading | Closed after M2-D delivery. Remaining exercises waived. See scope below |
 | M3 — Ingestion | Week 3 | Source contracts, archives, transactional loads and tests | [M3-A design and M3-B–G gates](docs/architecture/INGESTION_DESIGN.md). Traceable, repeatable loads with independent counts |
 | M4 — Transformation | Week 4 | dbt sources/ref, staging, models, keys and tests | dbt build passes on actual sample; grain and reconciliation documented |
-| M5 — BI MVP | Week 5 | Relationships, dates, DAX measures, filter context, visual choices | One page, verified KPIs, comparison to published data only on matching perimeter |
+| M5 — Power BI | Week 5 | Three local pages, DAX, filter context and performance | Reconcile both months and weighted totals, check panels and record timings |
 | M6 — Scale & automation | Week 6 | Incremental ingestion, missing batches, CI, scheduling | Larger history loaded incrementally, tests in Actions; persistent-data strategy documented |
 | M7 — Final report | Week 7 | DAX, design, drill-through, analysis and scenarios | Three pages, validated measures and an analysis note based on actual results |
 | M8 — Portfolio | Week 8 | README, documentation, video and interview preparation | Reproducible clean run; public repository reviewed, demo and CV entry |

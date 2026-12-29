@@ -93,4 +93,5 @@ to the four main cards.
 
 Offline checks covered field references, both thresholds, reference values,
 16 rectangles, 72 interaction entries and absence of Azure Maps visuals.
-Desktop sign-in behaviour, colours, shading and clicks still require review.
+The owner approved the local view without sign-in and confirmed the 15-point
+totals against SQL in [M5-G](VALIDATION.md).

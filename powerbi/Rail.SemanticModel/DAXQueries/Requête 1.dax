@@ -1,87 +1,35 @@
-// Context transition applies the month key to every measure. All is evaluated separately.
+// Query view only. Total the same cohort used in release.sql.
 EVALUATE
-VAR ByMonth =
-    ADDCOLUMNS(
-        VALUES(dim_month[month_key]),
-        "Observations", [Observations],
-        "Service Days", [Service Days],
-        "Observed Points", [Observed Points],
-        "Incomplete Calls", [Incomplete Calls],
-        "Unmatched Calls", [Unmatched Calls],
-        "Eligible Arrivals", [Eligible Arrivals],
-        "Arrival Coverage", [Arrival Coverage],
-        "Arrival Under Six Minutes", [Arrival Under Six Minutes],
-        "Arrival Under Six Minutes Rate", [Arrival Under Six Minutes Rate],
-        "Arrival Major", [Arrival Major],
-        "Arrival Major Rate", [Arrival Major Rate],
-        "Arrival Mismatch", [Arrival Mismatch],
-        "Arrival Mismatch Rate", [Arrival Mismatch Rate],
-        "Mean Positive Arrival Delay", [Mean Positive Arrival Delay],
-        "Arrival Band Share", [Arrival Band Share],
-        "Eligible Departures", [Eligible Departures],
-        "Departure Coverage", [Departure Coverage],
-        "Departure Under Six Minutes", [Departure Under Six Minutes],
-        "Departure Under Six Minutes Rate", [Departure Under Six Minutes Rate],
-        "Departure Major", [Departure Major],
-        "Departure Major Rate", [Departure Major Rate],
-        "Departure Mismatch", [Departure Mismatch],
-        "Departure Mismatch Rate", [Departure Mismatch Rate],
-        "Mean Positive Departure Delay", [Mean Positive Departure Delay],
-        "Departure Band Share", [Departure Band Share],
-        "National Measurements", [National Measurements],
-        "National Punctuality", [National Punctuality],
-        "Neutralized National Punctuality", [Neutralized National Punctuality],
-        "Observations MoM", [Observations MoM],
-        "Arrival Under Six Minutes Rate MoM", [Arrival Under Six Minutes Rate MoM],
-        "Arrival Major Rate MoM", [Arrival Major Rate MoM],
-        "Mean Positive Arrival Delay MoM", [Mean Positive Arrival Delay MoM],
-        "Departure Under Six Minutes Rate MoM", [Departure Under Six Minutes Rate MoM],
-        "Departure Major Rate MoM", [Departure Major Rate MoM],
-        "Mean Positive Departure Delay MoM", [Mean Positive Departure Delay MoM],
-        "National Punctuality MoM", [National Punctuality MoM],
-        "Neutralized National Punctuality MoM", [Neutralized National Punctuality MoM]
-    )
-RETURN ByMonth
-ORDER BY dim_month[month_key]
+VAR Candidates =
+    ADDCOLUMNS(VALUES(dim_point[Point label]), "@N", [Eligible Arrivals], "@Major", [Arrival Major])
+VAR Priority = FILTER(Candidates, [@N] >= 10000 && 100 * [@Major] >= 4 * [@N])
+VAR TotalN = SUMX(Priority, [@N])
+VAR TotalMajor = SUMX(Priority, [@Major])
+RETURN ADDCOLUMNS(Priority, "Points", COUNTROWS(Priority), "Total eligible", TotalN,
+    "Total major", TotalMajor, "Weighted rate", DIVIDE(TotalMajor, TotalN))
+ORDER BY [@Major] DESC
+
+// Test direct matrix-axis filters, including midnight and multiple cells.
+EVALUATE
+UNION(
+    ROW("Case", "Reset", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+    CALCULATETABLE(ROW("Case", "Low", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+        dim_date[weekday_name] = "Thursday", fct_observations[arrival_planned_hour] = 2),
+    CALCULATETABLE(ROW("Case", "Midnight", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+        dim_date[weekday_name] = "Monday", fct_observations[arrival_planned_hour] == 0),
+    CALCULATETABLE(ROW("Case", "Multiple", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
+        "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
+        dim_date[weekday_name] IN {"Monday","Thursday"}, fct_observations[arrival_planned_hour] = 2)
+)
 
 EVALUATE
-ROW(
-        "Observations", [Observations],
-        "Service Days", [Service Days],
-        "Observed Points", [Observed Points],
-        "Incomplete Calls", [Incomplete Calls],
-        "Unmatched Calls", [Unmatched Calls],
-        "Eligible Arrivals", [Eligible Arrivals],
-        "Arrival Coverage", [Arrival Coverage],
-        "Arrival Under Six Minutes", [Arrival Under Six Minutes],
-        "Arrival Under Six Minutes Rate", [Arrival Under Six Minutes Rate],
-        "Arrival Major", [Arrival Major],
-        "Arrival Major Rate", [Arrival Major Rate],
-        "Arrival Mismatch", [Arrival Mismatch],
-        "Arrival Mismatch Rate", [Arrival Mismatch Rate],
-        "Mean Positive Arrival Delay", [Mean Positive Arrival Delay],
-        "Arrival Band Share", [Arrival Band Share],
-        "Eligible Departures", [Eligible Departures],
-        "Departure Coverage", [Departure Coverage],
-        "Departure Under Six Minutes", [Departure Under Six Minutes],
-        "Departure Under Six Minutes Rate", [Departure Under Six Minutes Rate],
-        "Departure Major", [Departure Major],
-        "Departure Major Rate", [Departure Major Rate],
-        "Departure Mismatch", [Departure Mismatch],
-        "Departure Mismatch Rate", [Departure Mismatch Rate],
-        "Mean Positive Departure Delay", [Mean Positive Departure Delay],
-        "Departure Band Share", [Departure Band Share],
-        "National Measurements", [National Measurements],
-        "National Punctuality", [National Punctuality],
-        "Neutralized National Punctuality", [Neutralized National Punctuality],
-        "Observations MoM", [Observations MoM],
-        "Arrival Under Six Minutes Rate MoM", [Arrival Under Six Minutes Rate MoM],
-        "Arrival Major Rate MoM", [Arrival Major Rate MoM],
-        "Mean Positive Arrival Delay MoM", [Mean Positive Arrival Delay MoM],
-        "Departure Under Six Minutes Rate MoM", [Departure Under Six Minutes Rate MoM],
-        "Departure Major Rate MoM", [Departure Major Rate MoM],
-        "Mean Positive Departure Delay MoM", [Mean Positive Departure Delay MoM],
-        "National Punctuality MoM", [National Punctuality MoM],
-        "Neutralized National Punctuality MoM", [Neutralized National Punctuality MoM]
-    )
-
+SUMMARIZECOLUMNS(
+    dim_point[ptcarid],
+    TREATAS({"504","644","1689"}, dim_point[ptcarid]),
+    "Location", [Network Point Name], "Volume", [Point Volume Caption],
+    "Delays", [Point Delay Caption], "Sample", [Point Sample Caption],
+    "Rate", [Arrival Major Rate]
+)
