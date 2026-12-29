@@ -8,7 +8,7 @@ from psycopg.rows import dict_row
 
 from .database import TARGETS, ROOT
 from .inputs import Batch, check_publication
-from .readers import HISTORICAL, csv_records
+from .readers import historical_columns, csv_records
 from .validate import digest
 from .months import approved
 
@@ -30,12 +30,15 @@ def copy_rows(db, batch: Batch, batch_id, table):
     """Stream CSV rows or one bounded JSON page per COPY row."""
     if batch.source == "historical":
         db.execute(sql.SQL("CREATE TEMP TABLE incoming (LIKE {}) ON COMMIT DROP").format(table))
-        with db.cursor().copy("COPY pg_temp.incoming FROM STDIN") as copy:
+        columns = historical_columns(batch.period)
+        names = sql.SQL(",").join(sql.Identifier(k.lower()) for k in columns)
+        query = sql.SQL("COPY pg_temp.incoming (batch_id,part,row_no,{}) FROM STDIN").format(names)
+        with db.cursor().copy(query) as copy:
             for number, part in enumerate(batch.parts, 1):
                 info = {}
-                for pos, values in enumerate(csv_records(part.path, batch.scope == "partial", info), 1):
+                for pos, values in enumerate(csv_records(part.path, batch.scope == "partial", info, batch.period), 1):
                     fields = dict(zip(info["columns"], values, strict=True))
-                    copy.write_row((batch_id, number, pos, *(fields[k] for k in HISTORICAL)))
+                    copy.write_row((batch_id, number, pos, *(fields[k] for k in columns)))
         db.execute(sql.SQL("INSERT INTO {} SELECT * FROM pg_temp.incoming").format(table))
     else:
         # Send original JSON text. PostgreSQL parses decimals without Python floats.

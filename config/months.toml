@@ -14,3 +14,73 @@ load = false
 archived_sha256 = ["1a3dd1495c5069f064dc6a786191c7400eff63af1af29ee409d99876d579e8c4"]
 max_mib = 500
 versions = [{size = 254626998, prefix = "8e21d3b22ccb305727a63a13b2e43300b421fe0b3c54d44c9ffb25d02402c5dd"}]
+
+[months."2025-03"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 275021193, prefix = "e704943281272771eec675792900e0495836094dbd17a246f685ab9de315ede5"}]
+archived_sha256 = ["661a63d6cc923140efbd5740c54cf4f17e1bdee87df4123fa609aab4a9a6bc27"]
+
+[months."2025-04"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 296428177, prefix = "b60be13e13fea5ad9750313edbcbdec7455b2a13e303c1a137b12848d91f9841"}]
+archived_sha256 = ["5a293d9de4c5aebcaa408197286f92ae297bb147899a6108da8200b5918a5dd9"]
+
+[months."2025-05"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 321910267, prefix = "bb8de3e1760035582971e8e250772943b1ac182d3c517e33cfd94be9a46af7b6"}]
+archived_sha256 = ["2218788750534e9b06b48c13d135d7b4b6f0ea40cb9a2a5ee64c264ff34508b2"]
+
+[months."2025-06"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 322923121, prefix = "3f1d11568114ebe67781faa9e45058ecb71a8bab0643a646e9781130a551c443"}]
+archived_sha256 = ["47eae7f0cbcb82edfee8e5bfb4c081144ac197266ffb18243995038912c66731"]
+
+[months."2025-07"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 321983479, prefix = "948eca677964dca7c163e899059c4f4a5c78c57585e6aa49451de15ff02a9340"}]
+archived_sha256 = ["5400bb9ca6969653df2aac994cf213bf49d680c7766b6b31bc0d866ae99bbaf6"]
+
+[months."2025-08"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 311976728, prefix = "62fabab196e3a7563c02777f7d48c1a10de2961b4f43fde0283d52c23d11361a"}]
+archived_sha256 = ["e1c1ff302e3732c863fa1b99c856bcaeb70431baccf55cde2a927df4e031dc33"]
+
+[months."2025-09"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 341711187, prefix = "91473395e6dbd0b794994458b5a85624b54b7f529db020c6cf3442a8049ccab7"}]
+archived_sha256 = ["23ab7b78255ffc98067f5bab0c73e8e8abfebc0f780f99334ba27e307509cc68"]
+
+[months."2025-10"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 348611396, prefix = "6fd83bfbc0b7f72e69035654848c4260fb8a649b829b05ece31176d86a206757"}]
+archived_sha256 = ["777e623e4689b8e374b5386389f1c4f1138acfdf8910d019a575a07458243ad4"]
+
+[months."2025-11"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 298024680, prefix = "6da82c5e6fa37dbbf7a9641e83c2b9c7e2a40b2bb1e6f2076138c4f2bdb06774"}]
+archived_sha256 = ["e1a575c91626dc8102eb8dc7f801b8fcafd21c3bbf29ea3eeeca26e9f1d67024"]
+
+[months."2025-12"]
+full = false
+load = false
+max_mib = 599
+versions = [{size = 350287090, prefix = "ac39d06c0de4aabe8ae27681d24cefd664a3044acc943ef914947131380a71f6"}]
+archived_sha256 = ["79bca2fbcbcafa9548ae9f2b6726e15c94311435d2d7c241d913ee8f3ce17f01"]

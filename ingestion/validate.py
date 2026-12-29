@@ -149,7 +149,8 @@ def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str
     name_matches = located = 0
     complete = rejected = matched = 0
     examples = []
-    for values in csv_records(path, partial, info):
+    op_codes = Counter()
+    for values in csv_records(path, partial, info, month):
         complete += 1
         columns = info["columns"]
         try:
@@ -187,6 +188,8 @@ def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str
                 trains.add(row["TRAIN_NO"])
             codes[row["THOP1_COD"]] += 1
             types[row["CIRC_TYP"]] += 1
+            if "OP1_COD" in row:
+                op_codes[row["OP1_COD"]] += 1
             for event in ("ARR", "DEP"):
                 delay = row["DELAY_" + event]
                 if delay and int(delay) == 0:
@@ -211,6 +214,7 @@ def historical_profile(path: Path, month: str, partial: bool, point_ids: set[str
     return {
         **({} if partial else {"monthly": {"train_numbers": len(trains),
             "THOP1_COD": dict(codes), "CIRC_TYP": dict(types), "zeros": dict(zeros),
+            **({"OP1_COD": dict(op_codes)} if op_codes else {}),
             "name_matches": name_matches, "located": located, "unmatched": sorted(unmatched)}}),
         "csv": info, "complete_records": complete, "accepted": complete - rejected,
         "rejected": rejected, "reject_examples": examples, "missing": dict(missing),

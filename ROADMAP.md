@@ -12,7 +12,11 @@ M5-A through M5-G approved. **M5 closed.** All three Desktop release checks
 passed, including Monday 00:00 (123 / 2,036, 6.04%) and the 15 priority points
 (12,678 / 273,500). Full refresh took approximately 54 seconds on the owner's
 Windows machine. Individual Performance Analyzer timings remain an optional
-follow-up. See [M5-G validation](powerbi/VALIDATION.md). M6 awaits instruction.
+follow-up. See [M5-G validation](powerbi/VALIDATION.md).
+
+M6 — [2025 warehouse](docs/setup/ANNUAL_2025.md) published and reconciled.
+25 active versions, 365 service days, 22,427,357 calls. Await owner sign-off
+before a single annual Desktop refresh. GitHub Actions remains a separate mission.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
 Week numbers are initial planning estimates.
 

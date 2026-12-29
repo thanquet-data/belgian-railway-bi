@@ -6,8 +6,9 @@ from psycopg import sql
 
 from scripts.bi_reader import ROOT, SECRET, TABLES
 
-EXPECTED = {"dim_month": 3, "dim_date": 60, "dim_point": 1359, "dim_relation": 286,
-            "fct_national_monthly": 2, "fct_observations": 3487225}
+# Calendar includes overnight events on 1 January 2026.
+EXPECTED = {"dim_month": 13, "dim_date": 366, "dim_point": 1359, "dim_relation": 436,
+            "fct_national_monthly": 12, "fct_observations": 22427357}
 TYPES = {"Int64.Type": {"int2", "int4", "int8"}, "type logical": {"bool"},
          "type date": {"date"}, "type number": {"numeric", "float8"}, "type text": {"text"}}
 

@@ -72,3 +72,8 @@ Despite the catalogue's equivalence claim, the daily API lists lowercase counter
 | --- | --- | --- |
 | Infrabel monthly loss-of-punctuality causes | https://opendata.infrabel.be/explore/dataset/oorzaken-vertraging-per-maand/ | Aggregate scores/categories of responsibility; not individual causes |
 | Infrabel monthly cancellations | https://opendata.infrabel.be/explore/dataset/maandelijks-afgeschafte-treinen-per-operator/ | Monthly counts by operator/type, with definitions that must be checked before combining old/new series |
+
+## 2025 historical contract update
+January–August files have 21 fields. September–December have 22, including
+OP1_COD in addition to THOP1_COD. No assumption for future periods.
+See [annual evidence](docs/setup/ANNUAL_2025.md).

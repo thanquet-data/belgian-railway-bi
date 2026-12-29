@@ -5,7 +5,11 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M5 approved and closed.** All three DAX release checks passed in Desktop.
+**M6 annual warehouse ready for review.** [2025 evidence and monthly targets](docs/setup/ANNUAL_2025.md)
+cover 22,427,357 observations, 365 service dates and 12 national statistics.
+One annual Desktop refresh is pending owner validation. CI is deferred.
+
+**M5 approved and closed (January–February baseline).** All three DAX release checks passed in Desktop.
 Monday 00:00 matched SQL (123 major delays / 2,036 eligible arrivals, 6.04%).
 The 15 priority points accounted for 12,678 major delays among 273,500
 eligible arrivals. The owner observed a full Windows refresh of about
@@ -16,12 +20,12 @@ and [SQL audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md) are approved.
 [dbt environment](docs/setup/DBT_PLAN.md) verified. [Sources and staging](docs/setup/DBT_PLAN.md#m4-b-and-m4-c-operations) verified. [M4-D intermediate views and delay sensitivity](docs/profiling/DELAY_SENSITIVITY.md) approved.
 
 [Approved dimensional model](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#power-bi-constellation)
-contains four dimensions, 3,487,225 January–February observations and two
+initially contained four dimensions, 3,487,225 January–February observations and two
 independent national monthly records. See [measure mapping](KPI_DICTIONARY.md),
 [M4 release checks](docs/setup/M4_RELEASE.md) and
 [local Power BI connection plan](docs/setup/POWER_BI_CONNECTION.md).
-M4 approved. [January and February are active](docs/setup/JAN_FEB_RELEASE.md).
-The calendar extends through March 1 for overnight events. Refresh only after a fully
+M4 approved. [January and February release](docs/setup/JAN_FEB_RELEASE.md).
+The annual calendar extends through January 1, 2026 for overnight events. Refresh only after a fully
 validated build. [M5-A Desktop import guide and queries](powerbi/README.md)
 verified against the saved Rail.pbip project.
 
@@ -79,8 +83,8 @@ the Belgian railway network?
 ## Initial scope
 
 Discovery used a daily extract, a monthly aggregate and a point reference.
-The three-page report covers January and February 2025. Larger history and
-automation await a separate instruction to start M6. Potential extensions include
+The last validated Desktop import covers January and February 2025.
+Potential extensions include
 cancellation analysis and monthly attribution of punctuality losses.
 
 ## Planned technology stack

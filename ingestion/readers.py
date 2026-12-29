@@ -53,7 +53,14 @@ def check_columns(actual: list[str], expected: list[str]) -> None:
         raise ValueError(f"Incompatible columns: missing={missing}, extra={extra}")
 
 
-def csv_records(path: Path, partial: bool, info: dict) -> Iterator[list[str]]:
+def historical_columns(month: str) -> list[str]:
+    """Canonical COPY order for the two reviewed header sets."""
+    if month in ("2025-09", "2025-10", "2025-11", "2025-12"):
+        return [*HISTORICAL, "OP1_COD"]
+    return HISTORICAL
+
+
+def csv_records(path: Path, partial: bool, info: dict, month: str = "") -> Iterator[list[str]]:
     """Parse UTF-8 lines strictly. Drop an unproven final prefix record only."""
     info["incomplete_tail"] = False
     with path.open("rb") as stream:
@@ -73,7 +80,7 @@ def csv_records(path: Path, partial: bool, info: dict) -> Iterator[list[str]]:
         except csv.Error as error:
             raise ValueError("Malformed CSV header") from error
         info["columns"] = columns
-        check_columns(columns, HISTORICAL)
+        check_columns(columns, historical_columns(month))
 
         def lines() -> Iterator[str]:
             # Never decode a cut-off multibyte character on the last physical line.

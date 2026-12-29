@@ -6,7 +6,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 from .database import ROOT, connect
 from .manifest import validate_period
-from .readers import HISTORICAL
+from .readers import historical_columns
 from .validate import digest
 
 JANUARY = [
@@ -39,15 +39,18 @@ def metrics(db, report, call_id, point_id):
         FROM raw.historical_calls WHERE batch_id=%s GROUP BY 1""", (call_id,)).fetchall())
     if dates != report["observed_dates"]:
         raise ValueError("Daily distribution differs")
-    for field in ("thop1_cod","circ_typ"):
+    columns = historical_columns(report["requested_period"])
+    for field in ("thop1_cod","circ_typ","op1_cod"):
+        if field.upper() not in columns:
+            continue
         values = db.execute(sql.SQL("SELECT {},count(*) FROM raw.historical_calls WHERE batch_id=%s GROUP BY 1")
                             .format(sql.Identifier(field)), (call_id,)).fetchall()
         if dict(values) != monthly[field.upper()]:
             raise ValueError("Code distribution differs")
     counts = sql.SQL(",").join(sql.SQL("count(*) FILTER (WHERE {}='')").format(
-        sql.Identifier(k.lower())) for k in HISTORICAL)
+        sql.Identifier(k.lower())) for k in columns)
     blanks = db.execute(sql.SQL("SELECT {} FROM raw.historical_calls WHERE batch_id=%s").format(counts), (call_id,)).fetchone()
-    if any(n != report["missing"].get(k,0) for k,n in zip(HISTORICAL,blanks,strict=True)):
+    if any(n != report["missing"].get(k,0) for k,n in zip(columns,blanks,strict=True)):
         raise ValueError("Empty fields differ")
 
 

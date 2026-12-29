@@ -38,3 +38,9 @@ Use ratios of summed monthly counts. Keep the latest annual cumulative snapshot 
 | Approved by owner | Keep repository private until M8 release review | Avoid premature disclosure of unfinished work or secrets |
 | Open | Which persistence/refresh strategy for deployed pipeline | Local development first; CI runner is ephemeral |
 | Open | Power BI publishing and PBIP format choice | Check local installation and account capabilities |
+
+## Mission 036 | 2025 release
+Owner approved strict September–December support for OP1_COD as verbatim
+nullable raw text, with no business interpretation. Keep the existing KPI
+rules and point snapshot. Publish the ten pairs together after validation,
+then build once. [Results and remaining gates](docs/setup/ANNUAL_2025.md).

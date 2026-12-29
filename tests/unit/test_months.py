@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ingestion.months import approved
-from ingestion.readers import HISTORICAL
+from ingestion.readers import HISTORICAL, historical_columns
 from ingestion.sources import historical_prefix
 from ingestion.validate import check_prefix, historical_profile
 
@@ -23,12 +23,25 @@ class MonthlyTests(unittest.TestCase):
         year, number = map(int, month.split("-"))
         name = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()[number-1]
         with self.file.open("w", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=HISTORICAL)
+            writer = csv.DictWriter(stream, fieldnames=historical_columns(month))
             writer.writeheader()
             for day in range(1, calendar.monthrange(year, number)[1]+1):
                 if day != skip:
                     writer.writerow(dict(DATDEP=f"{day:02d}{name}{year}", PTCAR_NO="001", **extra))
         return historical_profile(self.file, month, False, {"001"})
+
+    def test_new_column_is_required_and_independent(self):
+        report = self.profile("2025-09", OP1_COD="P", THOP1_COD="D")
+        self.assertEqual(report["monthly"]["OP1_COD"], {"P": 30})
+        self.assertEqual(report["monthly"]["THOP1_COD"], {"D": 30})
+        self.file.write_text(",".join(HISTORICAL) + "\n")
+        with self.assertRaisesRegex(ValueError, "OP1_COD"):
+            historical_profile(self.file, "2025-09", True, {})
+
+    def test_new_column_not_accepted_in_old_month(self):
+        self.file.write_text(",".join(historical_columns("2025-12")) + "\n")
+        with self.assertRaisesRegex(ValueError, "OP1_COD"):
+            historical_profile(self.file, "2025-08", True, {})
 
     def test_calendar_lengths(self):
         for month, n in [("2025-02",28),("2024-02",29),("2025-04",30),("2025-01",31)]:
