@@ -1,0 +1,24 @@
+model Model
+	culture: fr-BE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-BE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_date","dim_month","dim_point","dim_relation","fct_national_monthly","fct_observations"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_month
+ref table dim_point
+ref table dim_relation
+ref table fct_national_monthly
+ref table fct_observations
+
+ref cultureInfo fr-BE
+

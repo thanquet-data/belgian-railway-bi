@@ -16,7 +16,8 @@ independent national monthly records. See [measure mapping](KPI_DICTIONARY.md),
 [local Power BI connection plan](docs/setup/POWER_BI_CONNECTION.md).
 M4 approved. [January and February are active](docs/setup/JAN_FEB_RELEASE.md).
 The calendar extends through March 1 for overnight events. Refresh only after a fully
-validated build. Power BI development awaits approval.
+validated build. [M5-A Desktop import guide and queries](powerbi/README.md)
+verified against the saved Rail.pbip project. First import confirmed by the owner.
 
 **M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
 planning. The CLI can check original M1 archives and bounded acquisitions.

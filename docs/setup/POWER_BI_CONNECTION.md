@@ -29,23 +29,12 @@ PostgreSQL availability and query latency for each interaction and could
 see partial rebuilds. Reconsider after measuring annual refresh, model size
 and memory with a narrow import. No Power BI benchmark has been run.
 
-## Import only analytics_marts
+## M5-A import contract
 
-| Table | Initial columns |
-|---|---|
-| dim_month | month_key, month_start, month_label, year, quarter, month |
-| dim_date | calendar_date, year, quarter, month, isoyear, week, isodow, is_weekend |
-| dim_point | point_key, ptcarid, longnamefrench, longnamedutch, class_fr, class_en, latitude, longitude, snapshot_date |
-| dim_relation | relation_key, train_serv, relation, relation_direction, direction_missing |
-| fct_observations | month_key, service_date, point_key, relation_key, point_matched, train_no, is_jan13_alternative_service_day, planned_date_arr/dep, real_date_arr/dep, delay_arr, delay_dep and the event fields below |
-| fct_national_monthly | month_key, reporting_month, reg, tel, min_rt, regelmaat, reg_neutr, regelmaatneutralisatie, reg_ytd, tel_ytd, regelmaat_ytd |
-
-For both arrival_ and departure_ include eligible, status, under_six_minutes,
-major, reported_band, agrees, gap_seconds, planned_hour and actual_hour.
-Add recalculated_seconds only for diagnostics. Keep high-cardinality
-observation_key, timestamps, geometry and batch provenance in PostgreSQL
-unless drill-through requires them. Use row count at the tested fact grain.
-Keep codes as text. Sort month_label by month_key. Disable automatic date tables.
+Use the [exact projection, types and tested SQL volumes](../../powerbi/README.md).
+The six snippets keep 70 columns across 114 available. Power BI Desktop
+execution and project creation await user confirmation. The sections below
+are future acceptance criteria. Leave automatic relationships disabled.
 
 ## Relationships
 

@@ -1,0 +1,335 @@
+table fct_observations
+	lineageTag: eab65289-d24f-465b-a597-7bd898ab1afc
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9782811a-41b9-4418-ba38-c7a8af06bf43
+		summarizeBy: sum
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_arr
+		dataType: int64
+		formatString: 0
+		lineageTag: b51fb36f-8b6d-4d29-9115-f18e44aa51aa
+		summarizeBy: sum
+		sourceColumn: delay_arr
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_dep
+		dataType: int64
+		formatString: 0
+		lineageTag: a443b5ce-9d28-451d-8c2e-4b23cff2d7f2
+		summarizeBy: sum
+		sourceColumn: delay_dep
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_planned_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: db233135-8266-4426-9f6a-7970bbb9d18a
+		summarizeBy: sum
+		sourceColumn: arrival_planned_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_planned_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: eaeb49c0-2f75-4ba6-99af-6c4ce075e328
+		summarizeBy: sum
+		sourceColumn: departure_planned_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_actual_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 29c854c6-501a-4e5d-905d-659ea9e49297
+		summarizeBy: sum
+		sourceColumn: arrival_actual_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_actual_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 0542fb67-be83-4f4c-bc5f-3163e3c87b43
+		summarizeBy: sum
+		sourceColumn: departure_actual_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_gap_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: e6908767-29ff-403d-8662-7c32bf90e907
+		summarizeBy: sum
+		sourceColumn: arrival_gap_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_gap_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 96634b6d-f556-4574-a817-375af3c20dd4
+		summarizeBy: sum
+		sourceColumn: departure_gap_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0bf523c-0850-42bd-9563-54cae68bb66b
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column planned_date_arr
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 939cc638-79f7-4ec3-b242-a67a9f73f51b
+		summarizeBy: none
+		sourceColumn: planned_date_arr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column planned_date_dep
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6e418109-127b-4dda-825c-2343678a701e
+		summarizeBy: none
+		sourceColumn: planned_date_dep
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column real_date_arr
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95bbb21a-8bea-4e96-aa26-8a9e87f84f34
+		summarizeBy: none
+		sourceColumn: real_date_arr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column real_date_dep
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f95f09b-1553-4703-b691-ca0c65a596ea
+		summarizeBy: none
+		sourceColumn: real_date_dep
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column point_key
+		dataType: string
+		lineageTag: cb9a8f80-2516-46d2-96c1-53f193d4469a
+		summarizeBy: none
+		sourceColumn: point_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column relation_key
+		dataType: string
+		lineageTag: ad305dcb-29a9-46e2-a3da-fa7a8300ac99
+		summarizeBy: none
+		sourceColumn: relation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column train_no
+		dataType: string
+		lineageTag: 658623b0-cce1-450b-b0e3-e8fb48050cf9
+		summarizeBy: none
+		sourceColumn: train_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_status
+		dataType: string
+		lineageTag: 1a0f47df-a1b4-4c89-9d5a-4b8407848a3f
+		summarizeBy: none
+		sourceColumn: arrival_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_status
+		dataType: string
+		lineageTag: d229316f-25dd-4a73-8896-55cba2503ffd
+		summarizeBy: none
+		sourceColumn: departure_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_reported_band
+		dataType: string
+		lineageTag: 034f6677-f5f2-44ec-afd8-db7bd1cd9896
+		summarizeBy: none
+		sourceColumn: arrival_reported_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_reported_band
+		dataType: string
+		lineageTag: d3c6ce39-e2a6-40e5-940c-3bb5012310af
+		summarizeBy: none
+		sourceColumn: departure_reported_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column point_matched
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3fddf1b4-d79f-4128-9b18-db0165ece478
+		summarizeBy: none
+		sourceColumn: point_matched
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_jan13_alternative_service_day
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 69307159-0d04-4ea3-8112-1e2099a07bf4
+		summarizeBy: none
+		sourceColumn: is_jan13_alternative_service_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb2b63d4-eb93-4e57-a542-f55f35f59530
+		summarizeBy: none
+		sourceColumn: arrival_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3e957308-9b88-4dd8-8c0a-c083089c077e
+		summarizeBy: none
+		sourceColumn: departure_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_agrees
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c41329f-608f-4deb-84f5-96b56d6fbebb
+		summarizeBy: none
+		sourceColumn: arrival_agrees
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_agrees
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e3f5d81d-1b18-4686-83e9-6a29758107b6
+		summarizeBy: none
+		sourceColumn: departure_agrees
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_under_six_minutes
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d8cc328d-6be4-438b-9269-8cc5d85bd445
+		summarizeBy: none
+		sourceColumn: arrival_under_six_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_under_six_minutes
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de015bf1-dcda-4b1a-b11c-20635df7cca4
+		summarizeBy: none
+		sourceColumn: departure_under_six_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_major
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 52cc3fdb-b54f-4e81-aacb-2817c6c8a121
+		summarizeBy: none
+		sourceColumn: arrival_major
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_major
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5fbb7e9f-fc69-451b-8740-8941e65c326c
+		summarizeBy: none
+		sourceColumn: departure_major
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_observations = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "railway_bi", [CreateNavigationProperties = false]),
+				    Mart = Source{[Schema = "analytics_marts", Item = "fct_observations"]}[Data],
+				    Columns = {
+				        {"month_key", Int64.Type},
+				        {"delay_arr", Int64.Type},
+				        {"delay_dep", Int64.Type},
+				        {"arrival_planned_hour", Int64.Type},
+				        {"departure_planned_hour", Int64.Type},
+				        {"arrival_actual_hour", Int64.Type},
+				        {"departure_actual_hour", Int64.Type},
+				        {"arrival_gap_seconds", Int64.Type},
+				        {"departure_gap_seconds", Int64.Type},
+				        {"service_date", type date},
+				        {"planned_date_arr", type date},
+				        {"planned_date_dep", type date},
+				        {"real_date_arr", type date},
+				        {"real_date_dep", type date},
+				        {"point_key", type text},
+				        {"relation_key", type text},
+				        {"train_no", type text},
+				        {"arrival_status", type text},
+				        {"departure_status", type text},
+				        {"arrival_reported_band", type text},
+				        {"departure_reported_band", type text},
+				        {"point_matched", type logical},
+				        {"is_jan13_alternative_service_day", type logical},
+				        {"arrival_eligible", type logical},
+				        {"departure_eligible", type logical},
+				        {"arrival_agrees", type logical},
+				        {"departure_agrees", type logical},
+				        {"arrival_under_six_minutes", type logical},
+				        {"departure_under_six_minutes", type logical},
+				        {"arrival_major", type logical},
+				        {"departure_major", type logical}
+				    },
+				    Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
+				    Typed = Table.TransformColumnTypes(Selected, Columns)
+				in
+				    Typed
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,110 @@
+table dim_point
+	lineageTag: 1b77fd73-7916-4f02-bb67-b6112f736d85
+
+	column point_key
+		dataType: string
+		lineageTag: d77f1b57-61ad-4233-bea3-7d25772164ee
+		summarizeBy: none
+		sourceColumn: point_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ptcarid
+		dataType: string
+		lineageTag: 6c8fdad8-283c-4fd5-b22d-78dfed1ec491
+		summarizeBy: none
+		sourceColumn: ptcarid
+
+		annotation SummarizationSetBy = Automatic
+
+	column longnamefrench
+		dataType: string
+		lineageTag: 67b3f39c-b862-4116-8e99-85179725ac6a
+		summarizeBy: none
+		sourceColumn: longnamefrench
+
+		annotation SummarizationSetBy = Automatic
+
+	column longnamedutch
+		dataType: string
+		lineageTag: e0843b78-7b3d-4424-b5ca-61af6ea9400f
+		summarizeBy: none
+		sourceColumn: longnamedutch
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_fr
+		dataType: string
+		lineageTag: e85bdd2b-000f-4bf7-b2ab-ea4f3d71c798
+		summarizeBy: none
+		sourceColumn: class_fr
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_en
+		dataType: string
+		lineageTag: 93b778df-aa58-453c-b907-2d7d44bbd790
+		summarizeBy: none
+		sourceColumn: class_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: ef41cec0-c942-4b70-9d2a-fae68afa39db
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 57d98a16-2eca-4f37-86ac-8145136cdad9
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 967a28c1-44a5-4f84-bb7b-adbfd974354e
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_point = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "railway_bi", [CreateNavigationProperties = false]),
+				    Mart = Source{[Schema = "analytics_marts", Item = "dim_point"]}[Data],
+				    Columns = {
+				        {"point_key", type text},
+				        {"ptcarid", type text},
+				        {"longnamefrench", type text},
+				        {"longnamedutch", type text},
+				        {"class_fr", type text},
+				        {"class_en", type text},
+				        {"latitude", type number},
+				        {"longitude", type number},
+				        {"snapshot_date", type date}
+				    },
+				    Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
+				    Typed = Table.TransformColumnTypes(Selected, Columns)
+				in
+				    Typed
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
