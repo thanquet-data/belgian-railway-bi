@@ -1,0 +1,22 @@
+// Operational filters must leave national counts unchanged within each month context.
+EVALUATE
+UNION(
+    CALCULATETABLE(ROW("Scope", "Point", "Calls", [Observations], "Rate", [Arrival Under Six Minutes Rate], "Delta", [Observations MoM], "National", [National Measurements], "National delta", [National Punctuality MoM]), dim_point[ptcarid] = "220"),
+    CALCULATETABLE(ROW("Scope", "Relation", "Calls", [Observations], "Rate", [Arrival Under Six Minutes Rate], "Delta", [Observations MoM], "National", [National Measurements], "National delta", [National Punctuality MoM]), dim_relation[direction_missing] = TRUE()),
+    CALCULATETABLE(ROW("Scope", "Day", "Calls", [Observations], "Rate", [Arrival Under Six Minutes Rate], "Delta", [Observations MoM], "National", [National Measurements], "National delta", [National Punctuality MoM]), dim_date[calendar_date] = DATE(2025,1,13)),
+    CALCULATETABLE(ROW("Scope", "February day", "Calls", [Observations], "Rate", [Arrival Under Six Minutes Rate], "Delta", [Observations MoM], "National", [National Measurements], "National delta", [National Punctuality MoM]), dim_month[month_key] = 202502, dim_date[calendar_date] = DATE(2025,2,1)),
+    CALCULATETABLE(ROW("Scope", "Conflict", "Calls", [Observations], "Rate", [Arrival Under Six Minutes Rate], "Delta", [Observations MoM], "National", [National Measurements], "National delta", [National Punctuality MoM]), dim_month[month_key] = 202502, dim_date[calendar_date] = DATE(2025,1,13)),
+    CALCULATETABLE(ROW("Scope", "Empty", "Calls", [Observations], "Rate", [Arrival Under Six Minutes Rate], "Delta", [Observations MoM], "National", [National Measurements], "National delta", [National Punctuality MoM]), dim_month[month_key] = 202503)
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_month[month_key], fct_observations[arrival_reported_band],
+    "Calls", [Observations], "Share", [Arrival Band Share]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_month[month_key], fct_observations[departure_reported_band],
+    "Calls", [Observations], "Share", [Departure Band Share]
+)

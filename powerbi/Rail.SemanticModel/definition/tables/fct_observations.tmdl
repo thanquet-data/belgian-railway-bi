@@ -2,6 +2,271 @@
 table fct_observations
 	lineageTag: eab65289-d24f-465b-a597-7bd898ab1afc
 
+	/// Recorded calls including all point types. One journey can generate many calls.
+	measure Observations = COUNTROWS(fct_observations)
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Distinct service_date values among visible observations.
+	measure 'Service Days' = DISTINCTCOUNTNOBLANK(fct_observations[service_date])
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Distinct point_key values among visible observations.
+	measure 'Observed Points' = DISTINCTCOUNTNOBLANK(fct_observations[point_key])
+		formatString: #,0
+		displayFolder: Volume
+
+	/// Calls with incomplete timestamps on either side, counted once.
+	measure 'Incomplete Calls' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_status] = "incomplete_timestamps" || fct_observations[departure_status] = "incomplete_timestamps")), 0))
+		formatString: #,0
+		displayFolder: Quality
+
+	/// Calls explicitly unmatched to the selected snapshot.
+	measure 'Unmatched Calls' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[point_matched] == FALSE())), 0))
+		formatString: #,0
+		displayFolder: Quality
+
+	/// Both arrival timestamps and published delay available.
+	measure 'Eligible Arrivals' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE())), 0))
+		formatString: #,0
+		displayFolder: Arrival
+
+	/// Eligible arrivals per call including potentially inapplicable events.
+	measure 'Arrival Coverage' = DIVIDE([Eligible Arrivals], [Observations])
+		formatString: 0.00%
+		displayFolder: Quality
+
+	/// Eligible arrivals below 360 seconds including early events.
+	measure 'Arrival Under Six Minutes' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[arrival_under_six_minutes] == TRUE())), 0))
+		formatString: #,0
+		displayFolder: Arrival
+
+	/// Share of eligible arrivals below 360 seconds including early events.
+	measure 'Arrival Under Six Minutes Rate' = DIVIDE([Arrival Under Six Minutes], [Eligible Arrivals])
+		formatString: 0.00%
+		displayFolder: Arrival
+
+	/// Eligible arrivals at least 900 seconds.
+	measure 'Arrival Major' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[arrival_major] == TRUE())), 0))
+		formatString: #,0
+		displayFolder: Arrival
+
+	/// Share of eligible arrivals at least 900 seconds.
+	measure 'Arrival Major Rate' = DIVIDE([Arrival Major], [Eligible Arrivals])
+		formatString: 0.00%
+		displayFolder: Arrival
+
+	/// Eligible arrivals with published delay different from elapsed delay.
+	measure 'Arrival Mismatch' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[arrival_agrees] == FALSE())), 0))
+		formatString: #,0
+		displayFolder: Quality
+
+	/// Share of eligible arrivals with published delay different from elapsed delay.
+	measure 'Arrival Mismatch Rate' = DIVIDE([Arrival Mismatch], [Eligible Arrivals])
+		formatString: 0.00%
+		displayFolder: Quality
+
+	/// Mean strictly positive published arrival delay in minutes among eligible events.
+	measure 'Mean Positive Arrival Delay' = DIVIDE(CALCULATE(AVERAGE(fct_observations[delay_arr]), KEEPFILTERS(fct_observations[arrival_eligible] == TRUE()), KEEPFILTERS(fct_observations[delay_arr] > 0)), 60)
+		formatString: 0.00
+		displayFolder: Arrival
+
+	/// Group observations by arrival_reported_band. Includes missing and ineligible calls. Denominator ignores only this band filter.
+	measure 'Arrival Band Share' = DIVIDE([Observations], CALCULATE([Observations], REMOVEFILTERS(fct_observations[arrival_reported_band])))
+		formatString: 0.00%
+		displayFolder: Arrival
+
+	/// Both departure timestamps and published delay available.
+	measure 'Eligible Departures' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE())), 0))
+		formatString: #,0
+		displayFolder: Departure
+
+	/// Eligible departures per call including potentially inapplicable events.
+	measure 'Departure Coverage' = DIVIDE([Eligible Departures], [Observations])
+		formatString: 0.00%
+		displayFolder: Quality
+
+	/// Eligible departures below 360 seconds including early events.
+	measure 'Departure Under Six Minutes' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[departure_under_six_minutes] == TRUE())), 0))
+		formatString: #,0
+		displayFolder: Departure
+
+	/// Share of eligible departures below 360 seconds including early events.
+	measure 'Departure Under Six Minutes Rate' = DIVIDE([Departure Under Six Minutes], [Eligible Departures])
+		formatString: 0.00%
+		displayFolder: Departure
+
+	/// Eligible departures at least 900 seconds.
+	measure 'Departure Major' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[departure_major] == TRUE())), 0))
+		formatString: #,0
+		displayFolder: Departure
+
+	/// Share of eligible departures at least 900 seconds.
+	measure 'Departure Major Rate' = DIVIDE([Departure Major], [Eligible Departures])
+		formatString: 0.00%
+		displayFolder: Departure
+
+	/// Eligible departures with published delay different from elapsed delay.
+	measure 'Departure Mismatch' = IF(NOT ISBLANK([Observations]), COALESCE(CALCULATE([Observations], KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[departure_agrees] == FALSE())), 0))
+		formatString: #,0
+		displayFolder: Quality
+
+	/// Share of eligible departures with published delay different from elapsed delay.
+	measure 'Departure Mismatch Rate' = DIVIDE([Departure Mismatch], [Eligible Departures])
+		formatString: 0.00%
+		displayFolder: Quality
+
+	/// Mean strictly positive published departure delay in minutes among eligible events.
+	measure 'Mean Positive Departure Delay' = DIVIDE(CALCULATE(AVERAGE(fct_observations[delay_dep]), KEEPFILTERS(fct_observations[departure_eligible] == TRUE()), KEEPFILTERS(fct_observations[delay_dep] > 0)), 60)
+		formatString: 0.00
+		displayFolder: Departure
+
+	/// Group observations by departure_reported_band. Includes missing and ineligible calls. Denominator ignores only this band filter.
+	measure 'Departure Band Share' = DIVIDE([Observations], CALCULATE([Observations], REMOVEFILTERS(fct_observations[departure_reported_band])))
+		formatString: 0.00%
+		displayFolder: Departure
+
+	/// Observations change from the preceding calendar month in calls. Requires one reporting month and both values.
+	measure 'Observations MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Observations]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Observations],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue)
+			    )
+		formatString: #,0
+		displayFolder: Monthly change
+
+	/// Arrival Under Six Minutes Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
+	measure 'Arrival Under Six Minutes Rate MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Arrival Under Six Minutes Rate]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Arrival Under Six Minutes Rate],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue) * 100
+			    )
+		formatString: 0.00 "pp"
+		displayFolder: Monthly change
+
+	/// Arrival Major Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
+	measure 'Arrival Major Rate MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Arrival Major Rate]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Arrival Major Rate],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue) * 100
+			    )
+		formatString: 0.00 "pp"
+		displayFolder: Monthly change
+
+	/// Mean Positive Arrival Delay change from the preceding calendar month in min. Requires one reporting month and both values.
+	measure 'Mean Positive Arrival Delay MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Mean Positive Arrival Delay]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Mean Positive Arrival Delay],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue)
+			    )
+		formatString: 0.00 "min"
+		displayFolder: Monthly change
+
+	/// Departure Under Six Minutes Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
+	measure 'Departure Under Six Minutes Rate MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Departure Under Six Minutes Rate]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Departure Under Six Minutes Rate],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue) * 100
+			    )
+		formatString: 0.00 "pp"
+		displayFolder: Monthly change
+
+	/// Departure Major Rate change from the preceding calendar month in pp. Requires one reporting month and both values.
+	measure 'Departure Major Rate MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Departure Major Rate]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Departure Major Rate],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue) * 100
+			    )
+		formatString: 0.00 "pp"
+		displayFolder: Monthly change
+
+	/// Mean Positive Departure Delay change from the preceding calendar month in min. Requires one reporting month and both values.
+	measure 'Mean Positive Departure Delay MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Mean Positive Departure Delay]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Mean Positive Departure Delay],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) && NOT ISFILTERED(dim_date) && NOT ISFILTERED(fct_observations[service_date]) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue)
+			    )
+		formatString: 0.00 "min"
+		displayFolder: Monthly change
+
 	/// Year and month identifier YYYYMM.
 	column month_key
 		dataType: int64

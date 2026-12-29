@@ -28,7 +28,8 @@ snapshot and do not establish commercial stops or historical accuracy.
 
 Microsoft Tabular deserialization verified the model metadata offline.
 Run [filters.dax](checks/filters.dax) in DAX query view without adding measures.
-These are PostgreSQL reference counts, pending actual Desktop verification.
+The owner confirmed all seven scenarios in Desktop. Continue with
+[M5-C measure checks](MEASURES.md).
 
 | Scenario | Calls | National |
 |---|---:|---:|

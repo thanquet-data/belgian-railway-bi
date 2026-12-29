@@ -2,6 +2,61 @@
 table fct_national_monthly
 	lineageTag: f6c34a38-d09f-4f43-860f-bd71530a8cbb
 
+	/// Official monthly measurement counts summed over the selection.
+	measure 'National Measurements' = SUM(fct_national_monthly[tel])
+		formatString: #,0
+		displayFolder: National
+
+	/// Published regelmaat for one month. Otherwise summed reg over summed tel.
+	measure 'National Punctuality' = IF([National Measurements] > 0, IF(HASONEVALUE(dim_month[month_key]), DIVIDE(SELECTEDVALUE(fct_national_monthly[regelmaat]), 100), DIVIDE(SUM(fct_national_monthly[reg]), [National Measurements])))
+		formatString: 0.00%
+		displayFolder: National
+
+	/// Published regelmaatneutralisatie for one month. Otherwise summed reg_neutr over summed tel.
+	measure 'Neutralized National Punctuality' = IF([National Measurements] > 0, IF(HASONEVALUE(dim_month[month_key]), DIVIDE(SELECTEDVALUE(fct_national_monthly[regelmaatneutralisatie]), 100), DIVIDE(SUM(fct_national_monthly[reg_neutr]), [National Measurements])))
+		formatString: 0.00%
+		displayFolder: National
+
+	/// National Punctuality change from the preceding calendar month in pp. Requires one reporting month and both values.
+	measure 'National Punctuality MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [National Punctuality]
+			VAR PriorValue =
+			    CALCULATE(
+			        [National Punctuality],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue) * 100
+			    )
+		formatString: 0.00 "pp"
+		displayFolder: Monthly change
+
+	/// Neutralized National Punctuality change from the preceding calendar month in pp. Requires one reporting month and both values.
+	measure 'Neutralized National Punctuality MoM' =
+			VAR MonthStartDate = SELECTEDVALUE(dim_month[month_start])
+			VAR PriorDate = EDATE(MonthStartDate, -1)
+			VAR CurrentValue = [Neutralized National Punctuality]
+			VAR PriorValue =
+			    CALCULATE(
+			        [Neutralized National Punctuality],
+			        REMOVEFILTERS(dim_month),
+			        dim_month[month_start] = PriorDate
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStartDate) &&
+			        NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue),
+			        (CurrentValue - PriorValue) * 100
+			    )
+		formatString: 0.00 "pp"
+		displayFolder: Monthly change
+
 	/// Year and month identifier YYYYMM.
 	column month_key
 		dataType: int64
