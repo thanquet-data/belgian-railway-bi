@@ -1,7 +1,7 @@
 # M5-C | Measure acceptance
 
-M5-B was confirmed in Desktop by the owner. M5-C has SQL references and
-static metadata checks only. Reopen Rail.pbip. In DAX query view run
+The owner confirmed M5-B and M5-C in Desktop against SQL references.
+To repeat the checks reopen Rail.pbip. In DAX query view run
 [monthly and total checks](checks/kpis.dax) and [filter checks](checks/contexts.dax).
 Each EVALUATE produces a separate grid. Rates are fractions before formatting.
 Compare unrounded values, allowing for floating point precision.

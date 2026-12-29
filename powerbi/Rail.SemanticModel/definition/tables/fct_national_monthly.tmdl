@@ -2,6 +2,10 @@
 table fct_national_monthly
 	lineageTag: f6c34a38-d09f-4f43-860f-bd71530a8cbb
 
+	/// Display the current denominator on overview cards.
+	measure 'National Measurements Caption' = IF(NOT ISBLANK([National Measurements]), FORMAT([National Measurements], "#,0", "en-US") & " official measurements")
+		displayFolder: Presentation
+
 	/// Official monthly measurement counts summed over the selection.
 	measure 'National Measurements' = SUM(fct_national_monthly[tel])
 		formatString: #,0

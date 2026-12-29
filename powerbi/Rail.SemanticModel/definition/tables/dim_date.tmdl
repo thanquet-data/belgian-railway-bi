@@ -7,7 +7,7 @@ table dim_date
 	column calendar_date
 		dataType: dateTime
 		isKey
-		formatString: Long Date
+		formatString: yyyy-MM-dd
 		lineageTag: e5d4b9ec-a9ab-4550-8f1c-92bc7ab39dc2
 		summarizeBy: none
 		sourceColumn: calendar_date

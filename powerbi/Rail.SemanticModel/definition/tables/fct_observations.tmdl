@@ -2,6 +2,10 @@
 table fct_observations
 	lineageTag: eab65289-d24f-465b-a597-7bd898ab1afc
 
+	/// Display the current denominator on overview cards.
+	measure 'Eligible Arrivals Caption' = IF(NOT ISBLANK([Eligible Arrivals]), FORMAT([Eligible Arrivals], "#,0", "en-US") & " eligible arrivals")
+		displayFolder: Presentation
+
 	/// Recorded calls including all point types. One journey can generate many calls.
 	measure Observations = COUNTROWS(fct_observations)
 		formatString: #,0
