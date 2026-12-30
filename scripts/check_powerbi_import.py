@@ -23,8 +23,11 @@ def check():
         for table in sorted(TABLES):
             code = (ROOT / "powerbi/queries" / (table + ".pq")).read_text("utf8")
             fields = re.findall(r'\{"(\w+)", ([\w. ]+)\}', code)
-            if (not fields or len(dict(fields)) != len(fields)
-                    or f'Schema = "analytics_marts", Item = "{table}"' not in code):
+            source = f'Schema = "analytics_marts", Item = "{table}"'
+            if table == "fct_observations":
+                names = ", ".join(name for name, _ in fields)
+                source = f'[Query = "SELECT {names} FROM analytics_marts.fct_observations"]'
+            if not fields or len(dict(fields)) != len(fields) or source not in code:
                 raise ValueError(f"Check projection in {table}")
             metadata = dict(db.execute("""select column_name,udt_name from information_schema.columns
                 where table_schema='analytics_marts' and table_name=%s""", (table,)).fetchall())

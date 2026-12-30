@@ -1,0 +1,13 @@
+// 2025 service months, independent of the January 2026 calendar spill.
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Calls", [Observations], "Days", [Service Days], "Points", [Observed Points],
+        "Eligible arrivals", [Eligible Arrivals], "Major arrivals", [Arrival Major],
+        "Arrival rate", [Arrival Under Six Minutes Rate],
+        "Departure rate", [Departure Under Six Minutes Rate],
+        "Major rate", [Arrival Major Rate], "Positive minutes", [Mean Positive Arrival Delay],
+        "National", [National Punctuality], "Neutralized", [Neutralized National Punctuality]
+    ),
+    dim_month[month_key] >= 202501 && dim_month[month_key] <= 202512
+)

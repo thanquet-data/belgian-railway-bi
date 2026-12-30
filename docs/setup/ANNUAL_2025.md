@@ -154,8 +154,7 @@ Only 12 months have service. The extra calendar period supports overnight events
 Static review covered 53 measures and 46 visuals across three pages,
 field references, layout bounds and interaction IDs. All month slicers use
 Observations > 0. The Executive note explicitly covers Jan–Feb 2025.
-No report changes. No annual Desktop execution. After owner approval,
-refresh once, clear filters and compare the pooled totals and monthly rows
-above. Verify that January 2026 stays out of selectors, inspect daily chart
-density and recheck both detail panels. M5 priority cohorts, slot counts and
+The owner confirmed the annual Desktop refresh, SQL targets, three pages
+and interactive panels after the [Power Query change](../../powerbi/VALIDATION.md).
+Refresh took approximately five minutes. M5 priority cohorts, slot counts and
 the approximate 54 s refresh apply only to the earlier import.

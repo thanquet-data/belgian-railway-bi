@@ -25,9 +25,9 @@ def record(path, value):
     temp.replace(path)
 
 
-def fetch(month, kind, request, url, cap, prefix=None):
+def fetch(month, kind, request, url, cap, prefix=None, *, state=STATE):
     """Never replay a failed transfer automatically outside its bounded HTTP attempts."""
-    marker = STATE / f"{month}-{kind}.json"
+    marker = state / f"{month}-{kind}.json"
     if not marker.exists():
         with marker.open("x") as stream:
             json.dump({"reserved": cap}, stream)
@@ -47,24 +47,24 @@ def fetch(month, kind, request, url, cap, prefix=None):
     start = monotonic()
     report = validate_manifest(path)
     if report["status"] != ("partial" if prefix else "checked"):
-        record(STATE / (path.stem + "-blocked.json"), report)
+        record(state / (path.stem + "-blocked.json"), report)
         raise ValueError(str(report.get("error", "blocked")))
     if report_file.exists():
         if report != json.loads(report_file.read_text()):
             raise ValueError("Existing report changed")
     else:
         record(report_file, report)
-        record(STATE / (path.stem + "-validation.json"), monotonic()-start)
+        record(state / (path.stem + "-validation.json"), monotonic()-start)
     return report
 
 
-def preflight():
-    for month in MONTHS:
+def preflight(months=MONTHS, *, state=STATE):
+    for month in months:
         config = plan("historical", month)
         filters = {"where": f"mois=date'{month}-01'", "limit": 1}
         lookup = {**config, "source_id": "catalogue", "expected_format": "json",
                   "filters": filters, "mode": "filtered_api"}
-        catalog = fetch(month, "catalogue", lookup, records_url(config, filters), 5*MIB)
+        catalog = fetch(month, "catalogue", lookup, records_url(config, filters), 5*MIB, state=state)
         url = catalog["resolved_url"]
         if not url.endswith("/Data_raw_punctuality_" + month.replace("-", "") + ".csv"):
             raise ValueError(url)
@@ -77,7 +77,7 @@ def preflight():
             print(month, reply.status, size, flush=True)
             if reply.status != 200 or not MIB < size <= 599*MIB:
                 raise ValueError("HEAD or transfer limit")
-            record(STATE / (month+"-head.json"), dict(size=size, url=url, run=catalog["run_id"]))
+            record(state / (month+"-head.json"), dict(size=size, url=url, run=catalog["run_id"]))
         finally:
             connection.close()
 

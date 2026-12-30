@@ -57,6 +57,10 @@ def historical_columns(month: str) -> list[str]:
     """Canonical COPY order for the two reviewed header sets."""
     if month in ("2025-09", "2025-10", "2025-11", "2025-12"):
         return [*HISTORICAL, "OP1_COD"]
+    if month > "2025-12":
+        from .months import reviewed_header
+        if reviewed_header(month) == 22:
+            return [*HISTORICAL, "OP1_COD"]
     return HISTORICAL
 
 

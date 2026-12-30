@@ -1,0 +1,58 @@
+name: Railway checks
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: railway-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install isolated environments
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m venv .venv-dbt
+          .venv-dbt/bin/python -m pip install -r requirements-dbt.txt
+          .venv-dbt/bin/python -m pip check
+      - name: Check tracked files and configuration
+        run: |
+          test -z "$(git ls-files 'data/*' '.env' '.env.*' '*.abf' '**/profiles.yml' '*.pbix' ':!.env.example')"
+          python -m compileall -q ingestion scripts tests
+          python -m ingestion plan --source historical --month 2025-01
+          python -m unittest discover -s tests/unit
+      - name: Create disposable runner-only database
+        run: |
+          umask 077
+          export POSTGRES_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          test ! -e .env
+          printf 'RAILWAY_DB_PASSWORD=%s\n' "$POSTGRES_PASSWORD" > .env
+          docker run -d --name railway-ci -p 127.0.0.1:5432:5432 -e POSTGRES_USER=railway_admin -e POSTGRES_PASSWORD postgres:17.12
+          timeout 90 bash -c 'until docker exec railway-ci pg_isready -h 127.0.0.1 -U railway_admin -d postgres; do sleep 2; done'
+          python -m ingestion.database --target test
+      - name: PostgreSQL integration tests
+        run: python -m unittest discover -s tests/integration
+      - name: Parse all dbt models and run synthetic SQL only
+        run: |
+          set -a
+          source .env
+          set +a
+          export DBT_ENV_SECRET_CI="$RAILWAY_INGEST_PASSWORD"
+          export DBT_PROFILES_DIR="$RUNNER_TEMP"
+          cp ci/profile.example.yml "$DBT_PROFILES_DIR/profiles.yml"
+          .venv-dbt/bin/dbt parse --project-dir dbt
+          .venv-dbt/bin/dbt test --project-dir dbt --select intermediate_boundaries
+          python -c "import json; r=json.load(open('dbt/target/run_results.json'))['results']; assert len(r)==1 and r[0]['status']=='pass'"

@@ -1,6 +1,5 @@
 let
-    Source = PostgreSQL.Database("127.0.0.1:5432", "railway_bi", [CreateNavigationProperties = false]),
-    Mart = Source{[Schema = "analytics_marts", Item = "fct_observations"]}[Data],
+    Source = PostgreSQL.Database("127.0.0.1:5432", "railway_bi", [Query = "SELECT month_key, delay_arr, delay_dep, arrival_planned_hour, departure_planned_hour, arrival_actual_hour, departure_actual_hour, arrival_gap_seconds, departure_gap_seconds, service_date, planned_date_arr, planned_date_dep, real_date_arr, real_date_dep, point_key, relation_key, train_no, arrival_status, departure_status, arrival_reported_band, departure_reported_band, point_matched, is_jan13_alternative_service_day, arrival_eligible, departure_eligible, arrival_agrees, departure_agrees, arrival_under_six_minutes, departure_under_six_minutes, arrival_major, departure_major FROM analytics_marts.fct_observations"]),
     Columns = {
         {"month_key", Int64.Type},
         {"delay_arr", Int64.Type},
@@ -34,7 +33,6 @@ let
         {"arrival_major", type logical},
         {"departure_major", type logical}
     },
-    Selected = Table.SelectColumns(Mart, List.Transform(Columns, each _{0})),
-    Typed = Table.TransformColumnTypes(Selected, Columns)
+    Typed = Table.TransformColumnTypes(Source, Columns)
 in
     Typed

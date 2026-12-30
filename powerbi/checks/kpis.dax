@@ -1,5 +1,7 @@
+// M5 baseline only. March tests the empty intersection with this window.
 // Context transition applies the month key to every measure. All is evaluated separately.
 EVALUATE
+CALCULATETABLE(
 VAR ByMonth =
     ADDCOLUMNS(
         VALUES(dim_month[month_key]),
@@ -41,10 +43,13 @@ VAR ByMonth =
         "National Punctuality MoM", [National Punctuality MoM],
         "Neutralized National Punctuality MoM", [Neutralized National Punctuality MoM]
     )
-RETURN ByMonth
+RETURN ByMonth,
+    dim_month[month_key] IN {202501, 202502}
+)
 ORDER BY dim_month[month_key]
 
 EVALUATE
+CALCULATETABLE(
 ROW(
         "Observations", [Observations],
         "Service Days", [Service Days],
@@ -83,4 +88,6 @@ ROW(
         "Mean Positive Departure Delay MoM", [Mean Positive Departure Delay MoM],
         "National Punctuality MoM", [National Punctuality MoM],
         "Neutralized National Punctuality MoM", [Neutralized National Punctuality MoM]
-    )
+    ),
+    dim_month[month_key] IN {202501, 202502}
+)

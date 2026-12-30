@@ -8,6 +8,15 @@ from .manifest import validate_period
 CONFIG = Path(__file__).resolve().parents[1] / "config/months.toml"
 
 
+def reviewed_header(month: str) -> int:
+    """Only opt in to the extra field for an explicitly reviewed period."""
+    with CONFIG.open("rb") as stream:
+        width = tomllib.load(stream)["months"].get(month, {}).get("columns", 21)
+    if width not in (21, 22):
+        raise ValueError("Unsupported historical contract")
+    return width
+
+
 def approved(month: str, action: str, *, archive_sha: str = "") -> dict:
     validate_period("month", month)
     with CONFIG.open("rb") as stream:

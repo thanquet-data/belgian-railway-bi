@@ -1,0 +1,12 @@
+belgian_railway:
+  target: synthetic
+  outputs:
+    synthetic:
+      type: postgres
+      host: 127.0.0.1
+      port: 5432
+      user: railway_ingest
+      password: "{{ env_var('DBT_ENV_SECRET_CI') }}"
+      dbname: railway_ingestion_test
+      schema: public
+      threads: 1

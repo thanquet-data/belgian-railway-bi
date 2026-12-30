@@ -1,5 +1,7 @@
+// M5 baseline only. March tests the empty intersection with this window.
 // Standalone read-only test. No measures or visuals.
 EVALUATE
+CALCULATETABLE(
 UNION(
     ROW("Scenario", "1 All", "Calls", COALESCE(COUNTROWS(fct_observations), 0), "National", COALESCE(COUNTROWS(fct_national_monthly), 0)),
     CALCULATETABLE(
@@ -12,7 +14,7 @@ UNION(
     ),
     CALCULATETABLE(
         ROW("Scenario", "4 March", "Calls", COALESCE(COUNTROWS(fct_observations), 0), "National", COALESCE(COUNTROWS(fct_national_monthly), 0)),
-        dim_month[month_key] = 202503
+        KEEPFILTERS(dim_month[month_key] = 202503)
     ),
     CALCULATETABLE(
         ROW("Scenario", "5 January 13", "Calls", COALESCE(COUNTROWS(fct_observations), 0), "National", COALESCE(COUNTROWS(fct_national_monthly), 0)),
@@ -26,5 +28,7 @@ UNION(
         ROW("Scenario", "7 Missing direction", "Calls", COALESCE(COUNTROWS(fct_observations), 0), "National", COALESCE(COUNTROWS(fct_national_monthly), 0)),
         dim_relation[direction_missing] = TRUE()
     )
+),
+    dim_month[month_key] IN {202501, 202502}
 )
 ORDER BY [Scenario]

@@ -25,11 +25,11 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def evidence(month):
-    stage = read(STATE / f"{month}-staged.json")
+def evidence(month, state=STATE):
+    stage = read(state / f"{month}-staged.json")
     result = []
     for source, kind in (("historical", "full"), ("national", "national")):
-        acquired = read(STATE / f"{month}-{kind}.json")
+        acquired = read(state / f"{month}-{kind}.json")
         manifest = STORE / "manifests" / (acquired["run_id"] + ".json")
         doc = read(manifest)
         report = read(STORE / "reports" / manifest.name)
@@ -44,7 +44,7 @@ def evidence(month):
             policy = approved(month, "verify", archive_sha=sha)
             if (policy["full"] or policy["load"] or report["blocking"] or report["rejected"]
                     or not report["prefix_verified"] or report["missing_dates"]
-                    or len(report["observed_dates"]) != calendar.monthrange(2025,int(month[-2:]))[1]):
+                    or len(report["observed_dates"]) != calendar.monthrange(int(month[:4]),int(month[-2:]))[1]):
                 raise ValueError("Historical checks not complete")
         elif report["anomalies"] or report["complete_records"] != 1:
             raise ValueError("National checks not complete")

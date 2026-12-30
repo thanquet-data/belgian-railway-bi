@@ -1,16 +1,21 @@
+// M5 baseline only. March tests the empty intersection with this window.
 // Query view only. Total the same cohort used in release.sql.
 EVALUATE
+CALCULATETABLE(
 VAR Candidates =
     ADDCOLUMNS(VALUES(dim_point[Point label]), "@N", [Eligible Arrivals], "@Major", [Arrival Major])
 VAR Priority = FILTER(Candidates, [@N] >= 10000 && 100 * [@Major] >= 4 * [@N])
 VAR TotalN = SUMX(Priority, [@N])
 VAR TotalMajor = SUMX(Priority, [@Major])
 RETURN ADDCOLUMNS(Priority, "Points", COUNTROWS(Priority), "Total eligible", TotalN,
-    "Total major", TotalMajor, "Weighted rate", DIVIDE(TotalMajor, TotalN))
+    "Total major", TotalMajor, "Weighted rate", DIVIDE(TotalMajor, TotalN)),
+    dim_month[month_key] IN {202501, 202502}
+)
 ORDER BY [@Major] DESC
 
 // Test direct matrix-axis filters, including midnight and multiple cells.
 EVALUATE
+CALCULATETABLE(
 UNION(
     ROW("Case", "Reset", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
         "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
@@ -23,13 +28,17 @@ UNION(
     CALCULATETABLE(ROW("Case", "Multiple", "Slot", [Arrival Slot], "Counts", [Slot Counts Caption],
         "Rate", [Slot Rate Caption], "Note", [Arrival Sample Note]),
         dim_date[weekday_name] IN {"Monday","Thursday"}, fct_observations[arrival_planned_hour] = 2)
+),
+    dim_month[month_key] IN {202501, 202502}
 )
-
 EVALUATE
+CALCULATETABLE(
 SUMMARIZECOLUMNS(
     dim_point[ptcarid],
     TREATAS({"504","644","1689"}, dim_point[ptcarid]),
     "Location", [Network Point Name], "Volume", [Point Volume Caption],
     "Delays", [Point Delay Caption], "Sample", [Point Sample Caption],
     "Rate", [Arrival Major Rate]
+),
+    dim_month[month_key] IN {202501, 202502}
 )

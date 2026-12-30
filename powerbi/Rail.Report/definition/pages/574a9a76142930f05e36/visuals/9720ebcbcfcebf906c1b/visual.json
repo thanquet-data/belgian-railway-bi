@@ -1388,51 +1388,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "0e3ee4d22000863ba837",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_observations"
-              }
-            },
-            "Property": "arrival_planned_hour"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d11c811db7a6eddba7d0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_date"
-              }
-            },
-            "Property": "weekday_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8ae1afc54cc649aeee34",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_observations"
-              }
-            },
-            "Property": "Arrival Major Rate"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

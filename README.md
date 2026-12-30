@@ -5,9 +5,10 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
-**M6 annual warehouse ready for review.** [2025 evidence and monthly targets](docs/setup/ANNUAL_2025.md)
+**2025 warehouse and Power BI refresh approved.** [Annual evidence and monthly targets](docs/setup/ANNUAL_2025.md)
 cover 22,427,357 observations, 365 service dates and 12 national statistics.
-One annual Desktop refresh is pending owner validation. CI is deferred.
+The owner verified all three pages after an approximately five-minute refresh.
+See [monthly operations and synthetic CI](docs/setup/AUTOMATION.md).
 
 **M5 approved and closed (January–February baseline).** All three DAX release checks passed in Desktop.
 Monday 00:00 matched SQL (123 major delays / 2,036 eligible arrivals, 6.04%).
@@ -83,7 +84,7 @@ the Belgian railway network?
 ## Initial scope
 
 Discovery used a daily extract, a monthly aggregate and a point reference.
-The last validated Desktop import covers January and February 2025.
+The last validated Desktop import covers all twelve service months of 2025.
 Potential extensions include
 cancellation analysis and monthly attribution of punctuality losses.
 

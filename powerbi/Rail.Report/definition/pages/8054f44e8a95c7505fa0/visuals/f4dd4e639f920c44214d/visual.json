@@ -33,6 +33,25 @@
             }
           ]
         },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_observations"
+                    }
+                  },
+                  "Property": "Eligible Arrivals"
+                }
+              },
+              "queryRef": "fct_observations.Eligible Arrivals",
+              "nativeQueryRef": "Eligible arrivals",
+              "displayName": "Eligible arrivals"
+            }
+          ]
+        },
         "Tooltips": {
           "projections": [
             {
@@ -102,8 +121,8 @@
               },
               "queryRef": "Avg(dim_point.longitude)",
               "nativeQueryRef": "Longitude (degrees east)",
-              "displayName": "Longitude (degrees east)",
-              "active": true
+              "active": true,
+              "displayName": "Longitude (degrees east)"
             }
           ]
         },
@@ -127,27 +146,8 @@
               },
               "queryRef": "Avg(dim_point.latitude)",
               "nativeQueryRef": "Latitude (degrees north)",
-              "displayName": "Latitude (degrees north)",
-              "active": true
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_observations"
-                    }
-                  },
-                  "Property": "Eligible Arrivals"
-                }
-              },
-              "queryRef": "fct_observations.Eligible Arrivals",
-              "nativeQueryRef": "Eligible arrivals",
-              "displayName": "Eligible arrivals"
+              "active": true,
+              "displayName": "Latitude (degrees north)"
             }
           ]
         }
@@ -209,15 +209,6 @@
           }
         },
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -235,6 +226,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ],
@@ -586,7 +586,8 @@
             "Property": "longitude"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
         "name": "efba5ce83cce9c412e6b",
@@ -600,10 +601,25 @@
             "Property": "latitude"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
-        "name": "614446598b06804230e0",
+        "name": "617e09c1320d2e576d07",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_point"
+              }
+            },
+            "Property": "Point label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d727f332d7ae9000702b",
         "field": {
           "Measure": {
             "Expression": {
@@ -617,7 +633,7 @@
         "type": "Advanced"
       },
       {
-        "name": "40d495313ba55a2e0b10",
+        "name": "0dc8cb27428d04ad9200",
         "field": {
           "Measure": {
             "Expression": {
@@ -631,7 +647,7 @@
         "type": "Advanced"
       },
       {
-        "name": "dba64e433b306b0542b3",
+        "name": "6c158ef000d0108c6677",
         "field": {
           "Measure": {
             "Expression": {
@@ -640,6 +656,44 @@
               }
             },
             "Property": "Arrival Major"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4d906e480b9071953176",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_point"
+                  }
+                },
+                "Property": "longitude"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "38b2fac1e90ce0bacb9b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_point"
+                  }
+                },
+                "Property": "latitude"
+              }
+            },
+            "Function": 1
           }
         },
         "type": "Advanced"

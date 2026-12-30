@@ -1,4 +1,25 @@
-# M5-G | Power BI release audit
+# Power BI release audit
+
+## Mission 037 | Annual 2025 import approved
+
+The owner verified the three pages, KPI agreement with SQL and both
+interactive panels in Desktop. Refresh took approximately five minutes.
+The saved local cache measured 134,883,718 bytes (128.64 MiB).
+Individual visual timings remain unmeasured.
+
+The first refresh reported a cyclic reference. At diagnosis, the Power BI
+files matched M5 commit 717a2d0 and static review found no explicit cycle.
+Replacing navigation with a direct read-only SQL projection of the same
+31 observation fields in Power Query and its TMDL partition allowed refresh
+to succeed. The original cause remains unconfirmed.
+
+Use [annual.dax](checks/annual.dax) for 2025 and compare with the
+[annual SQL references](../docs/setup/ANNUAL_2025.md). This new query
+has not itself been executed in Desktop. The other check files explicitly
+restrict M5 regression tests to January and February. The March empty case
+tests the intersection with that window, not missing annual data.
+
+## M5-G | Original two-month release
 
 29 December 2026 · January and February 2025 service months · local Import
 
