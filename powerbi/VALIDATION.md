@@ -14,8 +14,8 @@ Replacing navigation with a direct read-only SQL projection of the same
 to succeed. The original cause remains unconfirmed.
 
 Use [annual.dax](checks/annual.dax) for 2025 and compare with the
-[annual SQL references](../docs/setup/ANNUAL_2025.md). This new query
-has not itself been executed in Desktop. The other check files explicitly
+[annual SQL references](../docs/setup/ANNUAL_2025.md). The owner confirmed
+the annual DAX checks in Desktop. The other check files explicitly
 restrict M5 regression tests to January and February. The March empty case
 tests the intersection with that window, not missing annual data.
 

@@ -5,6 +5,11 @@ and service reliability in Belgium using public data.
 
 ## Project status
 
+[2025 performance analysis](docs/analysis/2025_PERFORMANCE.md) · [One-page decision brief](docs/analysis/DECISION_BRIEF.pdf) · [Read-only SQL](sql/analysis/annual_performance.sql)
+
+504,904 of 21,322,158 eligible arrivals were at least 15 minutes late.
+February had the highest rate (2.93%) and October the most cases (54,547).
+
 **2025 warehouse and Power BI refresh approved.** [Annual evidence and monthly targets](docs/setup/ANNUAL_2025.md)
 cover 22,427,357 observations, 365 service dates and 12 national statistics.
 The owner verified all three pages after an approximately five-minute refresh.
@@ -99,7 +104,7 @@ cancellation analysis and monthly attribution of punctuality losses.
 | dbt | Data transformation and testing |
 | Power BI | Data visualization and reporting |
 | Git and GitHub | Version control |
-| GitHub Actions | Future CI and automation |
+| GitHub Actions | Synthetic CI verified by the owner |
 
 ## Planned architecture
 

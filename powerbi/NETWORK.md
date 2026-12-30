@@ -3,7 +3,10 @@
 The three slicers filter four KPIs, both native scatter charts, the ranking and
 the detail panel. Clicking a marker, a scatter point or a ranked row targets
 only the detail cards. Clear the selection before changing scope.
-Use [reader SQL](checks/network.sql) for independent reference values.
+Use [reader SQL](checks/network.sql) for the original January–February baseline.
+The 10,000 line remains a review screen under slicers. For all of 2025,
+apply the [annual shortlist](../docs/analysis/2025_PERFORMANCE.md) of 50,000+
+eligible arrivals at 4% or more. The subtitle states both rules.
 
 ## Geography
 

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "HISTORICAL NOTE    /    JAN – FEB 2025",
+                    "value": "FULL YEAR    /    JAN – DEC 2025    /    FIXED",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "February vs January",
+                    "value": "Major arrival delays",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "20pt",
@@ -45,7 +45,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "National punctuality    −1.71 percentage points",
+                    "value": "Full year    504,904 of 21.32M eligible arrivals",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
@@ -58,7 +58,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Major arrival delay rate    +0.68 percentage points",
+                    "value": "February    Highest monthly rate at 2.93%",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
@@ -71,7 +71,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Observation volume    −22.53%",
+                    "value": "October    Most major delays at 54,547",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
@@ -84,7 +84,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SNCB announced alternative services on 13 Jan and from late 21 Feb. Fewer observations do not establish how many trains were cancelled.",
+                    "value": "A major delay is at least 15 minutes. One train can appear at several points. Counts do not measure cancellations.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

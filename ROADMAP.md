@@ -18,8 +18,9 @@ M6 — [2025 warehouse](docs/setup/ANNUAL_2025.md) published and reconciled.
 25 active versions, 365 service days, 22,427,357 calls. Owner approved the
 warehouse and full Desktop refresh (about five minutes).
 Mission 037 — [monthly automation and synthetic CI](docs/setup/AUTOMATION.md)
-implemented locally. First hosted run pending push or pull request. Await
-owner approval before annual business analysis and recommendations.
+approved. Owner confirmed annual DAX and the first hosted CI run. M6 closed.
+Mission 038 — [annual analysis and recommendations](docs/analysis/2025_PERFORMANCE.md)
+ready for review. Portfolio finalization awaits owner approval.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
 Week numbers are initial planning estimates.
 

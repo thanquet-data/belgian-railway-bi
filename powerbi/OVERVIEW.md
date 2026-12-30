@@ -20,7 +20,7 @@ eligible arrival delays in minutes.
 | 2025-01 | 91.33% | 91.61% | 2.25% | 3.00 | 1,965,004 | 628 |
 | 2025-02 | 89.62% | 89.68% | 2.93% | 3.41 | 1,522,221 | 629 |
 
-1. Check the month dropdown lists January and February only. Its visual filter
+1. Check the month dropdown lists all twelve months of 2025 only. Its visual filter
    requires Observations > 0. Months with only national data are therefore
    outside this operational report. No month list is embedded in the filter.
 2. Select each month. All six cards and three charts should follow. Expect one
@@ -34,7 +34,8 @@ eligible arrival delays in minutes.
 4. Verify card units, full numeric precision for counts, legends, marker visibility,
    dark surfaces and text clipping at Fit to page. Clear selections before saving.
 
-The fixed note explicitly covers Jan-Feb 2025. Review it on future releases.
+The fixed note covers [all of 2025](../docs/analysis/2025_PERFORMANCE.md) regardless of slicer selection.
+The following evidence refers to the original two-month baseline.
 See the [release evidence](../docs/setup/JAN_FEB_RELEASE.md). The reference
 snapshot is newer than the service dates. Observed points are distinct recorded
 locations. Counts cannot establish service cancellations.

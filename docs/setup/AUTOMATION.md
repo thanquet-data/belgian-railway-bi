@@ -87,8 +87,8 @@ Real source tests, full builds, January/February baselines, monthly release
 and Power BI remain local. The workflow never publishes.
 
 Local verification covered 90 unit tests, 11 isolated integration tests,
-dependency checks, dbt parse and the synthetic dbt test. Hosted installation
-and execution remain unverified until the first GitHub run. No new month
+dependency checks, dbt parse and the synthetic dbt test. The owner confirmed
+the first successful GitHub run. No new month
 was acquired or published to test orchestration.
 
 ## Desktop refresh
