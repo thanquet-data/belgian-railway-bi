@@ -68,3 +68,6 @@ profiles.yml
 /powerbi/**/*.csv
 /powerbi/**/*.xlsx
 /powerbi/**/*.parquet
+
+# Local notes
+/docs/portfolio/CAREER.md
