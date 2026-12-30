@@ -1,5 +1,10 @@
 # Power BI Desktop | Local connection plan
 
+This is the original January–February handoff. Its sample counts and
+empty March scenario apply only to that release. For the annual import
+use the [current Desktop guide](../../powerbi/README.md) and
+[2025 reference values](ANNUAL_2025.md).
+
 ## Refresh gate
 
 Pause refresh before dbt build. The six tables are replaced in separate
@@ -58,7 +63,7 @@ Extend to full years before relying on classic time
 intelligence. Test that point, day and relation filters leave national values
 unchanged and that March has a blank national card.
 
-## Future DAX acceptance
+## January–February regression checks
 
 Use the [measure mapping](../../KPI_DICTIONARY.md) for formulas and the
 [two-month release](JAN_FEB_RELEASE.md) for acceptance results. Expect

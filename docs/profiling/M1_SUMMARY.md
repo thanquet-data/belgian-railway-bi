@@ -40,7 +40,7 @@ Retain the reported value, calculated difference and discrepancy separately.
   missingness, exact duplicates, temporal checks, candidate keys, relationship
   risks and monthly arithmetic are documented. The historical CSV check remains
   conditional as allowed by the sampling plan.
-- All three [analysis commands](../../README.md#reproduce-m1-locally) ran twice
+- All three [analysis commands](../../START_HERE.md#reproduce-m1-locally) ran twice
   under Python 3.13.17 and pandas 3.1.2 with byte-identical output per script.
   The profile matched the archived report. All 17 files matched their SHA-256
   hashes before and after the runs. Git ignored all 17 and tracked none.

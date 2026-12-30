@@ -1,20 +1,56 @@
-# Start here — Windows, beginner-friendly
+# Reproducing the project
 
-These are planning files, not a working implementation.
+## Start with the evidence
 
-1. Create a private GitHub repository named `belgian-railway-bi` (or use an existing empty project if you prefer).
-2. Check Git, VS Code, Python 3.13 and Codex. See [Local development](README.md#local-development) for the M0-B environment setup.
-3. Clone the repository using GitHub Desktop or VS Code's Git: Clone function, then open its root folder. Alternatively use `git clone` with the actual URL obtained from your GitHub repository, and `cd belgian-railway-bi`.
-4. If starting from an archive, place the starter files at the repository root. Review conflicts before overwriting files and never commit credentials.
-5. In the VS Code PowerShell terminal run `git --version`, `py -3.13 --version` and `git status`. If the launcher is unavailable, check the Python 3.13 executable directly.
-6. Open Codex in that folder and send the prompt below. Review its plan before allowing further work.
+Read the [decision brief](docs/analysis/DECISION_BRIEF.pdf) or inspect the
+[annual SQL](sql/analysis/annual_performance.sql). The report definitions are
+versioned. Local credentials, source archives, PostgreSQL volumes and the
+Power BI Import cache are excluded. A clone alone cannot display the data.
 
-## First Codex task
+## Fresh checkout
 
-Read AGENTS.md, PROJECT_BRIEF.md, ROADMAP.md, DATA_SOURCES.md, KPI_DICTIONARY.md and DECISIONS.md. I am a beginner on Windows with 20+ hours per week; I want to learn while building. Audit the initial documentation and propose the first milestone M0 only: verify repository/environment prerequisites, explain what I must install, suggest minimal .gitignore and README content. Do not install dependencies, download data, create a database, publish, or implement a pipeline. Flag contradictions and unvalidated assumptions. Explain in French and show what success will look like. Wait for my approval before making changes.
+1. Follow the [Python 3.13 commands](README.md#reproduce-the-checks). Unit tests use synthetic data.
+2. Inspect the [CI workflow](.github/workflows/ci.yml) for the disposable PostgreSQL 17 setup.
+   Run the integration suite only on a dedicated test instance. The CI job binds
+   port 5432 on its own runner. Do not copy its bootstrap over an existing local setup.
+3. [Automation](docs/setup/AUTOMATION.md) explains the isolated dbt profile,
+   test selection and approval gates. The first hosted run was confirmed by the owner.
 
-## Public portfolio title
-Belgian Railway Performance Analytics — Independent BI case study using public rail performance data.
+## Reproducing the annual results with local data
 
-## Learning rule
-After each milestone, explain the purpose of the code, how to run it, what one result means, and how to verify it. Ask Codex about errors before simply accepting a fix. We will not build the whole project in one prompt.
+The following guides record the original deployment. They include one-time
+operations and pinned batch identifiers. Do not replay deployment scripts on
+a populated database. Exact reproduction requires the original Infrabel
+snapshots, manifests, approval evidence and matching point selection.
+A new source revision or freshly generated UUID requires separate review.
+
+| Stage | Documentation |
+|---|---|
+| Source contracts and access | [Inventory](DATA_SOURCES.md) · [CLI](docs/setup/INGESTION_CLI.md) |
+| PostgreSQL and ingestion | [Docker Compose](docs/setup/LOCAL_DATABASE.md) · [Raw pilot](docs/setup/RAW_LOAD.md) · [Publication](docs/setup/M3_OPERATIONS.md) |
+| Warehouse | [dbt setup](docs/setup/DBT_PLAN.md) · [Model](docs/architecture/ANALYTICAL_MODEL_DESIGN.md) · [Annual release](docs/setup/ANNUAL_2025.md) |
+| Analysis | Run [annual_performance.sql](sql/analysis/annual_performance.sql) against railway_bi as railway_bi_reader in a SQL client. Compare with the [report](docs/analysis/2025_PERFORMANCE.md). |
+| Power BI | [Desktop setup](powerbi/README.md) · [Annual checks](powerbi/checks/annual.dax) · [Acceptance values](powerbi/VALIDATION.md) |
+
+On the existing annual installation, use the following read-only check.
+It compares December with the local archives and marts without rebuilding.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m scripts.monthly --month 2025-12
+```
+
+The [original brief](PROJECT_BRIEF.md), [roadmap](ROADMAP.md) and
+[decision log](DECISIONS.md) document how the scope evolved.
+Earlier milestone reports retain their original sample sizes and test counts.
+
+## Reproduce M1 locally
+
+The original discovery scripts require the 17 local JSON files in the
+[sample manifest](docs/profiling/SAMPLE_MANIFEST.md). After Python setup,
+run these read-only commands from the repository root with the files in place.
+
+```powershell
+.\.venv\Scripts\python.exe -B analysis\inspect_samples.py
+.\.venv\Scripts\python.exe -B analysis\profile_samples.py
+.\.venv\Scripts\python.exe -B analysis\analyze_keys.py
+```

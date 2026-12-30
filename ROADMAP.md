@@ -20,7 +20,9 @@ warehouse and full Desktop refresh (about five minutes).
 Mission 037 — [monthly automation and synthetic CI](docs/setup/AUTOMATION.md)
 approved. Owner confirmed annual DAX and the first hosted CI run. M6 closed.
 Mission 038 — [annual analysis and recommendations](docs/analysis/2025_PERFORMANCE.md)
-ready for review. Portfolio finalization awaits owner approval.
+approved. **M8 closed.** Mission 039 delivered the final repository presentation, authentic
+[Desktop captures](docs/portfolio/screenshots/README.md), [demo](docs/portfolio/DEMO.md)
+and [interview materials](docs/portfolio/CAREER.md). The demo deliverable is a recording script.
 See [M4-B through M4-G acceptance gates](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#m4-delivery-gates).
 Week numbers are initial planning estimates.
 
@@ -34,7 +36,7 @@ Week numbers are initial planning estimates.
 | M5 — Power BI | Week 5 | Three local pages, DAX, filter context and performance | Reconcile both months and weighted totals, check panels and record timings |
 | M6 — Scale & automation | Week 6 | Incremental ingestion, missing batches, CI, scheduling | Larger history loaded incrementally, tests in Actions; persistent-data strategy documented |
 | M7 — Final report | Week 7 | DAX, design, drill-through, analysis and scenarios | Three pages, validated measures and an analysis note based on actual results |
-| M8 — Portfolio | Week 8 | README, documentation, video and interview preparation | Reproducible clean run; public repository reviewed, demo and CV entry |
+| M8 — Portfolio (closed) | Week 8 | README, documentation, demo and interview preparation | Three screenshots integrated, local links checked, recording script and CV entry delivered |
 
 ## M2 closeout and validation schedule
 

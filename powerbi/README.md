@@ -1,7 +1,8 @@
 # Power BI | Rail.pbip
 
-[M5 closed](VALIDATION.md) after all three Desktop release checks passed.
-Full refresh took about 54 seconds on the owner's Windows machine.
+[Annual import approved](VALIDATION.md) after the owner verified all three pages.
+The full 2025 refresh took about five minutes. The earlier 54-second
+measurement covered January and February only.
 Performance Analyzer timings by visual remain unmeasured.
 
 ## M5-B | Semantic model
@@ -23,8 +24,8 @@ filtering one-way even though it currently contains one row per reported month.
 | dim_relation.relation_key | fct_observations.relation_key |
 
 Use dim_month for shared filters. No date-to-month or fact-to-fact links.
-The date table uses calendar_date (60 continuous dates from January 1 through
-March 1, 2025). Overnight events do not change service date. Check month_label
+The date table uses calendar_date (366 continuous dates from January 1, 2025
+through January 1, 2026). Overnight events do not change service date. Check month_label
 sorted by month_key and weekday_name by isodow (Monday first). Hidden keys
 and diagnostic fields remain available for calculations. All columns default
 to no summarization to prevent accidental totals, especially of percentages.
@@ -32,7 +33,10 @@ Latitude and Longitude categories describe operational points from a later
 snapshot and do not establish commercial stops or historical accuracy.
 
 Microsoft Tabular deserialization verified the model metadata offline.
-Run [filters.dax](checks/filters.dax) in DAX query view without adding measures.
+Run [annual.dax](checks/annual.dax) for the full year. The following
+[filters.dax](checks/filters.dax) regression scenarios cover January–February only.
+Use [release.dax](checks/release.dax) for the original two-month cohorts.
+The query tab saved in the project predates the explicit month filters.
 The owner confirmed all seven scenarios in Desktop. Continue with
 [M5-C measure checks](MEASURES.md).
 
@@ -63,9 +67,10 @@ Power BI Desktop Store package 2.161.851.0 x64 detected on Windows 11 Home
 at check time, about 628 GiB free on C, 2560 × 1440 reported, .NET Framework
 release 534296, WebView2 159.0.4402.78 and WMI running. Local prerequisites
 look adequate. The owner reported a successful, fast first import. The saved
-TMDL matches all six M queries and 70 fields in Import mode. Table names
-retain the analytics_marts prefix. Exact Desktop row counts, query folding
-and elapsed import time were not independently measured.
+TMDL uses six M queries and 70 fields in Import mode. The report uses
+short table names without the analytics_marts prefix. The observation
+partition now selects its fields with direct SQL. Query folding and
+per-visual timings were not independently measured.
 
 The two commands below run from the repository root. The first without
 --create only checks the existing reader. The second extracts the declared
@@ -111,12 +116,12 @@ only, server SSL off. Use this setup only on the same machine.
 
 | Table | Columns kept / available | Expected rows |
 |---|---:|---:|
-| dim_month | 6 / 6 | 3 |
-| dim_date | 8 / 8 | 60 |
+| dim_month | 6 / 6 | 13 |
+| dim_date | 8 / 8 | 366 |
 | dim_point | 9 / 24 | 1,359 |
-| dim_relation | 5 / 5 | 286 |
-| fct_national_monthly | 11 / 15 | 2 |
-| fct_observations | 31 / 56 | 3,487,225 |
+| dim_relation | 5 / 5 | 436 |
+| fct_national_monthly | 11 / 15 | 12 |
+| fct_observations | 31 / 56 | 22,427,357 |
 
 ## Projection and types
 

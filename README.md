@@ -1,172 +1,75 @@
 # Belgian Railway Performance Analytics
 
-An independent Business Intelligence case study exploring railway punctuality
-and service reliability in Belgium using public data.
+**Where should Belgian rail operations teams investigate major delays first?** I compared delay rates and volumes across locations, services and time slots.
 
-## Project status
+[One-page decision brief (PDF)](docs/analysis/DECISION_BRIEF.pdf) · [Annual analysis](docs/analysis/2025_PERFORMANCE.md) · [SQL behind the findings](sql/analysis/annual_performance.sql)
 
-[2025 performance analysis](docs/analysis/2025_PERFORMANCE.md) · [One-page decision brief](docs/analysis/DECISION_BRIEF.pdf) · [Read-only SQL](sql/analysis/annual_performance.sql)
+## 2025 at a glance
 
-504,904 of 21,322,158 eligible arrivals were at least 15 minutes late.
-February had the highest rate (2.93%) and October the most cases (54,547).
+| Recorded observations | Eligible arrivals | Arrivals ≥15 min late | National punctuality |
+|---:|---:|---:|---:|
+| 22,427,357 | 21,322,158 | 504,904 (2.37%) | 91.75% |
 
-**2025 warehouse and Power BI refresh approved.** [Annual evidence and monthly targets](docs/setup/ANNUAL_2025.md)
-cover 22,427,357 observations, 365 service dates and 12 national statistics.
-The owner verified all three pages after an approximately five-minute refresh.
-See [monthly operations and synthetic CI](docs/setup/AUTOMATION.md).
+February had the highest major delay **rate** (2.93%). October had the highest **count** (54,547).
 
-**M5 approved and closed (January–February baseline).** All three DAX release checks passed in Desktop.
-Monday 00:00 matched SQL (123 major delays / 2,036 eligible arrivals, 6.04%).
-The 15 priority points accounted for 12,678 major delays among 273,500
-eligible arrivals. The owner observed a full Windows refresh of about
-54 seconds. Individual Performance Analyzer timings remain unmeasured.
+## Four decisions to investigate
 
-M3 approved. [M4-A analytical design](docs/architecture/ANALYTICAL_MODEL_DESIGN.md)
-and [SQL audit](docs/profiling/M4A_ANALYTICAL_AUDIT.md) are approved.
-[dbt environment](docs/setup/DBT_PLAN.md) verified. [Sources and staging](docs/setup/DBT_PLAN.md#m4-b-and-m4-c-operations) verified. [M4-D intermediate views and delay sensitivity](docs/profiling/DELAY_SENSITIVITY.md) approved.
+1. **Trace EURST by direction.** This service label accounted for 1.37% of eligible arrivals and 10.94% of major delays.
+2. **Start at Halle.** EURST accounted for 3,567 of Halle’s 6,663 major delays. Investigate both together to avoid double counting.
+3. **Review Thursdays and Fridays at 18:00–18:59.** The major rate was 3.84% versus 2.34% elsewhere.
+4. **Audit 1,374 departures.** Recalculating delays from timestamps moved these cases across the six-minute threshold in the second half of 2025.
 
-[Approved dimensional model](docs/architecture/ANALYTICAL_MODEL_DESIGN.md#power-bi-constellation)
-initially contained four dimensions, 3,487,225 January–February observations and two
-independent national monthly records. See [measure mapping](KPI_DICTIONARY.md),
-[M4 release checks](docs/setup/M4_RELEASE.md) and
-[local Power BI connection plan](docs/setup/POWER_BI_CONNECTION.md).
-M4 approved. [January and February release](docs/setup/JAN_FEB_RELEASE.md).
-The annual calendar extends through January 1, 2026 for overnight events. Refresh only after a fully
-validated build. [M5-A Desktop import guide and queries](powerbi/README.md)
-verified against the saved Rail.pbip project.
+## Power BI report
 
-Open [Rail.pbip](powerbi/Rail.pbip) in Power BI Desktop. The approved pages
-cover [Executive Overview](powerbi/OVERVIEW.md), [Operational Performance](powerbi/OPERATIONS.md)
-and [Network Performance](powerbi/NETWORK.md). The geographic scatter uses
-local coordinates. The cache is ignored by Git. A new checkout needs local
-marts and reader credentials. See the [M5 audit](powerbi/VALIDATION.md).
+[Power BI project](powerbi/Rail.pbip) · [Model and refresh guide](powerbi/README.md)
 
-**M3-G — [January 2025 historical profile](docs/profiling/2025_01_HISTORICAL_PROFILE.md).** All four sources support
-planning. The CLI can check original M1 archives and bounded acquisitions.
-See the [historical contract review](docs/profiling/HISTORICAL_SCHEMA.md).
-The [raw pilot](docs/setup/RAW_LOAD.md) stores 7,451 observations across three
-distinct grains. The [published main views](docs/setup/M3_OPERATIONS.md) expose 1,965,004
-historical calls, one national monthly aggregate and 1,359 reference points.
-The 314.23 MiB CSV matched all 41,265,084 SQL field values. Historical load
-took 21.221 s after preflight, with a 45.24 MiB peak Python working set
-for the load process. All 79 tests passed. No dbt implementation yet.
-See the [approved design](docs/architecture/INGESTION_DESIGN.md)
-and [M1 findings](docs/profiling/M1_SUMMARY.md).
+### Executive Overview
+Compare official monthly punctuality with operational arrival performance.
 
-Run from the repository root in PowerShell with Python 3.13:
+![Executive Overview showing 2025 punctuality and daily observation volumes](docs/portfolio/screenshots/executive-overview.png)
 
-```powershell
-.\.venv\Scripts\python.exe -m ingestion --help
-.\.venv\Scripts\python.exe -m ingestion fetch --help
-.\.venv\Scripts\python.exe -m ingestion plan --source historical --month 2025-01
-.\.venv\Scripts\python.exe -m ingestion validate --m1
-.\.venv\Scripts\python.exe -m unittest discover -s tests/unit -v
+### Operational Performance
+Inspect eligible arrivals by relation, direction, weekday and hour.
+
+![Operational Performance showing the weekday and hour heatmap, relation ranking and delay distribution](docs/portfolio/screenshots/operational-performance.png)
+
+### Network Performance
+Compare point-level rates and volumes on a local geographic scatter plot.
+
+![Network Performance showing operational point locations, ranking and delay rates by volume](docs/portfolio/screenshots/network-performance.png)
+
+## From open data to decisions
+
+```mermaid
+flowchart TD
+    A["Infrabel • Monthly CSV, national statistics, point reference"] --> B["Python • Stream, archive, validate SHA-256 and schema"]
+    B --> C["PostgreSQL 17 in Docker • COPY into versioned raw batches"]
+    C --> D["Approve and publish • Active views"]
+    D --> E["dbt • Staging, business rules and tested marts"]
+    E --> F["Power BI Import • 4 dimensions, 2 facts, 53 DAX measures"]
+    E --> G["Independent SQL checks"]
+    F --> H["Operational priorities and decision brief"]
+    G --> H
 ```
 
-See the [CLI guide](docs/setup/INGESTION_CLI.md) for all four sources and
-the manifest format. Planning needs only the Python standard library and
-the public TOML file. Docker and the M1 archives are optional for this step.
+**Verified delivery.** 365 service days, 11 dbt models, 78 passing dbt tests and one warning for 39 incomplete records. Annual Desktop refresh took about five minutes. [Evidence](docs/setup/ANNUAL_2025.md)
 
-## PostgreSQL lab
-The database starts with an empty `lab` schema. The [M2-D load guide](docs/setup/LAB_DATA_LOAD.md)
-shows how to load and verify the three local sample tables.
+## Reproduce the checks
 
-Follow the [local database guide](docs/setup/LOCAL_DATABASE.md) to start,
-check, connect to and stop PostgreSQL with Docker Compose.
-
-## Business question
-
-Which railway connections, measurement points and time periods should be
-investigated first to improve punctuality and service reliability across
-the Belgian railway network?
-
-## Objectives
-
-- Explore public railway data and build a reproducible local data pipeline.
-- Develop a tested analytical model and validate performance indicators.
-- Build interactive Power BI dashboards and recommend priorities for investigation.
-
-## Initial scope
-
-Discovery used a daily extract, a monthly aggregate and a point reference.
-The last validated Desktop import covers all twelve service months of 2025.
-Potential extensions include
-cancellation analysis and monthly attribution of punctuality losses.
-
-## Planned technology stack
-
-| Technology | Purpose |
-| --- | --- |
-| Python 3.13 | Data discovery and ingestion |
-| PostgreSQL | Relational data storage |
-| SQL | Exploration and independent validation |
-| Docker | Local database environment |
-| dbt | Data transformation and testing |
-| Power BI | Data visualization and reporting |
-| Git and GitHub | Version control |
-| GitHub Actions | Synthetic CI verified by the owner |
-
-## Planned architecture
-
-Public sources → Python → Raw file archive → PostgreSQL → dbt → Power BI
-
-## Data sources and analytical principles
-
-The project uses public Infrabel data and reference datasets.
-See the [source register](DATA_SOURCES.md) for candidates and limitations.
-
-- Preserve original files and document missing observations and data quality issues.
-- Distinguish observed stops, reconstructed journeys and published official indicators.
-- Never infer cancellation or zero delay from missing arrival data.
-- Validate results with independent SQL queries and document assumptions and exclusions.
-
-## Local development
-
-Use Windows, Git, VS Code and Python 3.13. Open the repository root in
-PowerShell. On first setup, if `.venv` is absent, run the following with
-the Windows Python launcher or replace `py -3.13` with the path to your
-Python 3.13 executable.
+With Python 3.13 on Windows, run from the repository root:
 
 ```powershell
 py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests/unit
 ```
 
-Verify the environment directly without activating it.
+[Setup guide](START_HERE.md) · [GitHub Actions](.github/workflows/ci.yml) runs synthetic tests. The generic monthly command still needs an end-to-end trial on a new live month.
 
-```powershell
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -c "import sys; print(sys.executable); print(sys.prefix != sys.base_prefix)"
-.\.venv\Scripts\python.exe -m pip --version
-```
+## Sources and interpretation
 
-Expect Python 3.13.x, an executable and pip under `.venv`, and `True`.
-Keep raw files under `data/` and
-local secrets in `.env`. Review staged changes before committing.
+Infrabel Open Data · [Historical files](https://opendata.infrabel.be/explore/dataset/stiptheid-gegevens-maandelijksebestanden/) · [National series](https://opendata.infrabel.be/explore/dataset/nationale-stiptheid-per-maand/) · [Operational points](https://opendata.infrabel.be/explore/dataset/operationele-punten-van-het-netwerk/) · [Dataset licence: CC0](DATA_SOURCES.md)
 
-## Reproduce M1 locally
+One train can generate many observations. National and operational rates use different populations. The December 2026 point reference may differ from 2025. Counts cannot establish cancellations or causes. [KPI definitions](KPI_DICTIONARY.md)
 
-Use the environment above with [requirements.txt](requirements.txt) and the
-17 local JSON files listed in the [manifest](docs/profiling/SAMPLE_MANIFEST.md).
-These files are excluded from Git. A clone alone cannot reproduce the snapshot.
-For a fresh virtual environment, install dependencies once with
-`.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
-With the original inputs in place, run these read-only commands from the root.
-
-```powershell
-.\.venv\Scripts\python.exe -B analysis\inspect_samples.py
-.\.venv\Scripts\python.exe -B analysis\profile_samples.py
-.\.venv\Scripts\python.exe -B analysis\analyze_keys.py
-```
-
-## Documentation
-
-- [Project brief](PROJECT_BRIEF.md)
-- [Roadmap](ROADMAP.md)
-- [KPI dictionary](KPI_DICTIONARY.md)
-- [Decision log](DECISIONS.md)
-
-## Disclaimer
-
-This independent portfolio project is not affiliated with, commissioned by
-or endorsed by Infrabel or SNCB/NMBS. Findings will depend on the availability,
-quality and published definitions of the underlying data.
+Independent portfolio project. No affiliation with Infrabel or SNCB. The data licence applies to the source datasets. No separate software licence is included.

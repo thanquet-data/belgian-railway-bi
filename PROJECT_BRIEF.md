@@ -1,7 +1,7 @@
 # Belgian Railway Performance Analytics
 ## Cahier des charges métier et fonctionnel — v0.1
 
-Statut : cadrage M0 validé. La disponibilité des données et les hypothèses métier restent à vérifier.
+Ce document conserve le cadrage initial de M0. Les [résultats annuels](docs/analysis/2025_PERFORMANCE.md) et le [journal des décisions](DECISIONS.md) présentent le périmètre effectivement réalisé.
 
 ## 1. Contexte
 Étude de cas indépendante de business intelligence, réalisée pour un portfolio visant un poste de BI Analyst. Ce projet n'est ni mandaté ni approuvé par Infrabel ou la SNCB. Il utilise des données publiques du réseau ferroviaire belge.
