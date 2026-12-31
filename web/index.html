@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belgian Railway Performance Analytics · 2025</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="assets/vendor/plotly.min.js"></script>
+<script defer src="app.js"></script></head>
+<body>
+<header><div><small>INFRABEL OPEN DATA &nbsp; / &nbsp; SERVICE YEAR 2025</small>
+<h1>Belgian Railway Performance Analytics</h1>
+Interactive Web Edition — based on the validated Power BI analytical model.</div>
+<a href="./" target="_blank" rel="noopener">Open full report ↗</a></header>
+<nav aria-label="Report pages"><button>Executive Overview</button><button>Operational Performance</button><button>Network Performance</button></nav>
+<form><label>Reporting month<select id="month"></select></label>
+<label hidden>Railway relation<select id="relation"></select></label>
+<label hidden>Direction<select id="direction"></select></label>
+<label hidden>Operational point<select id="point"></select></label>
+<button type="button" id="reset">Reset filters</button></form>
+<p id="status" role="status">Loading report…</p>
+<main><div id="cards"></div><div id="plots"></div></main>
+<footer>Source · Infrabel, 2025 &nbsp; / &nbsp; Observations count calls at operational points. A train can appear many times. Punctual events are under 6 minutes late. Major delays start at 15 minutes. Rates exclude incomplete events.</footer>
+</body></html>
